@@ -70,20 +70,19 @@
 ### Telegram
 دو Secret با نام‌های TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID لازم است. اعلان‌ها فقط برای Giveawayهای Lifetime Pro با اعتبار منبع حداقل 70 و وضعیت غیرمنقضی ارسال می‌شوند. وضعیت اعلان‌های ارسال‌شده در data/alert_state.json نگهداری می‌شود.
 
-### X (اختیاری)
-1. در https://console.x.com یک Developer App بساز و Bearer Token را از بخش Keys and tokens بگیر.
-2. در GitHub → Settings → Secrets and variables → Actions یک Secret با نام X_BEARER_TOKEN بساز.
-3. این منبع از Recent Search رسمی X API v2 استفاده می‌کند و فقط پست‌های 7 روز اخیر را می‌بیند. دسترسی، سهمیه و هزینه تابع طرح حساب X Developer است؛ رایگان بودن آن تضمین‌شده نیست.
+### X (بدون هزینه)
+برای جلوگیری از هرگونه هزینه API، جست‌وجوی خودکار X غیرفعال است. لینک حساب رسمی Windscribe و جست‌وجوی عمومی X در فهرست منابع باقی می‌ماند تا در صورت نیاز دستی بررسی شود. هیچ Bearer Token یا اعتبار X لازم نیست و پروژه هیچ درخواست API به X ارسال نمی‌کند.
 
-### Discord (اختیاری)
-1. در https://discord.com/developers/applications یک Application و Bot بساز.
-2. Bot را فقط با اجازه مدیر سرور به سرور موردنظر اضافه کن و دسترسی حداقلی View Channel و Read Message History بده.
-3. در Developer Portal، Message Content Intent را فعال کن؛ Discord محتوای پیام را در APIها به این دسترسی وابسته می‌کند.
-4. در Discord Developer Mode را فعال کن و شناسه کانال‌های عمومی موردنظر را با Copy Channel ID بردار.
-5. در GitHub دو Secret با نام‌های DISCORD_BOT_TOKEN و DISCORD_CHANNEL_IDS بساز. شناسه چند کانال را با کاما جدا کن.
-6. فقط کانال‌هایی خوانده می‌شوند که بات عضو آن‌هاست و مجوز خواندن دارد؛ پیام خصوصی و کانال خصوصی اسکن نمی‌شود. اگر مدیر سرور اجازه افزودن بات ندهد، آن سرور قابل پایش نیست.
+### Discord (بدون اتصال ربات)
+لینک عمومی سرور Discord فقط برای مراجعه دستی نگه داشته شده است. چون دسترسی مدیریتی برای افزودن Bot به سرور Windscribe نداریم، هیچ پیام Discord به‌صورت خودکار خوانده نمی‌شود. پروژه برای Discord هیچ توکن یا Secret لازم ندارد و تلاش نمی‌کند به کانال‌های خصوصی یا پیام‌های کاربران دسترسی پیدا کند.
 
-توکن‌های X و Discord را در کد، README یا پیام‌های عمومی قرار نده؛ فقط در GitHub Secrets ذخیره کن.
+### منابع رایگان جایگزین
+- جست‌وجوی عمومی Reddit برای Windscribe و Lifetime Pro
+- جست‌وجوی انجمن r/VPN
+- Google News RSS برای خبرها و مسابقات عمومی مرتبط
+- انجمن r/Windscribe و کانال رسمی YouTube
+
+نتایج اجتماعی صرفاً سرنخ هستند؛ لینک اصلی، تاریخ و شرایط هر پیشنهاد باید پیش از استفاده دستی بررسی شود. هیچ پرداختی برای X یا Discord لازم نیست.
 
 ## اجرای محلی
 1. نصب وابستگی‌ها: python -m pip install -r requirements.txt
