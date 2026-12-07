@@ -183,6 +183,88 @@ class FinderTests(unittest.TestCase):
         self.assertIn("https://reddit.com/r/Windscribe/example", message)
         self.assertIn("75/100", message)
 
+    def test_parse_discord_channel_ids(self):
+        self.assertEqual(
+            finder.parse_discord_channel_ids("123, 456;123"),
+            ["123", "456"],
+        )
+
+    def test_parse_discord_channel_ids_rejects_non_numeric_values(self):
+        with self.assertRaises(ValueError):
+            finder.parse_discord_channel_ids("123,not-a-channel")
+
+    def test_x_post_becomes_public_offer_item(self):
+        source = {
+            "name": "X public search",
+            "source_kind": "x_api",
+            "role": "offer",
+            "trust_score": 75,
+            "match_any": ["windscribe", "giveaway", "lifetime pro"],
+            "source_page": "https://x.com/search?q=windscribe",
+        }
+        post = {
+            "id": "123456",
+            "author_id": "42",
+            "created_at": "2026-12-07T01:00:00Z",
+            "text": "Windscribe Lifetime Pro giveaway: win a free Pro voucher",
+        }
+        item = finder.x_post_to_item(post, {"42": {"username": "example_user"}}, source)
+        self.assertIsNotNone(item)
+        self.assertEqual(item["url"], "https://x.com/example_user/status/123456")
+        self.assertEqual(item["source_kind"], "x_api")
+
+    def test_discord_public_channel_message_becomes_item(self):
+        source = {
+            "name": "Discord configured public channels",
+            "source_kind": "discord_api",
+            "role": "offer",
+            "trust_score": 80,
+            "match_any": ["windscribe", "giveaway", "lifetime pro"],
+        }
+        channel = {"id": "200", "guild_id": "100", "type": 0, "name": "giveaways"}
+        message = {
+            "id": "300",
+            "channel_id": "200",
+            "timestamp": "2026-12-07T01:00:00Z",
+            "content": "Windscribe Lifetime Pro giveaway: win a free Pro voucher",
+        }
+        item = finder.discord_message_to_item(message, channel, source)
+        self.assertIsNotNone(item)
+        self.assertEqual(item["url"], "https://discord.com/channels/100/200/300")
+        self.assertEqual(item["source_kind"], "discord_api")
+
+    def test_discord_private_thread_is_not_scanned(self):
+        source = {
+            "name": "Discord configured public channels",
+            "source_kind": "discord_api",
+            "role": "offer",
+            "trust_score": 80,
+            "match_any": ["windscribe", "giveaway"],
+        }
+        channel = {"id": "200", "guild_id": "100", "type": 12, "name": "private-thread"}
+        message = {"id": "300", "content": "Windscribe giveaway"}
+        self.assertIsNone(finder.discord_message_to_item(message, channel, source))
+
+    def test_social_item_redacts_email_addresses(self):
+        source = {
+            "name": "X public search",
+            "source_kind": "x_api",
+            "role": "offer",
+            "trust_score": 75,
+            "match_any": ["windscribe", "giveaway"],
+        }
+        item = finder.social_item(
+            source,
+            "Windscribe giveaway contact person@example.com",
+            "Windscribe giveaway contact person@example.com",
+            "https://x.com/example/status/1",
+            "2026-12-07T01:00:00Z",
+            "https://x.com/search",
+        )
+        self.assertIsNotNone(item)
+        self.assertNotIn("person@example.com", item["title"])
+        self.assertIn("[email redacted]", item["text"])
+
 
 if __name__ == "__main__":
     unittest.main()
