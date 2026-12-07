@@ -787,7 +787,7 @@ def fetch_source(source: dict) -> list[dict]:
 def parse_trial_days(value: str) -> int | None:
     """Extract a stated free-trial duration without guessing."""
     match = re.search(
-        r"(?i)\\b(?:(\\d+)[ -]?day(?:s)?(?:\\s+(?:free|vpn))*\\s+trial|free trial for (\\d+) days|free\\s+(\\d+)[ -]?day(?:s)?(?:\\s+vpn)?\\s+trial)\\b",
+        r"(?i)\b(?:(\d+)[ -]?day(?:s)?(?:\s+(?:free|vpn))*\s+trial|free trial for (\d+) days|free\s+(\d+)[ -]?day(?:s)?(?:\s+vpn)?\s+trial)\b",
         value or "",
     )
     if not match:
