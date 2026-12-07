@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Windscribe public-offer monitor. Never collect or test account credentials."""
+"""Monitor public, legitimate Windscribe Pro opportunities; never log into accounts or test shared credentials."""
 from __future__ import annotations
 
 import hashlib
@@ -25,14 +25,17 @@ HEALTH_PATH = DATA_DIR / "source_health.json"
 ALERT_STATE_PATH = DATA_DIR / "alert_state.json"
 README_PATH = ROOT / "README.md"
 
-HEADERS = {"User-Agent": "WindscribeProFinder/4.0 (public-offer-monitor; no-login)"}
+HEADERS = {"User-Agent": "WindscribeProFinder/5.0 (public-offer-monitor; no-login)"}
 MAX_ITEMS_PER_SOURCE = 50
 STALE_AFTER_DAYS = 90
 
 KEYWORDS = (
-    "windscribe", "windscribe pro", "free pro", "giveaway", "give away",
-    "contest", "promo code", "voucher", "referral", "refer a friend",
-    "free data", "free plan", "lifetime pro", "win pro",
+    "windscribe", "windscribe pro", "free pro", "pro account", "pro subscription",
+    "pro upgrade", "upgrade to pro", "free upgrade", "pro access", "pro membership",
+    "pro trial", "free trial", "free month", "free year", "pro credit",
+    "giveaway", "give away", "contest", "sweepstakes", "promo code", "voucher",
+    "coupon", "referral", "refer a friend", "referral reward", "free data",
+    "free plan", "lifetime pro", "win pro", "complimentary", "free subscription",
 )
 EXPIRED_MARKERS = (
     "giveaway has ended", "contest is over", "offer has ended",
@@ -42,8 +45,14 @@ EXPIRED_MARKERS = (
 EMAIL_RE = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
 CREDENTIAL_RE = re.compile(
     r"(?i)\b(password|passwd|pass)\s*[:=]\s*\S+|"
-    r"\b(username|login|email)\s*[:=]\s*\S+@\S+|"
-    r"\b(?:windscribe|vpn)\b.{0,70}\b(?:password|passwd)\s*[:=]"
+    r"\b(username|user|login|email)\s*[:=]\s*\S+|"
+    r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\s*[:|/]\s*\S+|"
+    r"\b(?:windscribe|vpn)\b.{0,90}\b(?:password|passwd|username|login)\s*[:=]"
+)
+UNAUTHORIZED_ACCOUNT_RE = re.compile(
+    r"(?i)\b(?:shared|leaked|stolen|cracked|dumped|borrowed)\s+"
+    r"(?:windscribe\s+)?(?:pro\s+)?(?:accounts?|logins?|credentials?)\b|"
+    r"\b(?:account sharing|shared login|shared credentials|credential dump|login details)\b"
 )
 CODE_PATTERNS = (
     re.compile(
@@ -69,8 +78,9 @@ def clean(value: str) -> str:
 
 
 def contains_credentials(value: str) -> bool:
-    """Reject content that appears to expose account credentials."""
-    return bool(CREDENTIAL_RE.search(value or ""))
+    """Reject exposed credentials and shared/leaked account offers."""
+    text = value or ""
+    return bool(CREDENTIAL_RE.search(text) or UNAUTHORIZED_ACCOUNT_RE.search(text))
 
 
 def redact_personal_data(value: str) -> str:
@@ -142,25 +152,49 @@ def classify(title: str, url: str, text: str) -> list[str]:
     event_signal = any(
         word in focus for word in ("giveaway", "give away", "contest", "sweepstakes")
     )
-    pro_signal = any(word in focus for word in ("windscribe pro", "lifetime pro", "pro voucher", "free pro"))
+    pro_terms = (
+        "windscribe pro", "lifetime pro", "pro voucher", "free pro", "pro account",
+        "pro subscription", "pro upgrade", "upgrade to pro", "pro access",
+        "pro membership", "pro credit", "premium windscribe",
+    )
+    pro_signal = any(term in focus for term in pro_terms)
+    free_access_terms = (
+        "free", "complimentary", "at no cost", "no cost", "$0", "trial",
+        "voucher", "coupon", "promo code", "giveaway", "give away", "contest",
+        "sweepstakes", "credit", "reward", "gift", "bonus", "referral",
+        "refer a friend", "upgrade for free", "free upgrade", "free month",
+        "free year", "win pro",
+    )
+    free_access_signal = any(term in focus for term in free_access_terms)
+
+    referral_signal = any(
+        term in focus for term in ("referafriend", "referral", "refer a friend", "referral reward")
+    )
     if event_signal and pro_signal:
         labels.append("pro_giveaway")
-    if "referafriend" in url_low or "referral" in title_low or "refer a friend" in title_low:
+    if referral_signal:
         labels.append("referral_reward")
-    if any(x in title_low for x in ("promo code", "promo codes", "voucher")) or "promo-codes" in url_low:
+        if pro_signal:
+            labels.append("pro_referral_reward")
+    if pro_signal and free_access_signal:
+        labels.append("free_pro_access")
+    if any(x in title_low for x in ("promo code", "promo codes", "voucher", "coupon")) or "promo-codes" in url_low:
         labels.append("promo_code")
     if "use-for-free" in url_low or "free plan" in title_low or "free vpn" in title_low:
         labels.append("free_plan")
     if "lifetime" in focus and "pro" in focus:
         labels.append("lifetime_pro")
-    paid_signals = ("black friday", "cyber monday", "discount", "off our regular", "buy windscribe", "$")
+    paid_signals = (
+        "black friday", "cyber monday", "discount", "off our regular",
+        "buy windscribe", "sale", "price", "$",
+    )
     if "promo_code" in labels and any(signal in focus for signal in paid_signals):
         labels.append("paid_discount")
     return labels or ["windscribe_related"]
 
 
 def classify_offer_type(categories: list[str], role: str = "offer") -> str:
-    if role == "reference":
+    if role in {"reference", "hub"}:
         if "referral_reward" in categories:
             return "referral_reference"
         if "lifetime_pro" in categories:
@@ -170,8 +204,12 @@ def classify_offer_type(categories: list[str], role: str = "offer") -> str:
         return "reference"
     if "paid_discount" in categories:
         return "paid_discount_code"
+    if "pro_referral_reward" in categories:
+        return "free_pro_referral"
     if "pro_giveaway" in categories or "lifetime_pro" in categories:
         return "free_pro_giveaway"
+    if "free_pro_access" in categories:
+        return "free_pro_opportunity"
     if "referral_reward" in categories:
         return "referral_reward"
     if "free_plan" in categories:
@@ -181,11 +219,18 @@ def classify_offer_type(categories: list[str], role: str = "offer") -> str:
 
 
 def is_alert_candidate(offer: dict) -> bool:
-    """Only alert on new, non-expired Lifetime Pro giveaway posts."""
+    """Alert on any credible, non-expired public route to free Pro access."""
     categories = set(offer.get("category") or [])
+    eligible_types = {
+        "free_pro_giveaway", "free_pro_opportunity", "free_pro_referral",
+    }
+    eligible_categories = {
+        "pro_giveaway", "lifetime_pro", "free_pro_access", "pro_referral_reward",
+    }
     return (
-        offer.get("offer_type") == "free_pro_giveaway"
-        and "lifetime_pro" in categories
+        offer.get("offer_type") in eligible_types
+        and bool(categories & eligible_categories)
+        and "paid_discount" not in categories
         and offer.get("role", "offer") not in {"reference", "hub"}
         and offer.get("status") in {"active_until_date", "needs_manual_verification"}
         and int(offer.get("source_trust_score", 0)) >= 70
@@ -213,14 +258,24 @@ def build_telegram_message(offer: dict) -> str:
     title = clean(offer.get("title", "Windscribe Lifetime Pro giveaway"))[:180]
     summary = clean(offer.get("summary", ""))[:650]
     source_names = ", ".join(offer.get("source_names") or [offer.get("source_name", "Public source")])
+    offer_type = offer.get("offer_type", "free_pro_opportunity")
+    type_labels = {
+        "free_pro_giveaway": "مسابقه / Giveaway",
+        "free_pro_opportunity": "پیشنهاد دسترسی رایگان Pro",
+        "free_pro_referral": "پاداش Referral منتهی به Pro",
+    }
+    codes = ", ".join(offer.get("codes") or [])
     lines = [
-        "🎁 WINDSCRIBE LIFETIME PRO GIVEAWAY",
+        "🎉 WINDSCRIBE PRO ACCESS OPPORTUNITY",
         title,
         "",
+        f"نوع فرصت: {type_labels.get(offer_type, "پیشنهاد Pro")}",
         f"اعتبار منبع: {trust}/100 ({trust_label})",
         f"وضعیت: {status}",
         f"منبع: {source_names}",
     ]
+    if codes:
+        lines.append(f"کد عمومی پیدا شده: {codes}")
     if offer.get("published"):
         lines.append(f"تاریخ انتشار: {offer['published']}")
     if offer.get("expiry_date"):
@@ -232,7 +287,7 @@ def build_telegram_message(offer: dict) -> str:
         "لینک مستقیم:",
         str(offer.get("url", "")),
         "",
-        "قبل از شرکت، قوانین و مهلت را در صفحه اصلی بررسی کن. این ربات در مسابقه ثبت‌نام نمی‌کند و کدی را Redeem نمی‌کند.",
+        "این اعلان فقط یک فرصت عمومی را معرفی می‌کند؛ ورود به حساب دیگران، تست رمز عبور یا Redeem خودکار انجام نمی‌شود. شرایط و اعتبار را در منبع اصلی بررسی کن.",
     ])
     return "\n".join(lines)[:3900]
 
@@ -784,7 +839,7 @@ def write_outputs(
         "project": "Windscribe Pro Finder",
         "version": "4.0",
         "last_scan_utc": checked_at,
-        "scope": "Public promotions, giveaways, referral rewards, and free-plan information only. No account credentials.",
+        "scope": "Public legitimate free-Pro opportunities, vouchers, trials, referral rewards, and promotions only. No shared or leaked accounts, credentials, login tests, or redemptions.",
         "offers": offers,
         "scan_errors": errors,
     }
@@ -823,7 +878,10 @@ def write_outputs(
             f"{item.get('source_count', 1)} |"
         )
     table = "\n".join(rows) or "| در اسکن فعلی پیشنهاد قابل نمایش پیدا نشد | — | — | — | — | — | — |"
-    free_pro_count = sum(x.get("offer_type") == "free_pro_giveaway" for x in visible_offers)
+    free_pro_count = sum(
+        x.get("offer_type") in {"free_pro_giveaway", "free_pro_opportunity", "free_pro_referral"}
+        for x in visible_offers
+    )
     discount_count = sum(x.get("offer_type") == "paid_discount_code" for x in visible_offers)
     referral_count = sum("referral_reward" in x.get("category", []) and x.get("last_seen_utc") == checked_at for x in offers)
     archived_count = sum(
@@ -847,9 +905,9 @@ def write_outputs(
     hub_table = "\n".join(hub_rows) or "| — | — |"
 
     error_text = "\n".join(f"- {e}" for e in errors) or "- بدون خطا"
-    readme = f"""# Windscribe Pro Finder 4.0
+    readme = f"""# Windscribe Pro Finder 5.0
 
-پایش چندمنبعی پیشنهادهای عمومی Windscribe با اعلان تلگرام برای مسابقات جدید Lifetime Pro. سیستم بین Giveaway، Referral، طرح رایگان و کد تخفیف پولی تفاوت می‌گذارد.
+پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به Windscribe Pro؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
 **آخرین اسکن UTC:** {checked_at}
 
@@ -862,7 +920,7 @@ def write_outputs(
 {table}
 
 ## خلاصه پایگاه داده
-- فرصت‌های رایگان Pro در اسکن اخیر: {free_pro_count}
+- فرصت‌های عمومی دسترسی رایگان Pro در اسکن اخیر: {free_pro_count}
 - صفحات رسمی توضیح‌دهنده Referral: {referral_count}
 - کدهای تخفیف پولی در اسکن اخیر: {discount_count}
 - موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: {archived_count}
@@ -900,7 +958,7 @@ def write_outputs(
 
 ## اتصال‌ها و اعلان‌ها
 ### Telegram
-دو Secret با نام‌های TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID لازم است. اعلان‌ها فقط برای Giveawayهای Lifetime Pro با اعتبار منبع حداقل 70 و وضعیت غیرمنقضی ارسال می‌شوند. وضعیت اعلان‌های ارسال‌شده در data/alert_state.json نگهداری می‌شود.
+دو Secret با نام‌های TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID لازم است. اعلان‌ها برای هر فرصت عمومی دسترسی رایگان به Pro (Giveaway، Voucher، Trial، Referral یا ارتقای رایگان) با اعتبار منبع حداقل 70 و وضعیت غیرمنقضی ارسال می‌شوند. اطلاعات ورود و حساب‌های اشتراکی حذف می‌شوند و هیچ ورود یا Redeem خودکاری انجام نمی‌شود. وضعیت اعلان‌های ارسال‌شده در data/alert_state.json نگهداری می‌شود.
 
 ### X (بدون هزینه)
 برای جلوگیری از هرگونه هزینه API، جست‌وجوی خودکار X غیرفعال است. لینک حساب رسمی Windscribe و جست‌وجوی عمومی X در فهرست منابع باقی می‌ماند تا در صورت نیاز دستی بررسی شود. هیچ Bearer Token یا اعتبار X لازم نیست و پروژه هیچ درخواست API به X ارسال نمی‌کند.
