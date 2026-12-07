@@ -25,7 +25,7 @@ HEALTH_PATH = DATA_DIR / "source_health.json"
 ALERT_STATE_PATH = DATA_DIR / "alert_state.json"
 README_PATH = ROOT / "README.md"
 
-HEADERS = {"User-Agent": "MultiVPNPremiumFinder/6.0 (public-offer-monitor; no-login)"}
+HEADERS = {"User-Agent": "MultiVPNPremiumFinder/7.0 (public-offer-monitor; no-login)"}
 MAX_ITEMS_PER_SOURCE = 50
 STALE_AFTER_DAYS = 90
 
@@ -45,6 +45,9 @@ PROVIDER_ALIASES = {
     "TunnelBear": ("tunnelbear", "tunnel bear"),
     "NordVPN": ("nordvpn", "nord vpn"),
     "Surfshark": ("surfshark",),
+    "CyberGhost": ("cyberghost", "cyberghost vpn"),
+    "ExpressVPN": ("expressvpn", "express vpn"),
+    "RobinGood VPN": ("robingood vpn", "robingoodvpn", "rgvpn"),
 }
 PROVIDER_PREMIUM_TERMS = {
     "Windscribe": ("windscribe pro", "lifetime pro", "pro voucher", "free pro", "pro account", "pro subscription", "pro upgrade", "upgrade to pro", "pro access", "pro membership", "pro credit", "premium windscribe", "pro for free", "get pro for free"),
@@ -54,6 +57,9 @@ PROVIDER_PREMIUM_TERMS = {
     "TunnelBear": ("tunnelbear unlimited", "unlimited plan", "paid tunnelbear", "tunnelbear paid"),
     "NordVPN": ("nordvpn", "nordvpn prime", "nordvpn ultimate", "nordvpn complete", "nordvpn plus", "nordvpn premium", "prime plan", "ultimate max", "complete max", "premium plan"),
     "Surfshark": ("surfshark", "surfshark one", "surfshark starter", "surfshark one+", "surfshark premium", "premium plan"),
+    "CyberGhost": ("cyberghost vpn", "cyberghost premium", "premium plan", "free trial", "free access"),
+    "ExpressVPN": ("expressvpn", "express vpn", "premium plan", "free trial", "free access"),
+    "RobinGood VPN": ("robingood vpn", "vpn service", "subscription", "premium plan"),
 }
 GENERIC_PREMIUM_TERMS = (
     "premium account", "premium subscription", "premium plan", "paid plan",
@@ -69,6 +75,8 @@ FREE_ENTITLEMENT_TERMS = (
     "free membership", "100% off", "100 percent off", "referral reward",
     "free access", "free gift", "gifted subscription", "free for 30 days",
     "30-day free trial", "30 day free trial", "one month free", "one year free",
+    "for free", "free of charge", "as a gift", "months free", "month free",
+    "meses gratis", "mes gratis", "gratis", "free months",
 )
 
 EXPIRED_MARKERS = (
@@ -345,7 +353,11 @@ def build_telegram_message(offer: dict) -> str:
         lines.append(f"تاریخ انتشار: {offer['published']}")
     if offer.get("expiry_date"):
         lines.append(f"تاریخ پایان: {offer['expiry_date']}")
-    if offer.get("trial_days"):
+    if offer.get("trial_durations"):
+        lines.append("مدت دوره آزمایشی: " + "، ".join(offer["trial_durations"]))
+    elif offer.get("trial_hours"):
+        lines.append(f"مدت دوره آزمایشی: {offer['trial_hours']} ساعت")
+    elif offer.get("trial_days"):
         lines.append(f"مدت دوره آزمایشی: {offer['trial_days']} روز")
     if offer.get("trial_requires_payment_method"):
         lines.append("⚠️ شروع دوره به کارت بانکی یا PayPal نیاز دارد.")
@@ -478,7 +490,10 @@ def status_for(
     if expiry:
         return "active_until_date" if expiry >= date.today() else "expired_or_ended"
     low = (value or "").lower()
-    if source_kind in {"community_rss", "official_youtube", "x_api", "discord_api"} and any(
+    if source_kind in {
+        "community_rss", "official_youtube", "x_api", "discord_api",
+        "telegram_public_channel", "official_telegram_channel",
+    } and any(
         marker in low for marker in EXPIRED_MARKERS
     ):
         return "expired_or_ended"
@@ -720,6 +735,87 @@ def fetch_discord_messages(source: dict) -> list[dict]:
     return results
 
 
+TELEGRAM_CONFIG_RE = re.compile(
+    r"(?i)\b(?:vless|vmess|trojan|ss|ssr|wireguard)://|"
+    r"(?:^|\s)(?:server|port|secret|password)\s*[:=]"
+)
+
+
+def telegram_channel_username(url: str) -> str:
+    """Accept only Telegram's public web-preview URL form."""
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or parsed.netloc.lower() not in {"t.me", "www.t.me"}:
+        raise ValueError("Telegram sources must use https://t.me/s/<public_channel>.")
+    parts = [part for part in parsed.path.split("/") if part]
+    if len(parts) != 2 or parts[0].lower() != "s":
+        raise ValueError("Telegram sources must use the public preview path /s/<channel>.")
+    channel = parts[1]
+    if not re.fullmatch(r"[A-Za-z0-9_]{5,32}", channel):
+        raise ValueError("Invalid public Telegram channel username.")
+    return channel
+
+
+def telegram_public_items(source: dict, html_text: str, channel: str) -> list[dict]:
+    """Parse only readable posts from a public t.me/s channel preview."""
+    soup = BeautifulSoup(html_text or "", "html.parser")
+    wrappers = soup.select(".tgme_widget_message_wrap")
+    if not wrappers:
+        wrappers = soup.select(".tgme_widget_message")
+
+    results = []
+    for wrapper in wrappers[-MAX_ITEMS_PER_SOURCE:]:
+        message = wrapper.select_one(".tgme_widget_message") or wrapper
+        text_node = message.select_one(".tgme_widget_message_text")
+        if not text_node:
+            continue
+
+        post_text = clean(text_node.get_text(" ", strip=True))
+        if not post_text or TELEGRAM_CONFIG_RE.search(post_text):
+            continue
+
+        external_links = []
+        for anchor in text_node.select("a[href]"):
+            href = str(anchor.get("href", "")).strip()
+            link = urlsplit(href)
+            if link.scheme in {"http", "https"} and link.netloc.lower() not in {"t.me", "www.t.me"}:
+                normalized = normalize_url(href)
+                if normalized not in external_links:
+                    external_links.append(normalized)
+        if external_links:
+            post_text += " | links: " + " ".join(external_links[:5])
+
+        post_key = str(message.get("data-post", "")).strip()
+        date_link = message.select_one("a.tgme_widget_message_date[href]")
+        post_url = (
+            "https://t.me/" + post_key
+            if re.fullmatch(r"[A-Za-z0-9_]+/\d+", post_key)
+            else (date_link.get("href") if date_link else source["url"])
+        )
+        time_node = message.select_one("time[datetime]")
+        published = time_node.get("datetime") if time_node else None
+
+        item = social_item(
+            source=source,
+            title=post_text[:180],
+            text=post_text,
+            url=post_url,
+            published=published,
+            source_url=source["url"],
+            source_name=f"{source['name']} · @{channel}",
+        )
+        if item:
+            results.append(item)
+    return results
+
+
+def fetch_telegram_public(source: dict) -> list[dict]:
+    """Fetch recent posts from a public Telegram HTML preview; no login or bot token."""
+    channel = telegram_channel_username(source["url"])
+    response = requests.get(source["url"], headers=HEADERS, timeout=25)
+    response.raise_for_status()
+    return telegram_public_items(source, response.text, channel)
+
+
 def fetch_source(source: dict) -> list[dict]:
     url = source["url"]
     parsed = urlsplit(url)
@@ -737,6 +833,9 @@ def fetch_source(source: dict) -> list[dict]:
 
     if source_type == "discord_api":
         return fetch_discord_messages(source)
+
+    if source_type == "telegram_public":
+        return fetch_telegram_public(source)
 
     if source_type == "rss":
         feed = feedparser.parse(url, request_headers=HEADERS)
@@ -801,7 +900,7 @@ def fetch_source(source: dict) -> list[dict]:
 def parse_trial_days(value: str) -> int | None:
     """Extract a stated free-trial duration without guessing."""
     match = re.search(
-        r"(?i)\b(?:(\d+)[ -]?day(?:s)?(?:\s+(?:free|vpn))*\s+trial|free trial for (\d+) days|free\s+(\d+)[ -]?day(?:s)?(?:\s+vpn)?\s+trial)\b",
+        r"(?i)\b(?:(\d+)[ -]?day(?:s)?(?:\s+(?:free|vpn|android|ios|desktop|windows|macos|mobile))*\s+trial|free trial for (\d+) days|free\s+(\d+)[ -]?day(?:s)?(?:\s+(?:vpn|android|ios|desktop|windows|macos|mobile))?\s+trial)\b",
         value or "",
     )
     if not match:
@@ -809,12 +908,51 @@ def parse_trial_days(value: str) -> int | None:
     return int(next(group for group in match.groups() if group))
 
 
+def parse_trial_hours(value: str) -> int | None:
+    """Extract an explicitly stated trial duration in hours."""
+    match = re.search(
+        r"(?i)\b(\d+)[ -]?hours?\b.{0,35}\btrial\b|\btrial\b.{0,35}\b(\d+)[ -]?hours?\b",
+        value or "",
+    )
+    if not match:
+        return None
+    return int(next(group for group in match.groups() if group))
+
+
+def parse_trial_duration_summary(value: str) -> list[str]:
+    """Collect platform-specific trial durations stated near the word trial."""
+    found = []
+    for unit, pattern in (
+        ("hours", re.compile(r"(?i)\b(\d+)[ -]?hours?\b")),
+        ("days", re.compile(r"(?i)\b(\d+)[ -]?days?\b")),
+    ):
+        for match in pattern.finditer(value or ""):
+            context = (value or "")[match.start():min(len(value or ""), match.end() + 55)]
+            if not re.search(r"(?i)\btrial\b", context):
+                continue
+            platform = next(
+                (
+                    name for name in ("desktop", "windows", "macos", "android", "ios", "mobile")
+                    if re.search(rf"(?i)\b{re.escape(name)}\b", context)
+                ),
+                None,
+            )
+            label = f"{match.group(1)} {unit}"
+            if platform:
+                label += f" ({platform})"
+            if label not in found:
+                found.append(label)
+    return found[:6]
+
+
 def offer_from(item: dict, checked_at: str) -> dict:
     full_text = clean(item["title"] + " " + item["text"])
     safe_text = relevant_snippet(item["text"])
     full_text_low = full_text.lower()
     trial_days = parse_trial_days(full_text)
-    has_trial = trial_days is not None or "free trial" in full_text_low or "trial period" in full_text_low
+    trial_hours = parse_trial_hours(full_text)
+    trial_durations = parse_trial_duration_summary(full_text)
+    has_trial = bool(trial_days or trial_hours or trial_durations) or "free trial" in full_text_low or "trial period" in full_text_low
     provider = detect_provider(full_text, item.get("provider"))
     categories = classify(item["title"], item["url"], item["text"], provider)
     codes = extract_codes(item["text"])
@@ -854,6 +992,8 @@ def offer_from(item: dict, checked_at: str) -> dict:
         "last_checked_utc": checked_at,
         "last_seen_utc": checked_at,
         "trial_days": trial_days,
+        "trial_hours": trial_hours,
+        "trial_durations": trial_durations,
         "trial_requires_payment_method": has_trial and any(
             term in full_text_low
             for term in ("payment method", "credit card", "paypal", "payment details", "card details")
@@ -866,6 +1006,10 @@ def offer_from(item: dict, checked_at: str) -> dict:
                 "after the 7-day trial, you will be charged",
                 "after the trial, you will be charged",
                 "charged after the trial", "charged when the trial ends",
+                "charged on the last day", "billed at the end of the free trial",
+                "you will be billed", "subscription to continue",
+                "cancel before it ends", "cancel the trial before",
+                "avoid renewal", "auto-renewal",
             )
         ),
         "verification_note": (
@@ -891,6 +1035,10 @@ def merge_offer(existing: dict, incoming: dict) -> dict:
     for field in ("trial_requires_payment_method", "trial_auto_renews"):
         merged[field] = bool(existing.get(field) or incoming.get(field))
     merged["trial_days"] = incoming.get("trial_days") or existing.get("trial_days")
+    merged["trial_hours"] = incoming.get("trial_hours") or existing.get("trial_hours")
+    merged["trial_durations"] = list(dict.fromkeys(
+        (existing.get("trial_durations") or []) + (incoming.get("trial_durations") or [])
+    ))
     merged["offer_type"] = incoming.get("offer_type", existing.get("offer_type", "reference_or_other"))
 
     # Prefer the highest-trust source for the primary title and link.
@@ -970,7 +1118,7 @@ def write_outputs(
     DATA_DIR.mkdir(exist_ok=True)
     payload = {
         "project": "Multi-VPN Premium Finder",
-        "version": "6.0",
+        "version": "7.0",
         "last_scan_utc": checked_at,
         "scope": "Public legitimate free-premium opportunities across Windscribe, Proton VPN, PrivadoVPN, hide.me, and TunnelBear. No shared or leaked accounts, credentials, login tests, or redemptions.",
         "offers": offers,
@@ -1042,13 +1190,13 @@ def write_outputs(
     hub_table = "\n".join(hub_rows) or "| — | — |"
 
     error_text = "\n".join(f"- {e}" for e in errors) or "- بدون خطا"
-    readme = f"""# Multi-VPN Premium Finder 6.0
+    readme = f"""# Multi-VPN Premium Finder 7.0
 
-پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me، TunnelBear، NordVPN و Surfshark؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
+پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me، TunnelBear، NordVPN، Surfshark، CyberGhost و ExpressVPN؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
 **آخرین اسکن UTC:** {checked_at}
 
-> این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، انجمن‌های عمومی و کانال رسمی YouTube را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
+> این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، پیش‌نمایش عمومی کانال‌های Telegram و انجمن‌های عمومی را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
 
 ## پیشنهادها
 
@@ -1111,11 +1259,15 @@ def write_outputs(
 - TunnelBear
 - NordVPN
 - Surfshark
+- CyberGhost
+- ExpressVPN
+- RobinGood VPN
 
 ### منابع عمومی
 - جست‌وجوی عمومی Reddit و انجمن‌های VPN
 - Google News RSS برای خبرها و مسابقات عمومی مرتبط
 - صفحات رسمی طرح‌ها و شرایط هر ارائه‌دهنده
+- پیش‌نمایش عمومی کانال‌های Telegram در t.me/s (بدون ورود یا Bot Token)
 - کانال‌های عمومی YouTube و شبکه‌های اجتماعی (در صورت دسترسی مجاز)
 
 نتایج اجتماعی صرفاً سرنخ هستند؛ لینک اصلی، تاریخ و شرایط هر پیشنهاد باید پیش از استفاده دستی بررسی شود. هیچ پرداختی برای X یا Discord لازم نیست.
@@ -1137,7 +1289,7 @@ def write_outputs(
 - [راهنمای تبلیغات و تخفیف‌ها](https://windscribe.com/knowledge-base/articles/does-windscribe-have-any-promotions)
 - [کدهای تخفیف](https://windscribe.com/blog/windscribe-promo-codes/)
 
-برای افزودن منابع عمومی HTTPS یا RSS، فایل sources.json را ویرایش کن. فقط منابع عمومی را اضافه کن؛ صفحات ورود یا منابع حاوی اطلاعات حساب را اضافه نکن.
+برای افزودن منابع عمومی HTTPS یا RSS، فایل sources.json را ویرایش کن. برای Telegram فقط از URL عمومی https://t.me/s/<channel> استفاده کن؛ صفحات ورود، کانال‌های خصوصی، تنظیمات Proxy/VLESS و منابع حاوی اطلاعات حساب را اضافه نکن.
 """
     README_PATH.write_text(readme, encoding="utf-8")
 
