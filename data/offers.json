@@ -1,7 +1,58 @@
 {
   "project": "Windscribe Pro Finder",
-  "last_scan_utc": null,
-  "scope": "Public promotions, giveaways, referral rewards, and free-plan information only. No account credentials.",
-  "offers": [],
-  "scan_errors": []
+  "last_scan_utc": "2026-12-07T01:02:36+00:00",
+  "scope": "Public promotions and free-plan information only. No account credentials.",
+  "offers": [
+    {
+      "id": "16815b4e020370",
+      "title": "Free VPN: Get Pro Features for $0 | Windscribe",
+      "category": [
+        "pro_giveaway",
+        "referral_reward",
+        "free_plan"
+      ],
+      "codes": [],
+      "status": "needs_manual_verification",
+      "expiry_date": null,
+      "published": null,
+      "source_kind": "official_page",
+      "trusted_source": true,
+      "source_url": "https://windscribe.com/features/use-for-free",
+      "url": "https://windscribe.com/features/use-for-free",
+      "summary": "Free VPN: Get Pro Features for $0 | Windscribe Get a Free VPN With Pro Features Most free VPNs treat your data like an all-you-can-eat buffet for advertisers. We don't. Get military-grade encryption, 10 global locations, and actual privacy for $0. No credit card required No hidden catch No data logging, ever Download Windscribe Free Set Up Your Free Windscribe Account in 3 Steps Step 1 Grab the App Download the app f",
+      "last_checked_utc": "2026-12-07T01:02:36+00:00",
+      "verification_note": "منبع رسمی؛ شرایط و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
+      "first_seen_utc": "2026-12-07T01:02:36+00:00"
+    },
+    {
+      "id": "206d045a3856d8",
+      "title": "Windscribe Voucher & Promo Codes (100% Guaranteed)",
+      "category": [
+        "pro_giveaway",
+        "referral_reward",
+        "promo_code",
+        "free_plan"
+      ],
+      "codes": [
+        "Codes",
+        "tions",
+        "Code",
+        "code"
+      ],
+      "status": "needs_manual_verification",
+      "expiry_date": null,
+      "published": null,
+      "source_kind": "official_page",
+      "trusted_source": true,
+      "source_url": "https://windscribe.com/blog/windscribe-promo-codes/",
+      "url": "https://windscribe.com/blog/windscribe-promo-codes/",
+      "summary": "Windscribe Voucher & Promo Codes (100% Guaranteed) Get Windscribe Must-Reads Announcements Opinions Technical Get Windscribe Must-Reads Announcements Opinions Technical Guides and Tutorials Windscribe Voucher & Promo Codes (100% Tried and Tested) Rebecca Rosenberg November 6, 2026 We know how much you gremlins love saving a few dollars, so check this page frequently for opportunities to buy Windscribe at a discount. ",
+      "last_checked_utc": "2026-12-07T01:02:36+00:00",
+      "verification_note": "منبع رسمی؛ شرایط و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
+      "first_seen_utc": "2026-12-07T01:02:36+00:00"
+    }
+  ],
+  "scan_errors": [
+    "Windscribe official referral program: HTTPError: 404 Client Error: Not Found for url: https://windscribe.com/refer-a-friend"
+  ]
 }
