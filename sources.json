@@ -100,29 +100,48 @@
       "trust_score": 75,
       "match_any": [
         "windscribe",
-        "pro",
-        "giveaway",
-        "contest",
+        "pro account",
+        "pro subscription",
+        "pro upgrade",
+        "upgrade to pro",
+        "free upgrade",
+        "free trial",
+        "pro trial",
+        "free month",
+        "free year",
         "voucher",
         "promo",
-        "lifetime"
+        "coupon",
+        "credit",
+        "referral",
+        "giveaway",
+        "contest",
+        "lifetime pro"
       ],
-      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=free%20pro%20OR%20giveaway%20OR%20contest%20OR%20promo%20OR%20lifetime&restrict_sr=1&sort=new&t=year"
+      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=%22free%20pro%22%20OR%20%22pro%20account%22%20OR%20%22free%20upgrade%22%20OR%20%22pro%20trial%22%20OR%20voucher%20OR%20promo%20OR%20credit%20OR%20referral%20OR%20giveaway&restrict_sr=1&sort=new&t=year"
     },
     {
-      "name": "Windscribe subreddit Lifetime Pro giveaway search",
+      "name": "Windscribe subreddit Pro access search",
       "type": "rss",
       "role": "offer",
       "source_kind": "community_rss",
       "trust_score": 75,
       "match_any": [
-        "lifetime pro",
-        "lifetime voucher",
+        "windscribe",
+        "pro account",
         "free pro",
+        "pro subscription",
+        "free upgrade",
+        "pro trial",
+        "voucher",
+        "credit",
+        "referral",
+        "free month",
+        "free year",
         "giveaway",
         "contest"
       ],
-      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=%22lifetime%20pro%22%20OR%20%22lifetime%20voucher%22%20OR%20%22free%20pro%22%20OR%20giveaway%20OR%20contest&restrict_sr=1&sort=new&t=all"
+      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=%22pro%20account%22%20OR%20%22free%20pro%22%20OR%20%22pro%20subscription%22%20OR%20%22free%20upgrade%22%20OR%20%22pro%20trial%22%20OR%20voucher%20OR%20credit%20OR%20referral&restrict_sr=1&sort=new&t=year"
     },
     {
       "name": "Windscribe subreddit latest posts",
@@ -131,12 +150,21 @@
       "source_kind": "community_rss",
       "trust_score": 70,
       "match_any": [
-        "giveaway",
-        "contest",
+        "pro account",
+        "free pro",
+        "pro subscription",
+        "pro upgrade",
+        "free upgrade",
+        "pro trial",
+        "free trial",
         "voucher",
         "promo",
-        "lifetime pro",
-        "free pro"
+        "coupon",
+        "credit",
+        "referral",
+        "giveaway",
+        "contest",
+        "lifetime pro"
       ],
       "url": "https://www.reddit.com/r/Windscribe/new/.rss"
     },
@@ -147,12 +175,22 @@
       "source_kind": "official_youtube",
       "trust_score": 90,
       "match_any": [
+        "pro account",
+        "free pro",
+        "pro subscription",
+        "free upgrade",
+        "pro trial",
+        "free trial",
+        "free month",
+        "free year",
+        "voucher",
+        "promo",
+        "coupon",
+        "credit",
+        "referral",
         "giveaway",
         "contest",
-        "promo",
-        "free pro",
-        "lifetime",
-        "voucher"
+        "lifetime"
       ],
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCL63ktaSZHYDyeryv5ROoxg",
       "match_title_only": true
@@ -184,59 +222,78 @@
       "note": "لینک عمومی X برای بررسی دستی؛ بدون API و بدون هزینه"
     },
     {
-      "name": "Reddit global Windscribe Lifetime Pro search",
+      "name": "Reddit global Windscribe Pro access search",
       "type": "rss",
       "role": "offer",
       "source_kind": "community_rss",
       "trust_score": 75,
       "match_any": [
         "windscribe",
-        "lifetime pro",
+        "pro account",
+        "free pro",
+        "pro upgrade",
+        "free upgrade",
+        "pro trial",
+        "free trial",
+        "voucher",
+        "coupon",
+        "credit",
+        "referral",
         "giveaway",
         "contest",
-        "voucher",
-        "free pro"
+        "lifetime pro"
       ],
-      "url": "https://www.reddit.com/search.rss?q=%22Windscribe%22%20(%22lifetime%20pro%22%20OR%20giveaway%20OR%20contest%20OR%20voucher)&sort=new&t=year"
+      "url": "https://www.reddit.com/search.rss?q=%22Windscribe%22%20(%22pro%20account%22%20OR%20%22free%20pro%22%20OR%20%22pro%20upgrade%22%20OR%20%22free%20trial%22%20OR%20voucher%20OR%20coupon%20OR%20credit%20OR%20referral%20OR%20giveaway)&sort=new&t=year"
     },
     {
-      "name": "r/VPN Windscribe giveaway search",
+      "name": "r/VPN Windscribe Pro access search",
       "type": "rss",
       "role": "offer",
       "source_kind": "community_rss",
       "trust_score": 75,
       "match_any": [
         "windscribe",
-        "giveaway",
-        "contest",
-        "lifetime pro",
+        "pro account",
+        "free pro",
+        "pro subscription",
+        "free upgrade",
+        "pro trial",
         "voucher",
-        "free pro"
+        "credit",
+        "referral",
+        "giveaway",
+        "contest"
       ],
-      "url": "https://www.reddit.com/r/VPN/search.rss?q=Windscribe%20(giveaway%20OR%20contest%20OR%20%22lifetime%20pro%22%20OR%20voucher)&restrict_sr=1&sort=new&t=year"
+      "url": "https://www.reddit.com/r/VPN/search.rss?q=Windscribe%20(%22pro%20account%22%20OR%20%22free%20pro%22%20OR%20%22free%20upgrade%22%20OR%20%22pro%20trial%22%20OR%20voucher%20OR%20credit%20OR%20referral%20OR%20giveaway)&restrict_sr=1&sort=new&t=year"
     },
     {
-      "name": "Google News Windscribe giveaway search",
+      "name": "Google News Windscribe Pro access search",
       "type": "rss",
       "role": "offer",
       "source_kind": "public_search_rss",
       "trust_score": 70,
       "match_any": [
         "windscribe",
-        "giveaway",
-        "contest",
-        "lifetime pro",
+        "pro account",
+        "free pro",
+        "pro upgrade",
+        "free upgrade",
+        "pro trial",
+        "free trial",
         "voucher",
-        "free pro"
+        "credit",
+        "referral",
+        "giveaway",
+        "contest"
       ],
-      "url": "https://news.google.com/rss/search?q=Windscribe%20(Lifetime%20Pro%20OR%20giveaway%20OR%20contest%20OR%20voucher)&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=Windscribe%20(%22Pro%20account%22%20OR%20%22free%20Pro%22%20OR%20%22Pro%20upgrade%22%20OR%20%22free%20trial%22%20OR%20voucher%20OR%20credit%20OR%20referral%20OR%20giveaway)&hl=en-US&gl=US&ceid=US:en"
     }
   ],
   "community_hubs": [
     {
       "name": "Windscribe Discord",
       "url": "https://discord.gg/vpn",
-      "note": "لینک عمومی انجمن برای مراجعه دستی؛ بدون عضویت مجاز بات، محتوای کانال‌ها قابل پایش خودکار نیست."
+      "note": "لینک عمومی انجمن برای مراجعه دستی؛ بدون عضویت مجاز بات، محتوای کانال‌ها پایش خودکار نمی‌شود."
     },
     {
       "name": "r/Windscribe",
