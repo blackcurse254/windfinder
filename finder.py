@@ -269,7 +269,7 @@ def build_telegram_message(offer: dict) -> str:
         "🎉 WINDSCRIBE PRO ACCESS OPPORTUNITY",
         title,
         "",
-        f"نوع فرصت: {type_labels.get(offer_type, "پیشنهاد Pro")}",
+        f"نوع فرصت: {type_labels.get(offer_type, 'پیشنهاد Pro')}",
         f"اعتبار منبع: {trust}/100 ({trust_label})",
         f"وضعیت: {status}",
         f"منبع: {source_names}",
