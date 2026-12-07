@@ -1,4 +1,6 @@
+import json
 import unittest
+from pathlib import Path
 from datetime import date
 
 import finder
@@ -273,6 +275,16 @@ class FinderTests(unittest.TestCase):
         )
         self.assertIn("pro_giveaway", categories)
         self.assertIn("lifetime_pro", categories)
+
+    def test_free_source_configuration_has_no_paid_or_server_bot_api(self):
+        config = json.loads(Path("sources.json").read_text(encoding="utf-8"))
+        source_types = {source.get("type") for source in config["sources"]}
+        self.assertNotIn("x_api", source_types)
+        self.assertNotIn("discord_api", source_types)
+        names = {source["name"] for source in config["sources"]}
+        self.assertIn("Reddit global Windscribe Lifetime Pro search", names)
+        self.assertIn("r/VPN Windscribe giveaway search", names)
+        self.assertIn("Google News Windscribe giveaway search", names)
 
 
 if __name__ == "__main__":
