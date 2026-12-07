@@ -265,6 +265,15 @@ class FinderTests(unittest.TestCase):
         self.assertNotIn("person@example.com", item["title"])
         self.assertIn("[email redacted]", item["text"])
 
+    def test_giveaway_signal_can_appear_after_first_sentence(self):
+        categories = finder.classify(
+            "Windscribe community update",
+            "https://x.com/example/status/1",
+            "A community update. Later in the post: enter our Lifetime Pro giveaway contest.",
+        )
+        self.assertIn("pro_giveaway", categories)
+        self.assertIn("lifetime_pro", categories)
+
 
 if __name__ == "__main__":
     unittest.main()
