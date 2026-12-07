@@ -585,11 +585,11 @@
       "match_any": [
         "tunnelbear",
         "free",
-        "paid",
-        "unlimited data",
-        "2gb"
+        "unlimited",
+        "premium",
+        "paid plan"
       ],
-      "url": "https://help.tunnelbear.com/hc/en-us/articles/360059027431-What-is-the-difference-between-a-free-and-paid-TunnelBear-account",
+      "url": "https://www.tunnelbear.com/pricing/",
       "provider": "TunnelBear"
     },
     {
