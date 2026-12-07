@@ -11,7 +11,8 @@
         "free plan",
         "refer a friend"
       ],
-      "url": "https://windscribe.com/features/use-for-free"
+      "url": "https://windscribe.com/features/use-for-free",
+      "provider": "Windscribe"
     },
     {
       "name": "Windscribe official referral program",
@@ -24,7 +25,8 @@
         "pro free",
         "referral"
       ],
-      "url": "https://windscribe.com/referafriend"
+      "url": "https://windscribe.com/referafriend",
+      "provider": "Windscribe"
     },
     {
       "name": "Windscribe official promo-code page",
@@ -37,7 +39,8 @@
         "voucher",
         "windscribe"
       ],
-      "url": "https://windscribe.com/blog/windscribe-promo-codes/"
+      "url": "https://windscribe.com/blog/windscribe-promo-codes/",
+      "provider": "Windscribe"
     },
     {
       "name": "Windscribe referral program FAQ",
@@ -50,7 +53,8 @@
         "pro plan",
         "free"
       ],
-      "url": "https://windscribe.com/knowledge-base/articles/does-windscribe-have-a-referral-or-affiliate-program"
+      "url": "https://windscribe.com/knowledge-base/articles/does-windscribe-have-a-referral-or-affiliate-program",
+      "provider": "Windscribe"
     },
     {
       "name": "Windscribe referral account-linking instructions",
@@ -63,7 +67,8 @@
         "account linking",
         "bonus"
       ],
-      "url": "https://windscribe.com/knowledge-base/articles/referral-and-affiliate-account-linking-instructions"
+      "url": "https://windscribe.com/knowledge-base/articles/referral-and-affiliate-account-linking-instructions",
+      "provider": "Windscribe"
     },
     {
       "name": "Windscribe Lifetime Pro and contests FAQ",
@@ -76,7 +81,8 @@
         "contest",
         "giveaway"
       ],
-      "url": "https://windscribe.com/knowledge-base/articles/do-you-offer-lifetime-accounts"
+      "url": "https://windscribe.com/knowledge-base/articles/do-you-offer-lifetime-accounts",
+      "provider": "Windscribe"
     },
     {
       "name": "Windscribe promotions FAQ",
@@ -90,7 +96,8 @@
         "christmas",
         "black friday"
       ],
-      "url": "https://windscribe.com/knowledge-base/articles/does-windscribe-have-any-promotions"
+      "url": "https://windscribe.com/knowledge-base/articles/does-windscribe-have-any-promotions",
+      "provider": "Windscribe"
     },
     {
       "name": "Windscribe subreddit offer search",
@@ -118,7 +125,8 @@
         "contest",
         "lifetime pro"
       ],
-      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=%22free%20pro%22%20OR%20%22pro%20account%22%20OR%20%22free%20upgrade%22%20OR%20%22pro%20trial%22%20OR%20voucher%20OR%20promo%20OR%20credit%20OR%20referral%20OR%20giveaway&restrict_sr=1&sort=new&t=year"
+      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=%22free%20pro%22%20OR%20%22pro%20account%22%20OR%20%22free%20upgrade%22%20OR%20%22pro%20trial%22%20OR%20voucher%20OR%20promo%20OR%20credit%20OR%20referral%20OR%20giveaway&restrict_sr=1&sort=new&t=year",
+      "provider": "Windscribe"
     },
     {
       "name": "Windscribe subreddit Pro access search",
@@ -141,7 +149,8 @@
         "giveaway",
         "contest"
       ],
-      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=%22pro%20account%22%20OR%20%22free%20pro%22%20OR%20%22pro%20subscription%22%20OR%20%22free%20upgrade%22%20OR%20%22pro%20trial%22%20OR%20voucher%20OR%20credit%20OR%20referral&restrict_sr=1&sort=new&t=year"
+      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=%22pro%20account%22%20OR%20%22free%20pro%22%20OR%20%22pro%20subscription%22%20OR%20%22free%20upgrade%22%20OR%20%22pro%20trial%22%20OR%20voucher%20OR%20credit%20OR%20referral&restrict_sr=1&sort=new&t=year",
+      "provider": "Windscribe"
     },
     {
       "name": "Windscribe subreddit latest posts",
@@ -166,7 +175,8 @@
         "contest",
         "lifetime pro"
       ],
-      "url": "https://www.reddit.com/r/Windscribe/new/.rss"
+      "url": "https://www.reddit.com/r/Windscribe/new/.rss",
+      "provider": "Windscribe"
     },
     {
       "name": "Windscribe official YouTube channel",
@@ -193,7 +203,8 @@
         "lifetime"
       ],
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCL63ktaSZHYDyeryv5ROoxg",
-      "match_title_only": true
+      "match_title_only": true,
+      "provider": "Windscribe"
     },
     {
       "name": "Windscribe Discord public server directory",
@@ -201,7 +212,8 @@
       "role": "hub",
       "source_kind": "discord_directory",
       "trust_score": 80,
-      "url": "https://discord.com/servers/windscribe-435955361955053579"
+      "url": "https://discord.com/servers/windscribe-435955361955053579",
+      "provider": "Windscribe"
     },
     {
       "name": "Windscribe official X account recent posts",
@@ -210,7 +222,8 @@
       "source_kind": "community_social",
       "trust_score": 95,
       "url": "https://x.com/Windscribe",
-      "note": "لینک عمومی X برای بررسی دستی؛ بدون API و بدون هزینه"
+      "note": "لینک عمومی X برای بررسی دستی؛ بدون API و بدون هزینه",
+      "provider": "Windscribe"
     },
     {
       "name": "X public Windscribe giveaway search",
@@ -219,7 +232,8 @@
       "source_kind": "community_social",
       "trust_score": 75,
       "url": "https://x.com/search?q=Windscribe%20(giveaway%20OR%20contest%20OR%20%22lifetime%20pro%22)",
-      "note": "لینک عمومی X برای بررسی دستی؛ بدون API و بدون هزینه"
+      "note": "لینک عمومی X برای بررسی دستی؛ بدون API و بدون هزینه",
+      "provider": "Windscribe"
     },
     {
       "name": "Reddit global Windscribe Pro access search",
@@ -243,7 +257,8 @@
         "contest",
         "lifetime pro"
       ],
-      "url": "https://www.reddit.com/search.rss?q=%22Windscribe%22%20(%22pro%20account%22%20OR%20%22free%20pro%22%20OR%20%22pro%20upgrade%22%20OR%20%22free%20trial%22%20OR%20voucher%20OR%20coupon%20OR%20credit%20OR%20referral%20OR%20giveaway)&sort=new&t=year"
+      "url": "https://www.reddit.com/search.rss?q=%22Windscribe%22%20(%22pro%20account%22%20OR%20%22free%20pro%22%20OR%20%22pro%20upgrade%22%20OR%20%22free%20trial%22%20OR%20voucher%20OR%20coupon%20OR%20credit%20OR%20referral%20OR%20giveaway)&sort=new&t=year",
+      "provider": "Windscribe"
     },
     {
       "name": "r/VPN Windscribe Pro access search",
@@ -264,7 +279,8 @@
         "giveaway",
         "contest"
       ],
-      "url": "https://www.reddit.com/r/VPN/search.rss?q=Windscribe%20(%22pro%20account%22%20OR%20%22free%20pro%22%20OR%20%22free%20upgrade%22%20OR%20%22pro%20trial%22%20OR%20voucher%20OR%20credit%20OR%20referral%20OR%20giveaway)&restrict_sr=1&sort=new&t=year"
+      "url": "https://www.reddit.com/r/VPN/search.rss?q=Windscribe%20(%22pro%20account%22%20OR%20%22free%20pro%22%20OR%20%22free%20upgrade%22%20OR%20%22pro%20trial%22%20OR%20voucher%20OR%20credit%20OR%20referral%20OR%20giveaway)&restrict_sr=1&sort=new&t=year",
+      "provider": "Windscribe"
     },
     {
       "name": "Google News Windscribe Pro access search",
@@ -286,7 +302,8 @@
         "giveaway",
         "contest"
       ],
-      "url": "https://news.google.com/rss/search?q=Windscribe%20(%22Pro%20account%22%20OR%20%22free%20Pro%22%20OR%20%22Pro%20upgrade%22%20OR%20%22free%20trial%22%20OR%20voucher%20OR%20credit%20OR%20referral%20OR%20giveaway)&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=Windscribe%20(%22Pro%20account%22%20OR%20%22free%20Pro%22%20OR%20%22Pro%20upgrade%22%20OR%20%22free%20trial%22%20OR%20voucher%20OR%20credit%20OR%20referral%20OR%20giveaway)&hl=en-US&gl=US&ceid=US:en",
+      "provider": "Windscribe"
     },
     {
       "name": "Reddit recent-month Windscribe Pro access search",
@@ -311,7 +328,8 @@
         "gift",
         "complimentary"
       ],
-      "url": "https://www.reddit.com/search.rss?q=%22Windscribe%22%20(%22Pro%22%20AND%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20credit%20OR%20referral%20OR%20giveaway%20OR%20contest))&sort=new&t=month"
+      "url": "https://www.reddit.com/search.rss?q=%22Windscribe%22%20(%22Pro%22%20AND%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20credit%20OR%20referral%20OR%20giveaway%20OR%20contest))&sort=new&t=month",
+      "provider": "Windscribe"
     },
     {
       "name": "Google News recent-week Windscribe Pro access search",
@@ -337,7 +355,299 @@
         "gift",
         "complimentary"
       ],
-      "url": "https://news.google.com/rss/search?q=Windscribe%20Pro%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20credit%20OR%20referral%20OR%20giveaway%20OR%20contest)%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=Windscribe%20Pro%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20credit%20OR%20referral%20OR%20giveaway%20OR%20contest)%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+      "provider": "Windscribe"
+    },
+    {
+      "name": "Proton VPN official plan comparison",
+      "type": "html",
+      "role": "reference",
+      "source_kind": "official_page",
+      "trust_score": 100,
+      "match_any": [
+        "proton vpn",
+        "proton vpn plus",
+        "proton unlimited",
+        "free plan",
+        "premium",
+        "paid plan"
+      ],
+      "url": "https://protonvpn.com/support/proton-vpn-plans",
+      "provider": "Proton VPN"
+    },
+    {
+      "name": "Reddit Proton VPN premium offer search",
+      "type": "rss",
+      "role": "offer",
+      "source_kind": "community_rss",
+      "trust_score": 75,
+      "match_all": [
+        "proton vpn"
+      ],
+      "match_any": [
+        "plus",
+        "unlimited",
+        "premium",
+        "free trial",
+        "free upgrade",
+        "voucher",
+        "coupon",
+        "promo code",
+        "giveaway",
+        "contest",
+        "referral",
+        "free premium",
+        "complimentary",
+        "win premium",
+        "gift",
+        "100% off"
+      ],
+      "url": "https://www.reddit.com/search.rss?q=%22Proton%20VPN%22%20(%22VPN%20Plus%22%20OR%20%22Proton%20Unlimited%22%20OR%20premium)%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20referral%20OR%20giveaway%20OR%20contest)&sort=new&t=month",
+      "provider": "Proton VPN"
+    },
+    {
+      "name": "Google News Proton VPN premium offer search",
+      "type": "rss",
+      "role": "offer",
+      "source_kind": "public_search_rss",
+      "trust_score": 70,
+      "match_all": [
+        "proton vpn"
+      ],
+      "match_any": [
+        "plus",
+        "unlimited",
+        "premium",
+        "free trial",
+        "free upgrade",
+        "voucher",
+        "coupon",
+        "promo code",
+        "giveaway",
+        "contest",
+        "referral",
+        "free premium",
+        "complimentary",
+        "win premium",
+        "gift"
+      ],
+      "url": "https://news.google.com/rss/search?q=%22Proton%20VPN%22%20(%22VPN%20Plus%22%20OR%20%22Proton%20Unlimited%22%20OR%20premium)%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20referral%20OR%20giveaway%20OR%20contest)%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+      "provider": "Proton VPN"
+    },
+    {
+      "name": "PrivadoVPN official plan comparison",
+      "type": "html",
+      "role": "reference",
+      "source_kind": "official_page",
+      "trust_score": 100,
+      "match_any": [
+        "privadovpn",
+        "premium",
+        "free plan",
+        "10 gb",
+        "paid plan"
+      ],
+      "url": "https://www.privadovpn.com/pricing/",
+      "provider": "PrivadoVPN"
+    },
+    {
+      "name": "Reddit PrivadoVPN premium offer search",
+      "type": "rss",
+      "role": "offer",
+      "source_kind": "community_rss",
+      "trust_score": 75,
+      "match_all": [
+        "privadovpn"
+      ],
+      "match_any": [
+        "premium",
+        "free trial",
+        "free upgrade",
+        "voucher",
+        "coupon",
+        "promo code",
+        "giveaway",
+        "contest",
+        "referral",
+        "free premium",
+        "complimentary",
+        "win premium",
+        "gift",
+        "100% off"
+      ],
+      "url": "https://www.reddit.com/search.rss?q=PrivadoVPN%20(premium%20OR%20subscription)%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20referral%20OR%20giveaway%20OR%20contest)&sort=new&t=month",
+      "provider": "PrivadoVPN"
+    },
+    {
+      "name": "Google News PrivadoVPN premium offer search",
+      "type": "rss",
+      "role": "offer",
+      "source_kind": "public_search_rss",
+      "trust_score": 70,
+      "match_all": [
+        "privadovpn"
+      ],
+      "match_any": [
+        "premium",
+        "free trial",
+        "free upgrade",
+        "voucher",
+        "coupon",
+        "promo code",
+        "giveaway",
+        "contest",
+        "referral",
+        "free premium",
+        "complimentary",
+        "win premium",
+        "gift"
+      ],
+      "url": "https://news.google.com/rss/search?q=PrivadoVPN%20(premium%20OR%20subscription)%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20referral%20OR%20giveaway%20OR%20contest)%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+      "provider": "PrivadoVPN"
+    },
+    {
+      "name": "hide.me official free vs premium comparison",
+      "type": "html",
+      "role": "reference",
+      "source_kind": "official_page",
+      "trust_score": 100,
+      "match_any": [
+        "hide.me",
+        "premium",
+        "free",
+        "paid plan",
+        "server locations"
+      ],
+      "url": "https://hide.me/en/help/what-is-the-difference-between-free-and-paid-account/",
+      "provider": "hide.me"
+    },
+    {
+      "name": "Reddit hide.me premium offer search",
+      "type": "rss",
+      "role": "offer",
+      "source_kind": "community_rss",
+      "trust_score": 75,
+      "match_all": [
+        "hide.me"
+      ],
+      "match_any": [
+        "premium",
+        "free trial",
+        "free upgrade",
+        "voucher",
+        "coupon",
+        "promo code",
+        "giveaway",
+        "contest",
+        "referral",
+        "free premium",
+        "complimentary",
+        "win premium",
+        "gift",
+        "100% off"
+      ],
+      "url": "https://www.reddit.com/search.rss?q=%22hide.me%22%20(premium%20OR%20paid)%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20referral%20OR%20giveaway%20OR%20contest)&sort=new&t=month",
+      "provider": "hide.me"
+    },
+    {
+      "name": "Google News hide.me premium offer search",
+      "type": "rss",
+      "role": "offer",
+      "source_kind": "public_search_rss",
+      "trust_score": 70,
+      "match_all": [
+        "hide.me"
+      ],
+      "match_any": [
+        "premium",
+        "free trial",
+        "free upgrade",
+        "voucher",
+        "coupon",
+        "promo code",
+        "giveaway",
+        "contest",
+        "referral",
+        "free premium",
+        "complimentary",
+        "win premium",
+        "gift"
+      ],
+      "url": "https://news.google.com/rss/search?q=%22hide.me%22%20(premium%20OR%20paid)%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20referral%20OR%20giveaway%20OR%20contest)%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+      "provider": "hide.me"
+    },
+    {
+      "name": "TunnelBear official free vs paid comparison",
+      "type": "html",
+      "role": "reference",
+      "source_kind": "official_page",
+      "trust_score": 100,
+      "match_any": [
+        "tunnelbear",
+        "free",
+        "paid",
+        "unlimited data",
+        "2gb"
+      ],
+      "url": "https://help.tunnelbear.com/hc/en-us/articles/360059027431-What-is-the-difference-between-a-free-and-paid-TunnelBear-account",
+      "provider": "TunnelBear"
+    },
+    {
+      "name": "Reddit TunnelBear premium offer search",
+      "type": "rss",
+      "role": "offer",
+      "source_kind": "community_rss",
+      "trust_score": 75,
+      "match_all": [
+        "tunnelbear"
+      ],
+      "match_any": [
+        "unlimited",
+        "premium",
+        "free trial",
+        "free upgrade",
+        "voucher",
+        "coupon",
+        "promo code",
+        "giveaway",
+        "contest",
+        "referral",
+        "free premium",
+        "complimentary",
+        "win premium",
+        "gift",
+        "100% off"
+      ],
+      "url": "https://www.reddit.com/search.rss?q=TunnelBear%20(unlimited%20OR%20premium%20OR%20paid)%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20referral%20OR%20giveaway%20OR%20contest)&sort=new&t=month",
+      "provider": "TunnelBear"
+    },
+    {
+      "name": "Google News TunnelBear premium offer search",
+      "type": "rss",
+      "role": "offer",
+      "source_kind": "public_search_rss",
+      "trust_score": 70,
+      "match_all": [
+        "tunnelbear"
+      ],
+      "match_any": [
+        "unlimited",
+        "premium",
+        "free trial",
+        "free upgrade",
+        "voucher",
+        "coupon",
+        "promo code",
+        "giveaway",
+        "contest",
+        "referral",
+        "free premium",
+        "complimentary",
+        "win premium",
+        "gift"
+      ],
+      "url": "https://news.google.com/rss/search?q=TunnelBear%20(unlimited%20OR%20premium%20OR%20paid)%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20referral%20OR%20giveaway%20OR%20contest)%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+      "provider": "TunnelBear"
     }
   ],
   "community_hubs": [
