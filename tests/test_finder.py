@@ -726,6 +726,50 @@ class FinderTests(unittest.TestCase):
         self.assertEqual(sources["Telegram RobinGood VPN public offers"]["type"], "telegram_public")
         self.assertEqual(sources["Telegram CyberGhost community channel (unverified)"]["trust_score"], 60)
 
+    def test_trial_duration_summary_ignores_money_back_guarantee(self):
+        self.assertEqual(
+            finder.parse_trial_duration_summary(
+                "The 3-day free trial is available. Get a 30-day money-back guarantee."
+            ),
+            ["3 days"],
+        )
+
+    def test_trial_billing_requirements_must_be_near_trial_text(self):
+        distant_payment_text = (
+            "A free trial is available for new users. "
+            + ("General product information. " * 20)
+            + "Payment methods include credit cards and PayPal."
+        )
+        self.assertFalse(
+            finder.trial_requirement_mentioned(
+                distant_payment_text,
+                ("credit card", "paypal"),
+            )
+        )
+        self.assertTrue(
+            finder.trial_requirement_mentioned(
+                "Free trial available. A credit card is required to activate it.",
+                ("credit card",),
+            )
+        )
+
+    def test_reference_page_does_not_inherit_free_trial_billing_flags(self):
+        offer = finder.offer_from({
+            "title": "ExpressVPN money-back guarantee",
+            "text": "ExpressVPN has a 30-day money-back guarantee. Its mobile app also has a 3-day free trial. Payment options include credit cards and PayPal.",
+            "url": "https://www.expressvpn.com/features/money-back-guarantee",
+            "source_url": "https://www.expressvpn.com/features/money-back-guarantee",
+            "source_name": "ExpressVPN guarantee reference",
+            "source_kind": "official_page",
+            "provider": "ExpressVPN",
+            "role": "reference",
+            "trust_score": 100,
+        }, "2026-12-07T00:00:00+00:00")
+        self.assertIsNone(offer["trial_days"])
+        self.assertEqual(offer["trial_durations"], [])
+        self.assertFalse(offer["trial_requires_payment_method"])
+        self.assertFalse(offer["trial_auto_renews"])
+
 
 if __name__ == "__main__":
     unittest.main()
