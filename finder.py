@@ -52,8 +52,8 @@ PROVIDER_PREMIUM_TERMS = {
     "PrivadoVPN": ("privadovpn premium", "privado vpn premium", "privado premium", "premium plan", "premium subscription"),
     "hide.me": ("hide.me premium", "hideme premium", "premium plan", "premium subscription"),
     "TunnelBear": ("tunnelbear unlimited", "unlimited plan", "paid tunnelbear", "tunnelbear paid"),
-    "NordVPN": ("nordvpn prime", "nordvpn ultimate", "nordvpn complete", "nordvpn plus", "nordvpn premium", "premium plan"),
-    "Surfshark": ("surfshark one", "surfshark starter", "surfshark one+", "surfshark premium", "premium plan"),
+    "NordVPN": ("nordvpn", "nordvpn prime", "nordvpn ultimate", "nordvpn complete", "nordvpn plus", "nordvpn premium", "prime plan", "ultimate max", "complete max", "premium plan"),
+    "Surfshark": ("surfshark", "surfshark one", "surfshark starter", "surfshark one+", "surfshark premium", "premium plan"),
 }
 GENERIC_PREMIUM_TERMS = (
     "premium account", "premium subscription", "premium plan", "paid plan",
@@ -784,6 +784,17 @@ def fetch_source(source: dict) -> list[dict]:
     }]
 
 
+def parse_trial_days(value: str) -> int | None:
+    """Extract a stated free-trial duration without guessing."""
+    match = re.search(
+        r"(?i)\\b(?:(\\d+)[ -]?day(?:s)?(?:\\s+(?:free|vpn))*\\s+trial|free trial for (\\d+) days|free\\s+(\\d+)[ -]?day(?:s)?(?:\\s+vpn)?\\s+trial)\\b",
+        value or "",
+    )
+    if not match:
+        return None
+    return int(next(group for group in match.groups() if group))
+
+
 def offer_from(item: dict, checked_at: str) -> dict:
     full_text = clean(item["title"] + " " + item["text"])
     safe_text = relevant_snippet(item["text"])
@@ -825,18 +836,20 @@ def offer_from(item: dict, checked_at: str) -> dict:
         "first_seen_utc": checked_at,
         "last_checked_utc": checked_at,
         "last_seen_utc": checked_at,
-        "trial_days": (
-            int((trial_match.group(1) or trial_match.group(2)))
-            if (trial_match := re.search(r"(?i)\\b(\\d+)[ -]?day(?:s)?\\s+(?:free\\s+)?trial\\b|\\bfree trial for (\\d+) days\\b", full_text))
-            else None
-        ),
+        "trial_days": parse_trial_days(full_text),
         "trial_requires_payment_method": any(
             term in full_text.lower()
             for term in ("payment method", "credit card", "paypal", "payment details", "card details")
         ),
         "trial_auto_renews": any(
             term in full_text.lower()
-            for term in ("automatically renew", "auto-renew", "automatically charged", "charged after the trial", "charged when the trial ends")
+            for term in (
+                "automatically renew", "auto-renew", "automatically charged",
+                "automatically charge", "will begin automatically",
+                "after the 7-day trial, you will be charged",
+                "after the trial, you will be charged",
+                "charged after the trial", "charged when the trial ends",
+            )
         ),
         "verification_note": (
             "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن."
@@ -858,6 +871,9 @@ def merge_offer(existing: dict, incoming: dict) -> dict:
     merged["source_trust_label"] = source_trust_label(merged["source_trust_score"])
     merged["trusted_source"] = merged["source_trust_score"] >= 90
     merged["source_count"] = len(merged["source_urls"])
+    for field in ("trial_requires_payment_method", "trial_auto_renews"):
+        merged[field] = bool(existing.get(field) or incoming.get(field))
+    merged["trial_days"] = incoming.get("trial_days") or existing.get("trial_days")
     merged["offer_type"] = incoming.get("offer_type", existing.get("offer_type", "reference_or_other"))
 
     # Prefer the highest-trust source for the primary title and link.
