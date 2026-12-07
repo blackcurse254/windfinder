@@ -199,7 +199,10 @@ def classify(title: str, url: str, text: str, provider: str | None = None) -> li
         word in focus for word in ("giveaway", "give away", "contest", "sweepstakes")
     )
     referral_signal = any(
-        term in focus for term in ("referafriend", "referral", "refer a friend", "referral reward")
+        term in focus for term in (
+            "referafriend", "refer a friend", "referral reward",
+            "invite a friend", "invite friends", "friend referral",
+        )
     )
     premium_terms = PROVIDER_PREMIUM_TERMS.get(provider_name, GENERIC_PREMIUM_TERMS)
     premium_signal = any(term in focus for term in premium_terms)
@@ -296,11 +299,10 @@ def is_alert_candidate(offer: dict) -> bool:
 
 
 def alert_fingerprint(offer: dict) -> str:
+    # Stable across repeated scans even when a feed updates its published timestamp.
     parts = (
         str(offer.get("id", "")),
         str(offer.get("url", "")),
-        str(offer.get("published", "")),
-        str(offer.get("expiry_date", "")),
     )
     return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()
 
@@ -365,6 +367,18 @@ def load_alert_state() -> dict:
     try:
         state = json.loads(ALERT_STATE_PATH.read_text(encoding="utf-8"))
         if isinstance(state, dict) and isinstance(state.get("sent"), dict):
+            # Migrate older fingerprints and collapse duplicate notifications
+            # that differed only because an RSS published timestamp changed.
+            normalized = {}
+            for old_key, record in state["sent"].items():
+                if isinstance(record, dict) and record.get("offer_id") and record.get("url"):
+                    stable_key = hashlib.sha256(
+                        (str(record["offer_id"]) + "|" + str(record["url"])).encode("utf-8")
+                    ).hexdigest()
+                    normalized[stable_key] = record
+                else:
+                    normalized[old_key] = record
+            state["sent"] = normalized
             return state
     except (OSError, json.JSONDecodeError):
         pass
