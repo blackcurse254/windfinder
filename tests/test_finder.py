@@ -325,6 +325,7 @@ class FinderTests(unittest.TestCase):
 
     def test_any_credible_free_pro_opportunity_is_alertable(self):
         offer = {
+            "provider": "Windscribe",
             "offer_type": "free_pro_opportunity",
             "category": ["free_pro_access"],
             "role": "offer",
@@ -335,6 +336,7 @@ class FinderTests(unittest.TestCase):
 
     def test_pro_referral_reward_is_alertable(self):
         offer = {
+            "provider": "Windscribe",
             "offer_type": "free_pro_referral",
             "category": ["referral_reward", "pro_referral_reward"],
             "role": "offer",
@@ -371,7 +373,8 @@ class FinderTests(unittest.TestCase):
             "source_name": "Public source",
             "url": "https://example.com/pro-trial",
         })
-        self.assertIn("WINDSCRIBE PRO ACCESS OPPORTUNITY", message)
+        self.assertIn("VPN PREMIUM ACCESS OPPORTUNITY", message)
+        self.assertIn("سرویس: Windscribe", message)
         self.assertIn("free trial", message)
         self.assertIn("Redeem خودکار انجام نمی‌شود", message)
 
@@ -380,6 +383,109 @@ class FinderTests(unittest.TestCase):
         names = {source["name"] for source in config["sources"]}
         self.assertIn("Reddit recent-month Windscribe Pro access search", names)
         self.assertIn("Google News recent-week Windscribe Pro access search", names)
+
+    def test_proton_vpn_plus_free_trial_is_classified_as_premium_offer(self):
+        categories = finder.classify(
+            "Proton VPN Plus free trial for three months",
+            "https://example.com/proton-plus-trial",
+            "Get a free trial of Proton VPN Plus for three months.",
+        )
+        self.assertIn("free_premium_access", categories)
+        self.assertEqual(finder.detect_provider("Proton VPN Plus"), "Proton VPN")
+        self.assertEqual(
+            finder.classify_offer_type(categories, "offer"),
+            "free_premium_opportunity",
+        )
+
+    def test_privado_premium_giveaway_is_classified(self):
+        categories = finder.classify(
+            "PrivadoVPN Premium giveaway",
+            "https://example.com/privado-premium",
+            "Win a free one-year PrivadoVPN Premium subscription.",
+        )
+        self.assertIn("premium_giveaway", categories)
+        self.assertIn("free_premium_access", categories)
+        self.assertEqual(
+            finder.classify_offer_type(categories, "offer"),
+            "free_premium_giveaway",
+        )
+
+    def test_hide_me_premium_voucher_is_classified(self):
+        categories = finder.classify(
+            "hide.me Premium voucher",
+            "https://example.com/hideme-voucher",
+            "Redeem this voucher for hide.me Premium access at no cost.",
+        )
+        self.assertIn("free_premium_access", categories)
+        self.assertEqual(
+            finder.classify_offer_type(categories, "offer"),
+            "free_premium_opportunity",
+        )
+
+    def test_tunnelbear_unlimited_free_trial_is_classified(self):
+        categories = finder.classify(
+            "TunnelBear Unlimited free trial",
+            "https://example.com/tunnelbear-trial",
+            "Get a free trial of TunnelBear Unlimited.",
+        )
+        self.assertIn("free_premium_access", categories)
+        self.assertEqual(
+            finder.classify_offer_type(categories, "offer"),
+            "free_premium_opportunity",
+        )
+
+    def test_official_free_plan_is_not_misclassified_as_free_premium(self):
+        categories = finder.classify(
+            "Proton VPN Free plan",
+            "https://protonvpn.com/free-vpn",
+            "The free plan has unlimited data. Proton VPN Plus adds premium streaming features.",
+            "Proton VPN",
+        )
+        self.assertIn("free_plan", categories)
+        self.assertNotIn("free_premium_access", categories)
+        self.assertEqual(
+            finder.classify_offer_type(categories, "reference"),
+            "reference",
+        )
+
+    def test_multi_provider_free_premium_offer_is_alertable(self):
+        offer = {
+            "provider": "Proton VPN",
+            "offer_type": "free_premium_opportunity",
+            "category": ["free_premium_access"],
+            "role": "offer",
+            "status": "needs_manual_verification",
+            "source_trust_score": 75,
+        }
+        self.assertTrue(finder.is_alert_candidate(offer))
+
+    def test_same_code_from_different_vpn_providers_does_not_merge(self):
+        windscribe_key = finder.dedupe_key("VPN offer", ["FREEMONTH"], ["promo_code"], "Windscribe")
+        proton_key = finder.dedupe_key("VPN offer", ["FREEMONTH"], ["promo_code"], "Proton VPN")
+        self.assertNotEqual(windscribe_key, proton_key)
+
+    def test_telegram_alert_names_provider(self):
+        message = finder.build_telegram_message({
+            "provider": "Proton VPN",
+            "offer_type": "free_premium_opportunity",
+            "title": "Proton VPN Plus free trial",
+            "source_trust_score": 90,
+            "status": "needs_manual_verification",
+            "source_name": "Official source",
+            "url": "https://example.com/proton-trial",
+        })
+        self.assertIn("سرویس: Proton VPN", message)
+        self.assertIn("پیشنهاد دسترسی رایگان Premium", message)
+
+    def test_all_supported_vpn_provider_sources_are_configured(self):
+        config = json.loads(Path("sources.json").read_text(encoding="utf-8"))
+        providers = {source.get("provider") for source in config["sources"]}
+        self.assertTrue({"Windscribe", "Proton VPN", "PrivadoVPN", "hide.me", "TunnelBear"}.issubset(providers))
+        source_names = {source["name"] for source in config["sources"]}
+        self.assertIn("Reddit Proton VPN premium offer search", source_names)
+        self.assertIn("Google News PrivadoVPN premium offer search", source_names)
+        self.assertIn("Reddit hide.me premium offer search", source_names)
+        self.assertIn("Google News TunnelBear premium offer search", source_names)
 
 
 if __name__ == "__main__":
