@@ -787,6 +787,155 @@
       ],
       "url": "https://news.google.com/rss/search?q=Surfshark%20(free%20trial%20OR%20premium%20OR%20voucher%20OR%20coupon%20OR%20giveaway%20OR%20referral)%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
       "provider": "Surfshark"
+    },
+    {
+      "name": "CyberGhost official free trial options",
+      "type": "html",
+      "role": "offer",
+      "source_kind": "official_page",
+      "trust_score": 100,
+      "provider": "CyberGhost",
+      "match_all": [
+        "cyberghost"
+      ],
+      "match_any": [
+        "free trial",
+        "24-hour",
+        "3-day trial",
+        "7-day trial",
+        "trial period"
+      ],
+      "url": "https://www.cyberghostvpn.com/vpn-free-trial"
+    },
+    {
+      "name": "CyberGhost official money-back guarantee reference",
+      "type": "html",
+      "role": "reference",
+      "source_kind": "official_page",
+      "trust_score": 100,
+      "provider": "CyberGhost",
+      "match_all": [
+        "cyberghost"
+      ],
+      "match_any": [
+        "money-back guarantee",
+        "refund",
+        "14 days",
+        "45 days"
+      ],
+      "url": "https://www.cyberghostvpn.com/features/money-back-guarantee"
+    },
+    {
+      "name": "ExpressVPN official free trial details",
+      "type": "html",
+      "role": "offer",
+      "source_kind": "official_page",
+      "trust_score": 100,
+      "provider": "ExpressVPN",
+      "match_all": [
+        "expressvpn"
+      ],
+      "match_any": [
+        "free trial",
+        "3-day trial",
+        "trial period",
+        "charged on the last day"
+      ],
+      "url": "https://www.expressvpn.com/features"
+    },
+    {
+      "name": "ExpressVPN official money-back guarantee reference",
+      "type": "html",
+      "role": "reference",
+      "source_kind": "official_page",
+      "trust_score": 100,
+      "provider": "ExpressVPN",
+      "match_all": [
+        "expressvpn"
+      ],
+      "match_any": [
+        "money-back guarantee",
+        "refund",
+        "30 days"
+      ],
+      "url": "https://www.expressvpn.com/features/money-back-guarantee"
+    },
+    {
+      "name": "Telegram Chollometro public VPN offers",
+      "type": "telegram_public",
+      "role": "offer",
+      "source_kind": "telegram_public_channel",
+      "trust_score": 75,
+      "provider": "multiple",
+      "match_all": [
+        "vpn"
+      ],
+      "match_any": [
+        "free",
+        "gratis",
+        "trial",
+        "premium",
+        "unlimited",
+        "giveaway",
+        "promo code",
+        "coupon",
+        "discount",
+        "oferta",
+        "meses gratis",
+        "months free"
+      ],
+      "url": "https://t.me/s/chollometro"
+    },
+    {
+      "name": "Telegram RobinGood VPN public offers",
+      "type": "telegram_public",
+      "role": "offer",
+      "source_kind": "official_telegram_channel",
+      "trust_score": 82,
+      "provider": "RobinGood VPN",
+      "match_all": [
+        "robingood"
+      ],
+      "match_any": [
+        "free",
+        "gratis",
+        "trial",
+        "premium",
+        "pro",
+        "subscription",
+        "referral",
+        "giveaway",
+        "promo code",
+        "coupon",
+        "discount",
+        "free access"
+      ],
+      "url": "https://t.me/s/robingoodvpn"
+    },
+    {
+      "name": "Telegram CyberGhost community channel (unverified)",
+      "type": "telegram_public",
+      "role": "offer",
+      "source_kind": "telegram_public_channel",
+      "trust_score": 60,
+      "provider": "CyberGhost",
+      "match_all": [
+        "cyberghost"
+      ],
+      "match_any": [
+        "free",
+        "gratis",
+        "trial",
+        "premium",
+        "pro",
+        "giveaway",
+        "promo code",
+        "coupon",
+        "discount",
+        "months free",
+        "free access"
+      ],
+      "url": "https://t.me/s/cyberghostvpnofficial"
     }
   ],
   "community_hubs": [
