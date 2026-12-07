@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monitor public, legitimate Windscribe Pro opportunities; never log into accounts or test shared credentials."""
+"""Monitor public, legitimate premium-access offers across VPN providers; never log into accounts or test shared credentials."""
 from __future__ import annotations
 
 import hashlib
@@ -25,7 +25,7 @@ HEALTH_PATH = DATA_DIR / "source_health.json"
 ALERT_STATE_PATH = DATA_DIR / "alert_state.json"
 README_PATH = ROOT / "README.md"
 
-HEADERS = {"User-Agent": "WindscribeProFinder/5.0 (public-offer-monitor; no-login)"}
+HEADERS = {"User-Agent": "MultiVPNPremiumFinder/6.0 (public-offer-monitor; no-login)"}
 MAX_ITEMS_PER_SOURCE = 50
 STALE_AFTER_DAYS = 90
 
@@ -37,6 +37,35 @@ KEYWORDS = (
     "coupon", "referral", "refer a friend", "referral reward", "free data",
     "free plan", "lifetime pro", "win pro", "complimentary", "free subscription",
 )
+PROVIDER_ALIASES = {
+    "Windscribe": ("windscribe",),
+    "Proton VPN": ("proton vpn", "protonvpn"),
+    "PrivadoVPN": ("privadovpn", "privado vpn"),
+    "hide.me": ("hide.me", "hideme"),
+    "TunnelBear": ("tunnelbear", "tunnel bear"),
+}
+PROVIDER_PREMIUM_TERMS = {
+    "Windscribe": ("windscribe pro", "lifetime pro", "pro voucher", "free pro", "pro account", "pro subscription", "pro upgrade", "upgrade to pro", "pro access", "pro membership", "pro credit", "premium windscribe"),
+    "Proton VPN": ("proton vpn plus", "proton plus", "proton unlimited", "vpn plus", "proton vpn premium"),
+    "PrivadoVPN": ("privadovpn premium", "privado vpn premium", "privado premium", "premium plan", "premium subscription"),
+    "hide.me": ("hide.me premium", "hideme premium", "premium plan", "premium subscription"),
+    "TunnelBear": ("tunnelbear unlimited", "unlimited plan", "paid tunnelbear", "tunnelbear paid"),
+}
+GENERIC_PREMIUM_TERMS = (
+    "premium account", "premium subscription", "premium plan", "paid plan",
+    "plus plan", "unlimited plan", "premium access", "premium membership",
+)
+FREE_ENTITLEMENT_TERMS = (
+    "free premium", "premium for free", "get premium free", "free pro",
+    "pro for free", "free upgrade", "upgrade for free", "free trial",
+    "free month", "free year", "complimentary", "at no cost", "no cost",
+    "$0", "voucher", "coupon", "promo code", "giveaway", "give away",
+    "contest", "sweepstakes", "win premium", "win pro", "free subscription",
+    "free membership", "100% off", "100 percent off", "referral reward",
+    "free access", "free gift", "gifted subscription", "free for 30 days",
+    "30-day free trial", "30 day free trial", "one month free", "one year free",
+)
+
 EXPIRED_MARKERS = (
     "giveaway has ended", "contest is over", "offer has ended",
     "promotion has ended", "entries are now closed", "giveaway is closed",
@@ -144,53 +173,68 @@ def normalize_title(title: str) -> str:
     return " ".join(value.split())
 
 
-def classify(title: str, url: str, text: str) -> list[str]:
+def detect_provider(value: str, explicit: str | None = None) -> str:
+    """Return a known VPN brand from source metadata or public post text."""
+    if explicit and explicit not in {"multiple", "unknown", "Unknown VPN"}:
+        return explicit
+    low = (value or "").lower()
+    for provider, aliases in PROVIDER_ALIASES.items():
+        if any(alias in low for alias in aliases):
+            return provider
+    return explicit if explicit and explicit != "multiple" else "Unknown VPN"
+
+
+def classify(title: str, url: str, text: str, provider: str | None = None) -> list[str]:
     title_low = title.lower()
     url_low = url.lower()
-    focus = (title + " " + url + " " + (text or "")[:1800]).lower()
+    focus = (title + " " + url + " " + (text or "")[:3000]).lower()
+    provider_name = detect_provider(focus, provider)
     labels = []
     event_signal = any(
         word in focus for word in ("giveaway", "give away", "contest", "sweepstakes")
     )
-    pro_terms = (
-        "windscribe pro", "lifetime pro", "pro voucher", "free pro", "pro account",
-        "pro subscription", "pro upgrade", "upgrade to pro", "pro access",
-        "pro membership", "pro credit", "premium windscribe", "upgrades to pro", "get pro for free", "pro for free",
-    )
-    pro_signal = any(term in focus for term in pro_terms)
-    free_access_terms = (
-        "free", "complimentary", "at no cost", "no cost", "$0", "trial",
-        "voucher", "coupon", "promo code", "giveaway", "give away", "contest",
-        "sweepstakes", "credit", "reward", "gift", "bonus", "referral",
-        "refer a friend", "upgrade for free", "free upgrade", "free month",
-        "free year", "win pro",
-    )
-    free_access_signal = any(term in focus for term in free_access_terms)
-
     referral_signal = any(
         term in focus for term in ("referafriend", "referral", "refer a friend", "referral reward")
     )
-    if event_signal and pro_signal:
-        labels.append("pro_giveaway")
-    if referral_signal:
-        labels.append("referral_reward")
-        if pro_signal:
-            labels.append("pro_referral_reward")
-    if pro_signal and free_access_signal:
-        labels.append("free_pro_access")
+    premium_terms = PROVIDER_PREMIUM_TERMS.get(provider_name, GENERIC_PREMIUM_TERMS)
+    premium_signal = any(term in focus for term in premium_terms)
+    if provider_name != "Unknown VPN":
+        premium_signal = premium_signal or any(term in focus for term in GENERIC_PREMIUM_TERMS)
+
+    free_access_signal = any(term in focus for term in FREE_ENTITLEMENT_TERMS)
+    # "Free plan" alone is not a premium promotion. A premium entitlement
+    # must be explicit, e.g. a trial, voucher, gift, contest, or free upgrade.
+
+    if provider_name == "Windscribe":
+        if event_signal and premium_signal:
+            labels.append("pro_giveaway")
+        if referral_signal:
+            labels.append("referral_reward")
+            if premium_signal:
+                labels.append("pro_referral_reward")
+        if premium_signal and free_access_signal:
+            labels.append("free_pro_access")
+        if "lifetime" in focus and "pro" in focus:
+            labels.append("lifetime_pro")
+    else:
+        if event_signal and premium_signal:
+            labels.append("premium_giveaway")
+        if referral_signal and premium_signal and free_access_signal:
+            labels.append("premium_referral_reward")
+        if premium_signal and free_access_signal:
+            labels.append("free_premium_access")
+
     if any(x in title_low for x in ("promo code", "promo codes", "voucher", "coupon")) or "promo-codes" in url_low:
         labels.append("promo_code")
     if "use-for-free" in url_low or "free plan" in title_low or "free vpn" in title_low:
         labels.append("free_plan")
-    if "lifetime" in focus and "pro" in focus:
-        labels.append("lifetime_pro")
     paid_signals = (
         "black friday", "cyber monday", "discount", "off our regular",
         "buy windscribe", "sale", "price", "$",
     )
     if "promo_code" in labels and any(signal in focus for signal in paid_signals):
         labels.append("paid_discount")
-    return labels or ["windscribe_related"]
+    return labels or (["windscribe_related"] if provider_name == "Windscribe" else ["vpn_related"])
 
 
 def classify_offer_type(categories: list[str], role: str = "offer") -> str:
@@ -204,6 +248,12 @@ def classify_offer_type(categories: list[str], role: str = "offer") -> str:
         return "reference"
     if "paid_discount" in categories:
         return "paid_discount_code"
+    if "premium_referral_reward" in categories:
+        return "free_premium_referral"
+    if "premium_giveaway" in categories:
+        return "free_premium_giveaway"
+    if "free_premium_access" in categories:
+        return "free_premium_opportunity"
     if "pro_referral_reward" in categories:
         return "free_pro_referral"
     if "pro_giveaway" in categories or "lifetime_pro" in categories:
@@ -219,18 +269,21 @@ def classify_offer_type(categories: list[str], role: str = "offer") -> str:
 
 
 def is_alert_candidate(offer: dict) -> bool:
-    """Alert on any credible, non-expired public route to free Pro access."""
+    """Alert on credible public free-premium offers across supported VPN brands."""
     categories = set(offer.get("category") or [])
     eligible_types = {
         "free_pro_giveaway", "free_pro_opportunity", "free_pro_referral",
+        "free_premium_giveaway", "free_premium_opportunity", "free_premium_referral",
     }
     eligible_categories = {
         "pro_giveaway", "lifetime_pro", "free_pro_access", "pro_referral_reward",
+        "premium_giveaway", "free_premium_access", "premium_referral_reward",
     }
     return (
         offer.get("offer_type") in eligible_types
         and bool(categories & eligible_categories)
         and "paid_discount" not in categories
+        and offer.get("provider", "Unknown VPN") != "Unknown VPN"
         and offer.get("role", "offer") not in {"reference", "hub"}
         and offer.get("status") in {"active_until_date", "needs_manual_verification"}
         and int(offer.get("source_trust_score", 0)) >= 70
@@ -263,13 +316,18 @@ def build_telegram_message(offer: dict) -> str:
         "free_pro_giveaway": "مسابقه / Giveaway",
         "free_pro_opportunity": "پیشنهاد دسترسی رایگان Pro",
         "free_pro_referral": "پاداش Referral منتهی به Pro",
+        "free_premium_giveaway": "مسابقه دسترسی رایگان Premium",
+        "free_premium_opportunity": "پیشنهاد دسترسی رایگان Premium",
+        "free_premium_referral": "پاداش Referral منتهی به Premium",
     }
     codes = ", ".join(offer.get("codes") or [])
+    provider = offer.get("provider", "VPN provider")
     lines = [
-        "🎉 WINDSCRIBE PRO ACCESS OPPORTUNITY",
+        "🎉 VPN PREMIUM ACCESS OPPORTUNITY",
+        f"سرویس: {provider}",
         title,
         "",
-        f"نوع فرصت: {type_labels.get(offer_type, 'پیشنهاد Pro')}",
+        f"نوع فرصت: {type_labels.get(offer_type, 'پیشنهاد Premium')}",
         f"اعتبار منبع: {trust}/100 ({trust_label})",
         f"وضعیت: {status}",
         f"منبع: {source_names}",
@@ -405,13 +463,18 @@ def status_for(
     return "needs_manual_verification"
 
 
-def dedupe_key(title: str, codes: list[str], categories: list[str]) -> str:
+def dedupe_key(
+    title: str,
+    codes: list[str],
+    categories: list[str],
+    provider: str | None = None,
+) -> str:
+    provider_key = (provider or "unknown").lower().replace(" ", "_")
     if codes:
-        # A public code is the strongest cross-source identifier; do not let
-        # minor category differences create duplicate records.
-        return "code:" + ",".join(sorted(c.upper() for c in codes))
+        # A code is unique within a provider; never merge identical codes across brands.
+        return f"code:{provider_key}:" + ",".join(sorted(c.upper() for c in codes))
     normalized = normalize_title(title)
-    return "title:" + normalized if normalized else "title:unknown"
+    return f"title:{provider_key}:{normalized}" if normalized else f"title:{provider_key}:unknown"
 
 
 def stable_id(key: str) -> str:
@@ -433,7 +496,11 @@ def is_relevant(source: dict, title: str, text: str) -> bool:
         combined = (title or "").lower()
     else:
         combined = (title + " " + text).lower()
-    return any(str(word).lower() in combined for word in custom)
+    required = source.get("match_all") or []
+    return (
+        all(str(word).lower() in combined for word in required)
+        and any(str(word).lower() in combined for word in custom)
+    )
 
 
 
@@ -488,6 +555,7 @@ def social_item(
         "source_url": source_url,
         "source_name": source_name or source["name"],
         "source_kind": source.get("source_kind", source.get("type", "community_social")),
+        "provider": source.get("provider", detect_provider(safe_title + " " + safe_text)),
         "role": source.get("role", "offer"),
         "trust_score": int(source.get("trust_score", 50)),
     }
@@ -664,7 +732,9 @@ def fetch_source(source: dict) -> list[dict]:
                 "published": published,
                 "source_url": url,
                 "source_name": source["name"],
+                "provider": source.get("provider", detect_provider(combined)),
                 "source_kind": source.get("source_kind", "community_rss"),
+                "provider": source.get("provider", detect_provider(combined)),
                 "role": role,
                 "trust_score": int(source.get("trust_score", 50)),
             })
@@ -695,7 +765,9 @@ def fetch_source(source: dict) -> list[dict]:
         "published": None,
         "source_url": url,
         "source_name": source["name"],
+        "provider": source.get("provider", detect_provider(combined)),
         "source_kind": source.get("source_kind", "official_page"),
+        "provider": source.get("provider", detect_provider(combined)),
         "role": role,
         "trust_score": int(source.get("trust_score", 50)),
     }]
@@ -704,11 +776,12 @@ def fetch_source(source: dict) -> list[dict]:
 def offer_from(item: dict, checked_at: str) -> dict:
     full_text = clean(item["title"] + " " + item["text"])
     safe_text = relevant_snippet(item["text"])
-    categories = classify(item["title"], item["url"], item["text"])
+    provider = detect_provider(full_text, item.get("provider"))
+    categories = classify(item["title"], item["url"], item["text"], provider)
     codes = extract_codes(item["text"])
     expiry = parse_expiry_date(full_text)
     trust = max(0, min(100, int(item.get("trust_score", 50))))
-    key = dedupe_key(item["title"], codes, categories)
+    key = dedupe_key(item["title"], codes, categories, provider)
     offer_type = classify_offer_type(categories, item.get("role", "offer"))
     source_url = item.get("source_url", item["url"])
     status = status_for(
@@ -718,6 +791,8 @@ def offer_from(item: dict, checked_at: str) -> dict:
     return {
         "id": stable_id(key),
         "dedupe_key": key,
+        "provider": provider,
+        "providers": [provider],
         "title": item["title"][:180],
         "category": categories,
         "offer_type": offer_type,
@@ -749,8 +824,9 @@ def offer_from(item: dict, checked_at: str) -> dict:
 
 def merge_offer(existing: dict, incoming: dict) -> dict:
     merged = dict(existing)
-    for field in ("category", "codes", "source_names", "source_urls"):
+    for field in ("category", "codes", "source_names", "source_urls", "providers"):
         merged[field] = sorted(set((existing.get(field) or []) + (incoming.get(field) or [])))
+    merged["provider"] = incoming.get("provider", existing.get("provider", "Unknown VPN"))
     merged["source_trust_score"] = max(
         int(existing.get("source_trust_score", 0)),
         int(incoming.get("source_trust_score", 0)),
@@ -836,10 +912,10 @@ def write_outputs(
 ) -> None:
     DATA_DIR.mkdir(exist_ok=True)
     payload = {
-        "project": "Windscribe Pro Finder",
-        "version": "5.0",
+        "project": "Multi-VPN Premium Finder",
+        "version": "6.0",
         "last_scan_utc": checked_at,
-        "scope": "Public legitimate free-Pro opportunities, vouchers, trials, referral rewards, and promotions only. No shared or leaked accounts, credentials, login tests, or redemptions.",
+        "scope": "Public legitimate free-premium opportunities across Windscribe, Proton VPN, PrivadoVPN, hide.me, and TunnelBear. No shared or leaked accounts, credentials, login tests, or redemptions.",
         "offers": offers,
         "scan_errors": errors,
     }
@@ -872,14 +948,18 @@ def write_outputs(
         codes = ", ".join(item.get("codes", [])) or "—"
         trust = f'{item.get("source_trust_score", 0)}/100'
         title = item.get("title", "Untitled").replace("|", "/")
+        provider = item.get("provider", "Unknown VPN").replace("|", "/")
         rows.append(
-            f"| [{title}]({item.get('url', '#')}) | {offer_type} | {categories} | "
+            f"| {provider} | [{title}]({item.get('url', '#')}) | {offer_type} | {categories} | "
             f"{item.get('status', 'unknown')} | {codes} | {trust} | "
             f"{item.get('source_count', 1)} |"
         )
-    table = "\n".join(rows) or "| در اسکن فعلی پیشنهاد قابل نمایش پیدا نشد | — | — | — | — | — | — |"
+    table = "\n".join(rows) or "| — | در اسکن فعلی پیشنهاد قابل نمایش پیدا نشد | — | — | — | — | — | — |"
     free_pro_count = sum(
-        x.get("offer_type") in {"free_pro_giveaway", "free_pro_opportunity", "free_pro_referral"}
+        x.get("offer_type") in {
+            "free_pro_giveaway", "free_pro_opportunity", "free_pro_referral",
+            "free_premium_giveaway", "free_premium_opportunity", "free_premium_referral",
+        }
         for x in visible_offers
     )
     discount_count = sum(x.get("offer_type") == "paid_discount_code" for x in visible_offers)
@@ -905,9 +985,9 @@ def write_outputs(
     hub_table = "\n".join(hub_rows) or "| — | — |"
 
     error_text = "\n".join(f"- {e}" for e in errors) or "- بدون خطا"
-    readme = f"""# Windscribe Pro Finder 5.0
+    readme = f"""# Multi-VPN Premium Finder 6.0
 
-پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به Windscribe Pro؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
+پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me و TunnelBear؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
 **آخرین اسکن UTC:** {checked_at}
 
@@ -920,7 +1000,7 @@ def write_outputs(
 {table}
 
 ## خلاصه پایگاه داده
-- فرصت‌های عمومی دسترسی رایگان Pro در اسکن اخیر: {free_pro_count}
+- فرصت‌های عمومی دسترسی رایگان Pro/Premium در اسکن اخیر: {free_pro_count}
 - صفحات رسمی توضیح‌دهنده Referral: {referral_count}
 - کدهای تخفیف پولی در اسکن اخیر: {discount_count}
 - موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: {archived_count}
@@ -934,7 +1014,7 @@ def write_outputs(
 - reference_only: صفحه راهنما یا مرجع دائمی است، نه یک جایزه فعال.
 
 ## امتیاز اعتبار منبع
-- 90 تا 100: وب‌سایت یا کانال رسمی Windscribe.
+- 90 تا 100: وب‌سایت یا کانال رسمی ارائه‌دهنده VPN.
 - 80 تا 89: صفحه معرفی یا جامعه‌ای که به منبع رسمی متصل است.
 - 65 تا 79: انجمن عمومی مرتبط؛ محتوا باید دستی راستی‌آزمایی شود.
 - کمتر از 65: منبع کم‌اعتبار و صرفاً سرنخ.
@@ -958,7 +1038,7 @@ def write_outputs(
 
 ## اتصال‌ها و اعلان‌ها
 ### Telegram
-دو Secret با نام‌های TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID لازم است. اعلان‌ها برای هر فرصت عمومی دسترسی رایگان به Pro (Giveaway، Voucher، Trial، Referral یا ارتقای رایگان) با اعتبار منبع حداقل 70 و وضعیت غیرمنقضی ارسال می‌شوند. اطلاعات ورود و حساب‌های اشتراکی حذف می‌شوند و هیچ ورود یا Redeem خودکاری انجام نمی‌شود. وضعیت اعلان‌های ارسال‌شده در data/alert_state.json نگهداری می‌شود.
+دو Secret با نام‌های TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID لازم است. اعلان‌ها برای هر فرصت عمومی دسترسی رایگان به Pro/Premium در ارائه‌دهندگان پشتیبانی‌شده (Giveaway، Voucher، Trial، Referral یا ارتقای رایگان) با اعتبار منبع حداقل 70 و وضعیت غیرمنقضی ارسال می‌شوند. اطلاعات ورود و حساب‌های اشتراکی حذف می‌شوند و هیچ ورود یا Redeem خودکاری انجام نمی‌شود. وضعیت اعلان‌های ارسال‌شده در data/alert_state.json نگهداری می‌شود.
 
 ### X (بدون هزینه)
 برای جلوگیری از هرگونه هزینه API، جست‌وجوی خودکار X غیرفعال است. لینک حساب رسمی Windscribe و جست‌وجوی عمومی X در فهرست منابع باقی می‌ماند تا در صورت نیاز دستی بررسی شود. هیچ Bearer Token یا اعتبار X لازم نیست و پروژه هیچ درخواست API به X ارسال نمی‌کند.
@@ -966,11 +1046,18 @@ def write_outputs(
 ### Discord (بدون اتصال ربات)
 لینک عمومی سرور Discord فقط برای مراجعه دستی نگه داشته شده است. چون دسترسی مدیریتی برای افزودن Bot به سرور Windscribe نداریم، هیچ پیام Discord به‌صورت خودکار خوانده نمی‌شود. پروژه برای Discord هیچ توکن یا Secret لازم ندارد و تلاش نمی‌کند به کانال‌های خصوصی یا پیام‌های کاربران دسترسی پیدا کند.
 
-### منابع رایگان جایگزین
-- جست‌وجوی عمومی Reddit برای Windscribe و Lifetime Pro
-- جست‌وجوی انجمن r/VPN
+### ارائه‌دهندگان پشتیبانی‌شده
+- Windscribe
+- Proton VPN
+- PrivadoVPN
+- hide.me
+- TunnelBear
+
+### منابع عمومی
+- جست‌وجوی عمومی Reddit و انجمن‌های VPN
 - Google News RSS برای خبرها و مسابقات عمومی مرتبط
-- انجمن r/Windscribe و کانال رسمی YouTube
+- صفحات رسمی طرح‌ها و شرایط هر ارائه‌دهنده
+- کانال‌های عمومی YouTube و شبکه‌های اجتماعی (در صورت دسترسی مجاز)
 
 نتایج اجتماعی صرفاً سرنخ هستند؛ لینک اصلی، تاریخ و شرایط هر پیشنهاد باید پیش از استفاده دستی بررسی شود. هیچ پرداختی برای X یا Discord لازم نیست.
 
@@ -982,6 +1069,10 @@ def write_outputs(
 
 ## منابع رسمی شروع
 - [طرح رایگان Windscribe](https://windscribe.com/features/use-for-free)
+- [طرح‌ها و امکانات Proton VPN](https://protonvpn.com/support/proton-vpn-plans)
+- [طرح رایگان PrivadoVPN](https://www.privadovpn.com/pricing/)
+- [تفاوت طرح رایگان و Premium در hide.me](https://hide.me/en/help/what-is-the-difference-between-free-and-paid-account/)
+- [تفاوت حساب رایگان و پولی TunnelBear](https://help.tunnelbear.com/hc/en-us/articles/360059027431-What-is-the-difference-between-a-free-and-paid-TunnelBear-account)
 - [برنامه Referral](https://windscribe.com/referafriend)
 - [راهنمای Lifetime Pro و مسابقات](https://windscribe.com/knowledge-base/articles/do-you-offer-lifetime-accounts)
 - [راهنمای تبلیغات و تخفیف‌ها](https://windscribe.com/knowledge-base/articles/does-windscribe-have-any-promotions)
