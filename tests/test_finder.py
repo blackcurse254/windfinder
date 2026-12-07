@@ -1,0 +1,54 @@
+import unittest
+from datetime import date
+
+import finder
+
+
+class FinderTests(unittest.TestCase):
+    def test_expiry_iso_date(self):
+        self.assertEqual(
+            finder.parse_expiry_date("Offer expires: 2027-01-04"),
+            date(2027, 1, 4),
+        )
+
+    def test_expiry_english_date(self):
+        self.assertEqual(
+            finder.parse_expiry_date("Giveaway ends January 4, 2027 at 11:59 PM EST"),
+            date(2027, 1, 4),
+        )
+
+    def test_tracking_parameters_removed(self):
+        self.assertEqual(
+            finder.normalize_url("https://example.com/promo/?utm_source=x&code=ABC#top"),
+            "https://example.com/promo?code=ABC",
+        )
+
+    def test_promo_code_extraction(self):
+        self.assertIn("BEEPBOOP", finder.extract_codes("Use promo code: BEEPBOOP today"))
+        self.assertEqual(finder.extract_codes("Promo codes and discount codes are listed"), [])
+
+    def test_same_public_code_deduplicates(self):
+        a = finder.dedupe_key("Windscribe offer", ["BEEPBOOP"], ["promo_code"])
+        b = finder.dedupe_key("Community post about Windscribe", ["BEEPBOOP"], ["promo_code"])
+        self.assertEqual(a, b)
+
+    def test_reference_page_is_not_an_active_offer(self):
+        self.assertEqual(
+            finder.status_for("Windscribe lifetime FAQ", None, None, "official_page", "reference"),
+            "reference_only",
+        )
+
+    def test_trust_labels(self):
+        self.assertEqual(finder.source_trust_label(100), "official")
+        self.assertEqual(finder.source_trust_label(85), "high")
+        self.assertEqual(finder.source_trust_label(70), "medium")
+        self.assertEqual(finder.source_trust_label(40), "low")
+
+    def test_email_redaction(self):
+        safe = finder.redact_personal_data("Contact person@example.com for details")
+        self.assertNotIn("person@example.com", safe)
+        self.assertIn("[email redacted]", safe)
+
+
+if __name__ == "__main__":
+    unittest.main()
