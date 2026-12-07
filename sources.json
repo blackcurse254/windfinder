@@ -3,32 +3,161 @@
     {
       "name": "Windscribe official free plan",
       "type": "html",
-      "trusted": true,
+      "role": "reference",
+      "source_kind": "official_page",
+      "trust_score": 100,
+      "match_any": [
+        "free vpn",
+        "free plan",
+        "refer a friend"
+      ],
       "url": "https://windscribe.com/features/use-for-free"
     },
     {
       "name": "Windscribe official referral program",
       "type": "html",
-      "trusted": true,
+      "role": "reference",
+      "source_kind": "official_page",
+      "trust_score": 100,
+      "match_any": [
+        "refer a friend",
+        "pro free",
+        "referral"
+      ],
       "url": "https://windscribe.com/referafriend"
     },
     {
       "name": "Windscribe official promo-code page",
       "type": "html",
-      "trusted": true,
+      "role": "offer",
+      "source_kind": "official_page",
+      "trust_score": 100,
+      "match_any": [
+        "promo code",
+        "voucher",
+        "windscribe"
+      ],
       "url": "https://windscribe.com/blog/windscribe-promo-codes/"
     },
     {
-      "name": "Windscribe subreddit: public offers",
-      "type": "rss",
-      "trusted": false,
-      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=free%20pro%20OR%20giveaway%20OR%20contest%20OR%20promo&restrict_sr=1&sort=new&t=year"
+      "name": "Windscribe referral program FAQ",
+      "type": "html",
+      "role": "reference",
+      "source_kind": "official_page",
+      "trust_score": 100,
+      "match_any": [
+        "referral",
+        "pro plan",
+        "free"
+      ],
+      "url": "https://windscribe.com/knowledge-base/articles/does-windscribe-have-a-referral-or-affiliate-program"
     },
     {
-      "name": "Windscribe official referral account-linking help",
+      "name": "Windscribe Lifetime Pro and contests FAQ",
       "type": "html",
-      "trusted": true,
-      "url": "https://windscribe.com/knowledge-base/articles/referral-and-affiliate-account-linking-instructions"
+      "role": "reference",
+      "source_kind": "official_page",
+      "trust_score": 100,
+      "match_any": [
+        "lifetime",
+        "contest",
+        "giveaway"
+      ],
+      "url": "https://windscribe.com/knowledge-base/articles/do-you-offer-lifetime-accounts"
+    },
+    {
+      "name": "Windscribe promotions FAQ",
+      "type": "html",
+      "role": "reference",
+      "source_kind": "official_page",
+      "trust_score": 100,
+      "match_any": [
+        "promotions",
+        "discount",
+        "christmas",
+        "black friday"
+      ],
+      "url": "https://windscribe.com/knowledge-base/articles/does-windscribe-have-any-promotions"
+    },
+    {
+      "name": "Windscribe subreddit offer search",
+      "type": "rss",
+      "role": "offer",
+      "source_kind": "community_rss",
+      "trust_score": 75,
+      "match_any": [
+        "windscribe",
+        "pro",
+        "giveaway",
+        "contest",
+        "voucher",
+        "promo",
+        "lifetime"
+      ],
+      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=free%20pro%20OR%20giveaway%20OR%20contest%20OR%20promo%20OR%20lifetime&restrict_sr=1&sort=new&t=year"
+    },
+    {
+      "name": "Windscribe subreddit latest posts",
+      "type": "rss",
+      "role": "offer",
+      "source_kind": "community_rss",
+      "trust_score": 70,
+      "match_any": [
+        "giveaway",
+        "contest",
+        "voucher",
+        "promo",
+        "lifetime pro",
+        "free pro"
+      ],
+      "url": "https://www.reddit.com/r/Windscribe/new/.rss"
+    },
+    {
+      "name": "Windscribe official YouTube channel",
+      "type": "rss",
+      "role": "offer",
+      "source_kind": "official_youtube",
+      "trust_score": 90,
+      "match_any": [
+        "giveaway",
+        "contest",
+        "promo",
+        "free pro",
+        "lifetime",
+        "voucher",
+        "windscribe"
+      ],
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCL63ktaSZHYDyeryv5ROoxg"
+    },
+    {
+      "name": "Windscribe Discord public server directory",
+      "type": "hub",
+      "role": "hub",
+      "source_kind": "discord_directory",
+      "trust_score": 80,
+      "url": "https://discord.com/servers/windscribe-435955361955053579"
+    }
+  ],
+  "community_hubs": [
+    {
+      "name": "Windscribe Discord",
+      "url": "https://discord.gg/vpn",
+      "note": "لینک دعوت عمومی؛ پیام‌های داخل کانال‌ها بدون API مجاز یا دسترسی بات اسکن نمی‌شوند."
+    },
+    {
+      "name": "r/Windscribe",
+      "url": "https://www.reddit.com/r/Windscribe/",
+      "note": "انجمن عمومی برای مسابقه‌ها، Giveawayها و خبرهای جامعه."
+    },
+    {
+      "name": "Windscribe YouTube",
+      "url": "https://www.youtube.com/channel/UCL63ktaSZHYDyeryv5ROoxg",
+      "note": "پست‌ها و ویدئوهای کانال رسمی از طریق RSS پایش می‌شوند."
+    },
+    {
+      "name": "Windscribe on X",
+      "url": "https://x.com/Windscribe",
+      "note": "کانال رسمی؛ لینک برای بررسی دستی خبرها و کمپین‌ها."
     }
   ]
 }
