@@ -489,6 +489,20 @@ class FinderTests(unittest.TestCase):
         self.assertIn("Reddit hide.me premium offer search", source_names)
         self.assertIn("Google News TunnelBear premium offer search", source_names)
 
+    def test_paid_premium_coupon_is_not_misclassified_as_free(self):
+        categories = finder.classify(
+            "Proton VPN Plus coupon code",
+            "https://example.com/proton-plus-coupon",
+            "Use promo code SAVE20 to get a 20% discount on Proton VPN Plus.",
+        )
+        self.assertIn("promo_code", categories)
+        self.assertIn("paid_discount", categories)
+        self.assertNotIn("free_premium_access", categories)
+        self.assertEqual(
+            finder.classify_offer_type(categories, "offer"),
+            "paid_discount_code",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
