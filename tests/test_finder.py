@@ -770,6 +770,59 @@ class FinderTests(unittest.TestCase):
         self.assertFalse(offer["trial_requires_payment_method"])
         self.assertFalse(offer["trial_auto_renews"])
 
+    def test_merge_same_page_refreshes_trial_metadata(self):
+        existing = {
+            "id": "trial",
+            "url": "https://example.com/trial",
+            "source_urls": ["https://example.com/trial"],
+            "source_names": ["Official page"],
+            "providers": ["CyberGhost"],
+            "provider": "CyberGhost",
+            "category": ["free_premium_access"],
+            "codes": [],
+            "source_trust_score": 100,
+            "offer_type": "free_premium_opportunity",
+            "trial_days": 3,
+            "trial_hours": 24,
+            "trial_durations": ["24 hours (desktop)", "24 hours (windows)"],
+            "trial_requires_payment_method": True,
+            "trial_auto_renews": True,
+            "status": "needs_manual_verification",
+            "expiry_date": None,
+            "published": None,
+            "last_checked_utc": "2026-12-06T00:00:00+00:00",
+            "last_seen_utc": "2026-12-06T00:00:00+00:00",
+            "first_seen_utc": "2026-12-06T00:00:00+00:00",
+        }
+        incoming = {
+            "id": "trial",
+            "url": "https://example.com/trial",
+            "source_urls": ["https://example.com/trial"],
+            "source_names": ["Official page"],
+            "providers": ["CyberGhost"],
+            "provider": "CyberGhost",
+            "category": ["free_premium_access"],
+            "codes": [],
+            "source_trust_score": 100,
+            "offer_type": "free_premium_opportunity",
+            "trial_days": 3,
+            "trial_hours": 24,
+            "trial_durations": ["24 hours (desktop)", "3 days (android)", "7 days (ios)"],
+            "trial_requires_payment_method": True,
+            "trial_auto_renews": True,
+            "status": "needs_manual_verification",
+            "expiry_date": None,
+            "published": None,
+            "last_checked_utc": "2026-12-07T00:00:00+00:00",
+            "last_seen_utc": "2026-12-07T00:00:00+00:00",
+            "first_seen_utc": "2026-12-07T00:00:00+00:00",
+        }
+        merged = finder.merge_offer(existing, incoming)
+        self.assertEqual(
+            merged["trial_durations"],
+            ["24 hours (desktop)", "3 days (android)", "7 days (ios)"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
