@@ -1120,7 +1120,7 @@ def write_outputs(
         "project": "Multi-VPN Premium Finder",
         "version": "7.0",
         "last_scan_utc": checked_at,
-        "scope": "Public legitimate free-premium opportunities across Windscribe, Proton VPN, PrivadoVPN, hide.me, and TunnelBear. No shared or leaked accounts, credentials, login tests, or redemptions.",
+        "scope": "Public legitimate free-premium opportunities across Windscribe, Proton VPN, PrivadoVPN, hide.me, TunnelBear, NordVPN, Surfshark, CyberGhost, ExpressVPN, and other clearly identified VPN services. No shared or leaked accounts, credentials, login tests, or redemptions.",
         "offers": offers,
         "scan_errors": errors,
     }
@@ -1187,6 +1187,11 @@ def write_outputs(
     hub_rows = []
     for hub in config.get("community_hubs", []):
         hub_rows.append(f"| [{hub['name']}]({hub['url']}) | {hub.get('note', '')} |")
+    for channel in config.get("sources", []):
+        if channel.get("type") == "telegram_public":
+            username = telegram_channel_username(channel["url"])
+            note = f"{channel['name']} · اعتبار {channel.get('trust_score', 0)}/100"
+            hub_rows.append(f"| [@{username}]({channel['url']}) | {note} |")
     hub_table = "\n".join(hub_rows) or "| — | — |"
 
     error_text = "\n".join(f"- {e}" for e in errors) or "- بدون خطا"
@@ -1288,6 +1293,10 @@ def write_outputs(
 - [راهنمای Lifetime Pro و مسابقات](https://windscribe.com/knowledge-base/articles/do-you-offer-lifetime-accounts)
 - [راهنمای تبلیغات و تخفیف‌ها](https://windscribe.com/knowledge-base/articles/does-windscribe-have-any-promotions)
 - [کدهای تخفیف](https://windscribe.com/blog/windscribe-promo-codes/)
+- [دوره آزمایشی رسمی CyberGhost](https://www.cyberghostvpn.com/vpn-free-trial)
+- [ضمانت بازگشت وجه CyberGhost](https://www.cyberghostvpn.com/features/money-back-guarantee)
+- [امکانات و دوره آزمایشی ExpressVPN](https://www.expressvpn.com/features)
+- [ضمانت بازگشت وجه ExpressVPN](https://www.expressvpn.com/features/money-back-guarantee)
 
 برای افزودن منابع عمومی HTTPS یا RSS، فایل sources.json را ویرایش کن. برای Telegram فقط از URL عمومی https://t.me/s/<channel> استفاده کن؛ صفحات ورود، کانال‌های خصوصی، تنظیمات Proxy/VLESS و منابع حاوی اطلاعات حساب را اضافه نکن.
 """
