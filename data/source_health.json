@@ -1,5 +1,5 @@
 {
-  "last_scan_utc": "2026-12-07T03:42:30+00:00",
+  "last_scan_utc": "2026-12-07T03:53:33+00:00",
   "sources": [
     {
       "name": "Windscribe official free plan",
@@ -7,7 +7,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -16,7 +16,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -25,7 +25,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -34,7 +34,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -43,7 +43,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -52,7 +52,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -61,7 +61,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -70,7 +70,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -79,7 +79,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -88,7 +88,7 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -97,7 +97,7 @@
       "trust_score": 90,
       "status": "ok",
       "items_found": 3,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -106,7 +106,7 @@
       "trust_score": 80,
       "status": "link_only",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -115,7 +115,7 @@
       "trust_score": 95,
       "status": "link_only",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -124,7 +124,7 @@
       "trust_score": 75,
       "status": "link_only",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -133,7 +133,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -142,7 +142,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -151,7 +151,7 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 28,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -160,7 +160,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     },
     {
@@ -169,7 +169,115 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 4,
-      "last_checked_utc": "2026-12-07T03:42:30+00:00",
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
+      "error": null
+    },
+    {
+      "name": "Proton VPN official plan comparison",
+      "url": "https://protonvpn.com/support/proton-vpn-plans",
+      "trust_score": 100,
+      "status": "ok",
+      "items_found": 1,
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
+      "error": null
+    },
+    {
+      "name": "Reddit Proton VPN premium offer search",
+      "url": "https://www.reddit.com/search.rss?q=%22Proton%20VPN%22%20(%22VPN%20Plus%22%20OR%20%22Proton%20Unlimited%22%20OR%20premium)%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20referral%20OR%20giveaway%20OR%20contest)&sort=new&t=month",
+      "trust_score": 75,
+      "status": "ok",
+      "items_found": 0,
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
+      "error": null
+    },
+    {
+      "name": "Google News Proton VPN premium offer search",
+      "url": "https://news.google.com/rss/search?q=%22Proton%20VPN%22%20(%22VPN%20Plus%22%20OR%20%22Proton%20Unlimited%22%20OR%20premium)%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20referral%20OR%20giveaway%20OR%20contest)%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+      "trust_score": 70,
+      "status": "ok",
+      "items_found": 2,
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
+      "error": null
+    },
+    {
+      "name": "PrivadoVPN official plan comparison",
+      "url": "https://www.privadovpn.com/pricing/",
+      "trust_score": 100,
+      "status": "ok",
+      "items_found": 1,
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
+      "error": null
+    },
+    {
+      "name": "Reddit PrivadoVPN premium offer search",
+      "url": "https://www.reddit.com/search.rss?q=PrivadoVPN%20(premium%20OR%20subscription)%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20referral%20OR%20giveaway%20OR%20contest)&sort=new&t=month",
+      "trust_score": 75,
+      "status": "ok",
+      "items_found": 0,
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
+      "error": null
+    },
+    {
+      "name": "Google News PrivadoVPN premium offer search",
+      "url": "https://news.google.com/rss/search?q=PrivadoVPN%20(premium%20OR%20subscription)%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20referral%20OR%20giveaway%20OR%20contest)%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+      "trust_score": 70,
+      "status": "ok",
+      "items_found": 0,
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
+      "error": null
+    },
+    {
+      "name": "hide.me official free vs premium comparison",
+      "url": "https://hide.me/en/help/what-is-the-difference-between-free-and-paid-account/",
+      "trust_score": 100,
+      "status": "ok",
+      "items_found": 1,
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
+      "error": null
+    },
+    {
+      "name": "Reddit hide.me premium offer search",
+      "url": "https://www.reddit.com/search.rss?q=%22hide.me%22%20(premium%20OR%20paid)%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20referral%20OR%20giveaway%20OR%20contest)&sort=new&t=month",
+      "trust_score": 75,
+      "status": "ok",
+      "items_found": 0,
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
+      "error": null
+    },
+    {
+      "name": "Google News hide.me premium offer search",
+      "url": "https://news.google.com/rss/search?q=%22hide.me%22%20(premium%20OR%20paid)%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20referral%20OR%20giveaway%20OR%20contest)%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+      "trust_score": 70,
+      "status": "ok",
+      "items_found": 0,
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
+      "error": null
+    },
+    {
+      "name": "TunnelBear official free vs paid comparison",
+      "url": "https://help.tunnelbear.com/hc/en-us/articles/360059027431-What-is-the-difference-between-a-free-and-paid-TunnelBear-account",
+      "trust_score": 100,
+      "status": "error",
+      "items_found": 0,
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
+      "error": "TunnelBear official free vs paid comparison: HTTPError: 403 Client Error: Forbidden for url: https://help.tunnelbear.com/hc/en-us/articles/360059027431-What-is-the-difference-between-a-free-and-paid-TunnelBear-account"
+    },
+    {
+      "name": "Reddit TunnelBear premium offer search",
+      "url": "https://www.reddit.com/search.rss?q=TunnelBear%20(unlimited%20OR%20premium%20OR%20paid)%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20referral%20OR%20giveaway%20OR%20contest)&sort=new&t=month",
+      "trust_score": 75,
+      "status": "ok",
+      "items_found": 0,
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
+      "error": null
+    },
+    {
+      "name": "Google News TunnelBear premium offer search",
+      "url": "https://news.google.com/rss/search?q=TunnelBear%20(unlimited%20OR%20premium%20OR%20paid)%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20referral%20OR%20giveaway%20OR%20contest)%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+      "trust_score": 70,
+      "status": "ok",
+      "items_found": 0,
+      "last_checked_utc": "2026-12-07T03:53:33+00:00",
       "error": null
     }
   ]
