@@ -2,7 +2,7 @@
 
 پایش چندمنبعی پیشنهادهای عمومی Windscribe: Giveaway، مسابقه، کد تخفیف، پاداش Referral و طرح رایگان.
 
-**آخرین اسکن UTC:** 2026-12-07T01:24:58+00:00
+**آخرین اسکن UTC:** 2026-12-07T01:25:36+00:00
 
 > این ابزار اطلاعات ورود، ایمیل، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. پیام‌های خصوصی Discord اسکن نمی‌شوند؛ فقط لینک عمومی انجمن برای مراجعه دستی ثبت شده است.
 
@@ -12,11 +12,11 @@
 |---|---|---|---|---|---|
 | [Free VPN: Get Pro Features for $0 / Windscribe](https://windscribe.com/features/use-for-free) | free_plan | needs_manual_verification | — | 100/100 | 1 |
 | [Turn your friend into a best friend / Windscribe](https://windscribe.com/referafriend) | referral_reward | needs_manual_verification | — | 100/100 | 1 |
-| [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes) | promo_code, free_plan | needs_manual_verification | BEEPBOOP | 100/100 | 1 |
+| [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes) | free_plan, promo_code | needs_manual_verification | BEEPBOOP | 100/100 | 1 |
 | [Compy Confidential Part 2: The Shill List](https://www.youtube.com/shorts/LlFJ5iTBopk) | windscribe_related | needs_manual_verification | — | 90/100 | 1 |
 | [Referral account linking instructions / Windscribe](https://windscribe.com/knowledge-base/articles/referral-and-affiliate-account-linking-instructions) | referral_reward | needs_manual_verification | — | 90/100 | 1 |
 | [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes/) | promo_code | needs_manual_verification | BEEPBOOP | 90/100 | 1 |
-| [Do you offer Lifetime accounts? / Windscribe](https://windscribe.com/knowledge-base/articles/do-you-offer-lifetime-accounts) | pro_giveaway, lifetime_pro | reference_only | — | 100/100 | 1 |
+| [Do you offer Lifetime accounts? / Windscribe](https://windscribe.com/knowledge-base/articles/do-you-offer-lifetime-accounts) | lifetime_pro, pro_giveaway | reference_only | — | 100/100 | 1 |
 | [Does Windscribe have a referral or affiliate program? / Windscribe](https://windscribe.com/knowledge-base/articles/does-windscribe-have-a-referral-or-affiliate-program) | referral_reward | reference_only | — | 100/100 | 1 |
 | [Does Windscribe have any promotions? / Windscribe](https://windscribe.com/knowledge-base/articles/does-windscribe-have-any-promotions) | windscribe_related | reference_only | — | 100/100 | 1 |
 | [A Statement From the CEO of Windscribe](https://www.youtube.com/watch?v=3qruttbootE) | windscribe_related | stale_needs_review | — | 90/100 | 1 |

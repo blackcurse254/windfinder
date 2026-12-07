@@ -1,7 +1,7 @@
 {
   "project": "Windscribe Pro Finder",
   "version": "2.0",
-  "last_scan_utc": "2026-12-07T01:24:58+00:00",
+  "last_scan_utc": "2026-12-07T01:25:36+00:00",
   "scope": "Public promotions, giveaways, referral rewards, and free-plan information only. No account credentials.",
   "offers": [
     {
@@ -19,7 +19,7 @@
       "source_url": "https://windscribe.com/features/use-for-free",
       "url": "https://windscribe.com/features/use-for-free",
       "summary": "Download Windscribe Free | Set Up Your Free Windscribe Account in 3 Steps | Windscribe offers apps and browser extensions across all platforms and devices. | Windscribe is different | So… Why Is Windscribe Free? | Over 100 million people have used Windscribe, most of them for free. Check out their opinions about us on | Download Windscribe Free | Refer a Friend",
-      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "last_checked_utc": "2026-12-07T01:25:36+00:00",
       "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
       "first_seen_utc": "2026-12-07T01:02:36+00:00",
       "dedupe_key": "title:free vpn get pro features for 0",
@@ -34,6 +34,70 @@
       "source_trust_label": "official",
       "source_count": 1,
       "source_name": "Windscribe official free plan"
+    },
+    {
+      "id": "cd093ba7a1597f",
+      "dedupe_key": "code:BEEPBOOP|free_plan",
+      "title": "Windscribe Voucher & Promo Codes (100% Guaranteed)",
+      "category": [
+        "free_plan",
+        "promo_code"
+      ],
+      "codes": [
+        "BEEPBOOP"
+      ],
+      "status": "needs_manual_verification",
+      "expiry_date": null,
+      "published": null,
+      "source_kind": "official_page",
+      "source_name": "Windscribe official promo-code page",
+      "source_names": [
+        "Windscribe official promo-code page"
+      ],
+      "source_urls": [
+        "https://windscribe.com/blog/windscribe-promo-codes/"
+      ],
+      "source_trust_score": 100,
+      "source_trust_label": "official",
+      "trusted_source": true,
+      "source_url": "https://windscribe.com/blog/windscribe-promo-codes/",
+      "url": "https://windscribe.com/blog/windscribe-promo-codes",
+      "summary": "Get Windscribe | Get Windscribe | Windscribe Voucher & Promo Codes (100% Tried and Tested) | buy Windscribe | depends on what you actually do online. | Current Windscribe Promotions (November 2026) | BUCKLE UP BABIES, it's Black Friday Cyber Monday time again. $40 off our regular yearly price? $29 for full Windscribe Pro? Renews at the same price every year? You're god damn right. Get at it. Now. | Get Windscribe for $29/Year",
+      "first_seen_utc": "2026-12-07T01:24:58+00:00",
+      "last_checked_utc": "2026-12-07T01:25:36+00:00",
+      "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
+      "source_count": 1
+    },
+    {
+      "id": "2c3d0b5a7c2eb1",
+      "dedupe_key": "title:do you offer lifetime accounts",
+      "title": "Do you offer Lifetime accounts? | Windscribe",
+      "category": [
+        "lifetime_pro",
+        "pro_giveaway"
+      ],
+      "codes": [],
+      "status": "reference_only",
+      "expiry_date": null,
+      "published": null,
+      "source_kind": "official_page",
+      "source_name": "Windscribe Lifetime Pro and contests FAQ",
+      "source_names": [
+        "Windscribe Lifetime Pro and contests FAQ"
+      ],
+      "source_urls": [
+        "https://windscribe.com/knowledge-base/articles/do-you-offer-lifetime-accounts"
+      ],
+      "source_trust_score": 100,
+      "source_trust_label": "official",
+      "trusted_source": true,
+      "source_url": "https://windscribe.com/knowledge-base/articles/do-you-offer-lifetime-accounts",
+      "url": "https://windscribe.com/knowledge-base/articles/do-you-offer-lifetime-accounts",
+      "summary": "What is a Lifetime Pro Plan? | A Lifetime Pro plan is a plan that you could purchase once and once activated on your Windscribe account, you would have Pro essentially forever. Unless you abused the service and got banned, you deleted the account yourself, or Windscribe itself shut down entirely, you would just have continuous Pro on the account without ever having to pay again. | Does Windscribe offer Lifetime Pro Plans? | Windscribe | offer Lifetime Pro plans in the past through 3rd Party Vendors such as StackSocial, but as of about 2019 we are no longer selling these plans through our website or any 3rd party site. These were sold to \"earl",
+      "first_seen_utc": "2026-12-07T01:24:58+00:00",
+      "last_checked_utc": "2026-12-07T01:25:36+00:00",
+      "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
+      "source_count": 1
     },
     {
       "id": "48d0df060e6338",
@@ -61,7 +125,7 @@
       "url": "https://www.youtube.com/shorts/j-e0ifwFXNg",
       "summary": "",
       "first_seen_utc": "2026-12-07T01:24:58+00:00",
-      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "last_checked_utc": "2026-12-07T01:25:36+00:00",
       "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
       "source_count": 1
     },
@@ -91,7 +155,7 @@
       "url": "https://www.youtube.com/shorts/h7yGzb5yqzg",
       "summary": "",
       "first_seen_utc": "2026-12-07T01:24:58+00:00",
-      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "last_checked_utc": "2026-12-07T01:25:36+00:00",
       "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
       "source_count": 1
     },
@@ -121,7 +185,7 @@
       "url": "https://www.youtube.com/watch?v=kAF8St7-Kk8",
       "summary": "It's finally time! After many hours of deliberation between our judges, the winners of the Windscribe Animated Production Fest have been decided! Congratulations to all the winners and thank you to everyone who participated in this contest! If you want to see all the winning entries, check out this playlist: https://www.youtube.com/playlist?list=PLadtF-U-q_Jo",
       "first_seen_utc": "2026-12-07T01:24:58+00:00",
-      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "last_checked_utc": "2026-12-07T01:25:36+00:00",
       "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
       "source_count": 1
     },
@@ -151,38 +215,7 @@
       "url": "https://www.youtube.com/shorts/XUGmVDdUgFQ",
       "summary": "Bussy the Cool Bus Episode 3 - 4chan! The last trip, Bussy took the kids through the Dark Web. Due to some \"party animals\", the trip was cut a bit short but the fun continues! This time the kids are visiting 4chan, a staple of the world wide web since the very early days. From the birth of memes, to raids and contest rigging, this place has seen it all, and now the kids get to be see a part of it as well! Animated by the lovely folks at @Cartuna #darkweb #animation #vpn #windscribe #privacy",
       "first_seen_utc": "2026-12-07T01:24:58+00:00",
-      "last_checked_utc": "2026-12-07T01:24:58+00:00",
-      "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
-      "source_count": 1
-    },
-    {
-      "id": "2c3d0b5a7c2eb1",
-      "dedupe_key": "title:do you offer lifetime accounts",
-      "title": "Do you offer Lifetime accounts? | Windscribe",
-      "category": [
-        "pro_giveaway",
-        "lifetime_pro"
-      ],
-      "codes": [],
-      "status": "reference_only",
-      "expiry_date": null,
-      "published": null,
-      "source_kind": "official_page",
-      "source_name": "Windscribe Lifetime Pro and contests FAQ",
-      "source_names": [
-        "Windscribe Lifetime Pro and contests FAQ"
-      ],
-      "source_urls": [
-        "https://windscribe.com/knowledge-base/articles/do-you-offer-lifetime-accounts"
-      ],
-      "source_trust_score": 100,
-      "source_trust_label": "official",
-      "trusted_source": true,
-      "source_url": "https://windscribe.com/knowledge-base/articles/do-you-offer-lifetime-accounts",
-      "url": "https://windscribe.com/knowledge-base/articles/do-you-offer-lifetime-accounts",
-      "summary": "What is a Lifetime Pro Plan? | A Lifetime Pro plan is a plan that you could purchase once and once activated on your Windscribe account, you would have Pro essentially forever. Unless you abused the service and got banned, you deleted the account yourself, or Windscribe itself shut down entirely, you would just have continuous Pro on the account without ever having to pay again. | Does Windscribe offer Lifetime Pro Plans? | Windscribe | offer Lifetime Pro plans in the past through 3rd Party Vendors such as StackSocial, but as of about 2019 we are no longer selling these plans through our website or any 3rd party site. These were sold to \"earl",
-      "first_seen_utc": "2026-12-07T01:24:58+00:00",
-      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "last_checked_utc": "2026-12-07T01:25:36+00:00",
       "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
       "source_count": 1
     },
@@ -218,39 +251,6 @@
       "source_count": 1
     },
     {
-      "id": "cd093ba7a1597f",
-      "dedupe_key": "code:BEEPBOOP|free_plan",
-      "title": "Windscribe Voucher & Promo Codes (100% Guaranteed)",
-      "category": [
-        "promo_code",
-        "free_plan"
-      ],
-      "codes": [
-        "BEEPBOOP"
-      ],
-      "status": "needs_manual_verification",
-      "expiry_date": null,
-      "published": null,
-      "source_kind": "official_page",
-      "source_name": "Windscribe official promo-code page",
-      "source_names": [
-        "Windscribe official promo-code page"
-      ],
-      "source_urls": [
-        "https://windscribe.com/blog/windscribe-promo-codes/"
-      ],
-      "source_trust_score": 100,
-      "source_trust_label": "official",
-      "trusted_source": true,
-      "source_url": "https://windscribe.com/blog/windscribe-promo-codes/",
-      "url": "https://windscribe.com/blog/windscribe-promo-codes",
-      "summary": "Get Windscribe | Get Windscribe | Windscribe Voucher & Promo Codes (100% Tried and Tested) | buy Windscribe | depends on what you actually do online. | Current Windscribe Promotions (November 2026) | BUCKLE UP BABIES, it's Black Friday Cyber Monday time again. $40 off our regular yearly price? $29 for full Windscribe Pro? Renews at the same price every year? You're god damn right. Get at it. Now. | Get Windscribe for $29/Year",
-      "first_seen_utc": "2026-12-07T01:24:58+00:00",
-      "last_checked_utc": "2026-12-07T01:24:58+00:00",
-      "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
-      "source_count": 1
-    },
-    {
       "id": "04af25ad5ad9e5",
       "dedupe_key": "title:does windscribe have a referral or affiliate program",
       "title": "Does Windscribe have a referral or affiliate program? | Windscribe",
@@ -276,7 +276,7 @@
       "url": "https://windscribe.com/knowledge-base/articles/does-windscribe-have-a-referral-or-affiliate-program",
       "summary": "Does Windscribe have a referral or affiliate program? | Windscribe currently has a referral program but we discontinued the affiliate side of it in January 2021. In short, we made the decision to end all paid marketing efforts, including affiliate marketing, | We still support individual referrals through our | Refer a Friend program | When you invite your friends to join Windscribe, we'll give you a bonus 1GB of data every month for every user you refer. Your friend will also get the same amount of bonus traffic every month. And if any of your friends pay for a monthly or yearly Pro plan, you'll also get the same Pro plan for free! | . Follo",
       "first_seen_utc": "2026-12-07T01:24:58+00:00",
-      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "last_checked_utc": "2026-12-07T01:25:36+00:00",
       "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
       "source_count": 1
     },
@@ -324,7 +324,7 @@
       "source_url": "https://windscribe.com/referafriend",
       "url": "https://windscribe.com/referafriend",
       "summary": "Invite friends to Windscribe and you both get extra data every month. If they go Pro, you go Pro too. | Log in to copy your personal referral link from this page, then send it to a friend. | They sign up for Windscribe using your referral link and confirm their email.",
-      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "last_checked_utc": "2026-12-07T01:25:36+00:00",
       "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
       "first_seen_utc": "2026-12-07T01:04:54+00:00",
       "dedupe_key": "title:turn your friend into a best friend",
@@ -366,7 +366,7 @@
       "url": "https://www.youtube.com/watch?v=3qruttbootE",
       "summary": "Dangerous links like these to contact MPs should not be shared amongst Canadians. https://www.openmedia.org/StopC22",
       "first_seen_utc": "2026-12-07T01:24:58+00:00",
-      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "last_checked_utc": "2026-12-07T01:25:36+00:00",
       "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
       "source_count": 1
     },
@@ -396,7 +396,7 @@
       "url": "https://www.youtube.com/shorts/Qe6GSjq8lzI",
       "summary": "Bussy the Cool Bus Episode 1 - REDDIT! Introducing our latest series where a super cool bus takes kids on adventures through the internet. In the first episode we're going to Reddit. Animated by the lovely folks at @Cartuna #reddit #animation #vpn #windscribe #privacy",
       "first_seen_utc": "2026-12-07T01:24:58+00:00",
-      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "last_checked_utc": "2026-12-07T01:25:36+00:00",
       "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
       "source_count": 1
     },
@@ -426,7 +426,7 @@
       "url": "https://www.youtube.com/shorts/80cbTPZ1P24",
       "summary": "Bussy the Cool Bus Episode 2 - The Dark Web! Bussy continues his adventures with the kids, this time taking them to a personal favorite - the Dark Web! It's a place known as the shady underbelly of the internet, often containing less-than-legal things that you shouldn't interact with. Honestly it's probably best you stay off the dark web for your own good. Animated by the lovely folks at @Cartuna #darkweb #animation #vpn #windscribe #privacy",
       "first_seen_utc": "2026-12-07T01:24:58+00:00",
-      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "last_checked_utc": "2026-12-07T01:25:36+00:00",
       "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
       "source_count": 1
     },
@@ -456,7 +456,7 @@
       "url": "https://www.youtube.com/shorts/LlFJ5iTBopk",
       "summary": "The rabbit hole went deeper than just Reddit. Affiliate farming happens everywhere it seems. No longer can you open up a search engine and type in \"best VPNs\". All the websites are playing the SEO game to rank high and those \"trusted experts\" are often just shilling their affiliate links. Every online magazine and news site, every tech blog, and \"security expert\" has an opinion on VPNs, but isn't it funny that the \"best\" VPNs always seem to be the ones with the biggest affiliate payouts? And yes, it's true, the big sites that many people would trust for honest expert opinions on VPNs are really selling those ranks. They know they get eyeballs",
       "first_seen_utc": "2026-12-07T01:24:58+00:00",
-      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "last_checked_utc": "2026-12-07T01:25:36+00:00",
       "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
       "source_count": 1
     },
@@ -486,7 +486,7 @@
       "url": "https://www.youtube.com/shorts/RzK9FB6MEOU",
       "summary": "Compy isn't your typical shiny, modern computer. If he was, then he wouldn't be Compy! It's easy to be influenced by what other people think of us. They might tell you that you don't fit some vague mold they have in their head, or that you have to change things about yourself. But you don't! Your purpose and being should only be determined by you. As long as you're not hurting anyone, don't let anyone tell you that you're being happy the wrong way. #animation #cartoon #windscribe #vpn",
       "first_seen_utc": "2026-12-07T01:24:58+00:00",
-      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "last_checked_utc": "2026-12-07T01:25:36+00:00",
       "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
       "source_count": 1
     },
@@ -516,7 +516,7 @@
       "url": "https://windscribe.com/knowledge-base/articles/does-windscribe-have-any-promotions",
       "summary": "Does Windscribe have any promotions? | We here at Windscribe know how great it is to get a nice discount on something so we of course offer | . There are more, but these are the times of year that we've always done promotions so check our site and emails around these times to pick up Windscribe at a nice discount. | r/Windscribe",
       "first_seen_utc": "2026-12-07T01:24:58+00:00",
-      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "last_checked_utc": "2026-12-07T01:25:36+00:00",
       "verification_note": "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن.",
       "source_count": 1
     }
