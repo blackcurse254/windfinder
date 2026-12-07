@@ -167,40 +167,21 @@
     },
     {
       "name": "Windscribe official X account recent posts",
-      "type": "x_api",
-      "role": "offer",
-      "source_kind": "x_api",
+      "type": "hub",
+      "role": "hub",
+      "source_kind": "community_social",
       "trust_score": 95,
-      "query": "from:Windscribe (giveaway OR contest OR \"lifetime pro\" OR voucher OR promo) -is:retweet -is:reply",
-      "max_results": 50,
-      "match_any": [
-        "windscribe",
-        "giveaway",
-        "contest",
-        "lifetime pro",
-        "voucher",
-        "promo"
-      ],
-      "source_page": "https://x.com/Windscribe",
-      "url": "https://api.x.com/2/tweets/search/recent"
+      "url": "https://x.com/Windscribe",
+      "note": "لینک عمومی X برای بررسی دستی؛ بدون API و بدون هزینه"
     },
     {
       "name": "X public Windscribe giveaway search",
-      "type": "x_api",
-      "role": "offer",
-      "source_kind": "x_api",
+      "type": "hub",
+      "role": "hub",
+      "source_kind": "community_social",
       "trust_score": 75,
-      "query": "(\"Windscribe\" OR \"Windscribe Pro\") (giveaway OR contest OR \"lifetime pro\" OR voucher) -is:retweet -is:reply",
-      "max_results": 50,
-      "match_any": [
-        "windscribe",
-        "giveaway",
-        "contest",
-        "lifetime pro",
-        "voucher"
-      ],
-      "source_page": "https://x.com/search?q=Windscribe%20(giveaway%20OR%20contest%20OR%20%22lifetime%20pro%22)",
-      "url": "https://api.x.com/2/tweets/search/recent"
+      "url": "https://x.com/search?q=Windscribe%20(giveaway%20OR%20contest%20OR%20%22lifetime%20pro%22)",
+      "note": "لینک عمومی X برای بررسی دستی؛ بدون API و بدون هزینه"
     },
     {
       "name": "Windscribe Discord configured public channels",
@@ -240,7 +221,7 @@
     {
       "name": "Windscribe on X",
       "url": "https://x.com/Windscribe",
-      "note": "پست‌های عمومی 7 روز اخیر با X API رسمی پایش می‌شوند؛ به X_BEARER_TOKEN نیاز دارد."
+      "note": "لینک عمومی X برای بررسی دستی نگه داشته شده است؛ API پولی استفاده نمی‌شود."
     }
   ]
 }
