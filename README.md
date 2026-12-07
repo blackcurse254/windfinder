@@ -2,7 +2,7 @@
 
 پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به Windscribe Pro؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
-**آخرین اسکن UTC:** 2026-12-07T03:27:26+00:00
+**آخرین اسکن UTC:** 2026-12-07T03:28:13+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، انجمن‌های عمومی و کانال رسمی YouTube را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
 
@@ -11,15 +11,18 @@
 | پیشنهاد / منبع | نوع فرصت | دسته‌بندی | وضعیت | کد عمومی | اعتبار منبع | تعداد منابع |
 |---|---|---|---|---|---|
 | [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes) | paid_discount_code | free_pro_access, paid_discount, promo_code | needs_manual_verification | BEEPBOOP | 100/100 | 1 |
-| [Sick of VPN Renewal Price Hikes? Windscribe’s $29 Black Friday Deal Locks Your Price Forever - TechRadar](https://news.google.com/rss/articles/CBMi0AFBVV95cUxOWll3SGJ5Y0dES1BMZ0VnQUZZSzAwWEU4anpuYkN6RjFyLWZnMm83UkUtTjRWLS1Ec1puRGJkSi0yZ3V2T21mOEV4OHQ0cml1YTIySzI4bWZkMm1YQ3Z1WlRZMWFWYnQyN2tnM0xqWGJZRWxzb0FzQTdMR3VTb3QzeWJFMEtZZmdiX0JiX0JubmNnRVE2QnU4LWdZWlBjRmpYQWltbEFBc3Jab3EzRGVKcjcyMUZJTTAyTHV3N3JiRnhEcWZtbC1iU3lUUWNjcXdu?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
-| [Twice the privacy, half the roadblocks: Windscribe launches a new open-source tool to bypass VPN blocks - TechRadar](https://news.google.com/rss/articles/CBMi5wFBVV95cUxQM3U3RFBJVUVFNjlPaGF4ZHNaWTlYNmdHRl9YQzdpdzJwS2ZBMXNreEhaYmhzRXVjTkt3bG5MT0V2TElCNGYxV3V0UUtWRGFub0pxaGZwaGFqd2lubUhBc1dHWHZaUGRfRnI1VGZ6M2t4VjlXS2lFcnZ4WTAxVkxaSHlzTnNsbU9RaUNpNmctb1dVdUVqVE9LV3dCYmRxeFkycXlVOXBuUHJjNUdWMjRXcFgyOUM0eDJMZ1ZqZThRU1RqQUkyVTRITUhzMnVKaXB3UEliQmlYcU56Uk9nbEVvMzE2aDRBZ1E?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
-| [Windscribe's latest deal makes it less than half price — get this price-hike free, lifetime rate of $29 for safe streaming on your iPhone and unlimited other devices - TechRadar](https://news.google.com/rss/articles/CBMiuwJBVV95cUxNbG9BcGhUSVZjby1ZZVlMT0hiNllIOWdleURBa1Z0S0s4SGs1VnN0d1BiNXZMNTUxaHJJZjBvdXd3bE05YTNVeEFud2N0NkpNNXJUOUNsaGZlYU9UWW15WjlETUh6WEdaOUpSSTM0Zy1aaTFPZ2s4VUJqSWRMRmxLbm5vRXFRN09NTDFYT0pYQlNONmhpZTBjaE5DZ2FfdDI2VEhMOGwzeTVkRlZGQUF6R3M1Nm5vRUNWSkJGUGVqSnBqT194WW0wTVRHSGdLdXNkWFQxSm5LTmxXcGEwR3pMby1MRWNOTDJxbnpWeEIxaW9VSHBVc29UOVFEdTE3R0w3VTR3VTd6VVRYaXRrMWFkRlc0aG9TQnFyTFZkVU9ISUYxTzVvYkdyTllxSXI4dUFsYnZnNlY1b250OEk?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
+| [Best VPN Chrome Extensions: Free & Free Trial Options - Top10VPN](https://news.google.com/rss/articles/CBMiYkFVX3lxTE1NQWtsWTNvYklObGU2cG1TdWYwU2Rtd2dqbXZ4N3ExYUc0R0hWbF9PaXFmQWtHQXhYNFp2RGFldzdOZk42QThLVHRkbjlWSDN1X3N5cmlsSXFoMy1oZW11dVdB?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
+| [Save up to 55% with Windscribe Black Friday Deals in 2026 - Cybernews](https://news.google.com/rss/articles/CBMifEFVX3lxTE5hVTNvcGtNVEg5Q2hfMWVOWENGQ2JrSUJTN3JZQnJpbXZXNlFBN0xySlptQVRGRE5FbWpKTlZ0cFJzOHE1T0lGVDd1UDhsT1A1dGhIQm9lWi1TaGlxNk1veUNXQU1INEU3VzVmbzJGYmpLaVVHX1I1NG40MHY?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
+| [Windscribe CEO tells Canadian Senate he will move the VPN abroad unless Bill C-22 changes - Yahoo](https://news.google.com/rss/articles/CBMinAFBVV95cUxNdnVJdTdoc0MyYzJLNFBVY3NTemR3ZE9PYzhsUEFyNVR1NFJvWWllSDFhWVd0a2FwdTdtUU5rZHRnU25Id1h4bXNMS1FvMVFkeWNoNV9SRmlKZGZiZmZmdjFfWV92MEMtTGNRWmc1X1BQMmx1TnZ2Y0FLc1VENkZDOUxzZ3Z2N2FnMlEyakZFR1p5RmJIbmU0UDQzWnA?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
+| [Windscribe Review 2026: Is It Safe and Worth It? - Gizmodo](https://news.google.com/rss/articles/CBMiUEFVX3lxTE91ZWFRbFFRUW9mdnFENWhzbUJlWGRWOER5V0pzMlVRUzk2dThGby1PNjh6Rml0SkhmYzFiQXlySVVGTENGY3ZiTDhxMFZocVN5?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
+| [Windscribe VPN Review 2026: Testing Results - Security.org](https://news.google.com/rss/articles/CBMiW0FVX3lxTE1nSzV4UE9vMG9PVjYzcFF2YVJZb3BDT0IyeHhpLTZGZnZOalBWRXV6YlNxSDVoTHVpaVRwNFY3c1hrUVhfd2g2dDFiMU10YmNRSkt1STF3X29kdWs?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
+| [Windscribe VPN Review: An Exceptional VPN Built on Trust - PCMag](https://news.google.com/rss/articles/CBMiV0FVX3lxTE5EWGlPdUNLWEstQUE3MGJxTUR0cGRTQ24tN0N4Vk5BdDBFYkNpclhzRHVuYUVhd0ZZWkhoYWpNeFNnRUhVc3loVlpxci1wbldhOWVqeFBtcw?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 
 ## خلاصه پایگاه داده
 - فرصت‌های عمومی دسترسی رایگان Pro در اسکن اخیر: 0
 - صفحات رسمی توضیح‌دهنده Referral: 4
 - کدهای تخفیف پولی در اسکن اخیر: 1
-- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 20
+- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 43
 - صفحات مرجع رسمی: 6
 
 ## معنی وضعیت‌ها
@@ -49,21 +52,21 @@
 | Windscribe Lifetime Pro and contests FAQ | 100/100 | موفق | 1 |
 | Windscribe promotions FAQ | 100/100 | موفق | 1 |
 | Windscribe subreddit offer search | 75/100 | موفق | 0 |
-| Windscribe subreddit Lifetime Pro giveaway search | 75/100 | موفق | 0 |
+| Windscribe subreddit Pro access search | 75/100 | موفق | 0 |
 | Windscribe subreddit latest posts | 70/100 | موفق | 0 |
 | Windscribe official YouTube channel | 90/100 | موفق | 3 |
 | Windscribe Discord public server directory | 80/100 | موفق | 0 |
 | Windscribe official X account recent posts | 95/100 | موفق | 0 |
 | X public Windscribe giveaway search | 75/100 | موفق | 0 |
-| Reddit global Windscribe Lifetime Pro search | 75/100 | موفق | 0 |
-| r/VPN Windscribe giveaway search | 75/100 | موفق | 0 |
-| Google News Windscribe giveaway search | 70/100 | موفق | 14 |
+| Reddit global Windscribe Pro access search | 75/100 | موفق | 0 |
+| r/VPN Windscribe Pro access search | 75/100 | موفق | 0 |
+| Google News Windscribe Pro access search | 70/100 | موفق | 28 |
 
 ## انجمن‌ها و کانال‌های عمومی
 
 | کانال | توضیح |
 |---|---|
-| [Windscribe Discord](https://discord.gg/vpn) | لینک عمومی انجمن برای مراجعه دستی؛ بدون عضویت مجاز بات، محتوای کانال‌ها قابل پایش خودکار نیست. |
+| [Windscribe Discord](https://discord.gg/vpn) | لینک عمومی انجمن برای مراجعه دستی؛ بدون عضویت مجاز بات، محتوای کانال‌ها پایش خودکار نمی‌شود. |
 | [r/Windscribe](https://www.reddit.com/r/Windscribe/) | انجمن عمومی برای مسابقه‌ها، Giveawayها و خبرهای جامعه. |
 | [Windscribe YouTube](https://www.youtube.com/channel/UCL63ktaSZHYDyeryv5ROoxg) | پست‌ها و ویدئوهای کانال رسمی از طریق RSS پایش می‌شوند. |
 | [Windscribe on X](https://x.com/Windscribe) | لینک عمومی X برای بررسی دستی نگه داشته شده است؛ API پولی استفاده نمی‌شود. |

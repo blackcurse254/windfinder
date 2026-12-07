@@ -1,5 +1,5 @@
 {
-  "last_scan_utc": "2026-12-07T03:27:26+00:00",
+  "last_scan_utc": "2026-12-07T03:28:13+00:00",
   "sources": [
     {
       "name": "Windscribe official free plan",
@@ -7,7 +7,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     },
     {
@@ -16,7 +16,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     },
     {
@@ -25,7 +25,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     },
     {
@@ -34,7 +34,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     },
     {
@@ -43,7 +43,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     },
     {
@@ -52,7 +52,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     },
     {
@@ -61,25 +61,25 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     },
     {
       "name": "Windscribe subreddit offer search",
-      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=free%20pro%20OR%20giveaway%20OR%20contest%20OR%20promo%20OR%20lifetime&restrict_sr=1&sort=new&t=year",
+      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=%22free%20pro%22%20OR%20%22pro%20account%22%20OR%20%22free%20upgrade%22%20OR%20%22pro%20trial%22%20OR%20voucher%20OR%20promo%20OR%20credit%20OR%20referral%20OR%20giveaway&restrict_sr=1&sort=new&t=year",
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     },
     {
-      "name": "Windscribe subreddit Lifetime Pro giveaway search",
-      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=%22lifetime%20pro%22%20OR%20%22lifetime%20voucher%22%20OR%20%22free%20pro%22%20OR%20giveaway%20OR%20contest&restrict_sr=1&sort=new&t=all",
+      "name": "Windscribe subreddit Pro access search",
+      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=%22pro%20account%22%20OR%20%22free%20pro%22%20OR%20%22pro%20subscription%22%20OR%20%22free%20upgrade%22%20OR%20%22pro%20trial%22%20OR%20voucher%20OR%20credit%20OR%20referral&restrict_sr=1&sort=new&t=year",
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     },
     {
@@ -88,7 +88,7 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     },
     {
@@ -97,7 +97,7 @@
       "trust_score": 90,
       "status": "ok",
       "items_found": 3,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     },
     {
@@ -106,7 +106,7 @@
       "trust_score": 80,
       "status": "link_only",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     },
     {
@@ -115,7 +115,7 @@
       "trust_score": 95,
       "status": "link_only",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     },
     {
@@ -124,34 +124,34 @@
       "trust_score": 75,
       "status": "link_only",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     },
     {
-      "name": "Reddit global Windscribe Lifetime Pro search",
-      "url": "https://www.reddit.com/search.rss?q=%22Windscribe%22%20(%22lifetime%20pro%22%20OR%20giveaway%20OR%20contest%20OR%20voucher)&sort=new&t=year",
+      "name": "Reddit global Windscribe Pro access search",
+      "url": "https://www.reddit.com/search.rss?q=%22Windscribe%22%20(%22pro%20account%22%20OR%20%22free%20pro%22%20OR%20%22pro%20upgrade%22%20OR%20%22free%20trial%22%20OR%20voucher%20OR%20coupon%20OR%20credit%20OR%20referral%20OR%20giveaway)&sort=new&t=year",
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     },
     {
-      "name": "r/VPN Windscribe giveaway search",
-      "url": "https://www.reddit.com/r/VPN/search.rss?q=Windscribe%20(giveaway%20OR%20contest%20OR%20%22lifetime%20pro%22%20OR%20voucher)&restrict_sr=1&sort=new&t=year",
+      "name": "r/VPN Windscribe Pro access search",
+      "url": "https://www.reddit.com/r/VPN/search.rss?q=Windscribe%20(%22pro%20account%22%20OR%20%22free%20pro%22%20OR%20%22free%20upgrade%22%20OR%20%22pro%20trial%22%20OR%20voucher%20OR%20credit%20OR%20referral%20OR%20giveaway)&restrict_sr=1&sort=new&t=year",
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     },
     {
-      "name": "Google News Windscribe giveaway search",
-      "url": "https://news.google.com/rss/search?q=Windscribe%20(Lifetime%20Pro%20OR%20giveaway%20OR%20contest%20OR%20voucher)&hl=en-US&gl=US&ceid=US:en",
+      "name": "Google News Windscribe Pro access search",
+      "url": "https://news.google.com/rss/search?q=Windscribe%20(%22Pro%20account%22%20OR%20%22free%20Pro%22%20OR%20%22Pro%20upgrade%22%20OR%20%22free%20trial%22%20OR%20voucher%20OR%20credit%20OR%20referral%20OR%20giveaway)&hl=en-US&gl=US&ceid=US:en",
       "trust_score": 70,
       "status": "ok",
-      "items_found": 14,
-      "last_checked_utc": "2026-12-07T03:27:26+00:00",
+      "items_found": 28,
+      "last_checked_utc": "2026-12-07T03:28:13+00:00",
       "error": null
     }
   ]
