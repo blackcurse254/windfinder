@@ -184,29 +184,59 @@
       "note": "لینک عمومی X برای بررسی دستی؛ بدون API و بدون هزینه"
     },
     {
-      "name": "Windscribe Discord configured public channels",
-      "type": "discord_api",
+      "name": "Reddit global Windscribe Lifetime Pro search",
+      "type": "rss",
       "role": "offer",
-      "source_kind": "discord_api",
-      "trust_score": 80,
+      "source_kind": "community_rss",
+      "trust_score": 75,
       "match_any": [
         "windscribe",
-        "windscribe pro",
+        "lifetime pro",
+        "giveaway",
+        "contest",
+        "voucher",
+        "free pro"
+      ],
+      "url": "https://www.reddit.com/search.rss?q=%22Windscribe%22%20(%22lifetime%20pro%22%20OR%20giveaway%20OR%20contest%20OR%20voucher)&sort=new&t=year"
+    },
+    {
+      "name": "r/VPN Windscribe giveaway search",
+      "type": "rss",
+      "role": "offer",
+      "source_kind": "community_rss",
+      "trust_score": 75,
+      "match_any": [
+        "windscribe",
         "giveaway",
         "contest",
         "lifetime pro",
         "voucher",
-        "free pro",
-        "promo"
+        "free pro"
       ],
-      "url": "https://discord.com/api/v10/channels"
+      "url": "https://www.reddit.com/r/VPN/search.rss?q=Windscribe%20(giveaway%20OR%20contest%20OR%20%22lifetime%20pro%22%20OR%20voucher)&restrict_sr=1&sort=new&t=year"
+    },
+    {
+      "name": "Google News Windscribe giveaway search",
+      "type": "rss",
+      "role": "offer",
+      "source_kind": "public_search_rss",
+      "trust_score": 70,
+      "match_any": [
+        "windscribe",
+        "giveaway",
+        "contest",
+        "lifetime pro",
+        "voucher",
+        "free pro"
+      ],
+      "url": "https://news.google.com/rss/search?q=Windscribe%20(Lifetime%20Pro%20OR%20giveaway%20OR%20contest%20OR%20voucher)&hl=en-US&gl=US&ceid=US:en"
     }
   ],
   "community_hubs": [
     {
       "name": "Windscribe Discord",
       "url": "https://discord.gg/vpn",
-      "note": "فقط کانال‌های عمومی مشخص‌شده، در صورت عضویت بات و داشتن مجوز View Channel و Read Message History پایش می‌شوند."
+      "note": "لینک عمومی انجمن برای مراجعه دستی؛ بدون عضویت مجاز بات، محتوای کانال‌ها قابل پایش خودکار نیست."
     },
     {
       "name": "r/Windscribe",
