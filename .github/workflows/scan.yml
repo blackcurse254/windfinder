@@ -23,7 +23,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: windscribe-public-offer-scan
+  group: multi-vpn-public-offer-scan
   cancel-in-progress: false
 
 jobs:
@@ -63,6 +63,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md data/offers.json data/source_health.json data/alert_state.json
-          git diff --cached --quiet || git commit -m "Update Windscribe public offer scan"
+          git diff --cached --quiet || git commit -m "Update Multi-VPN public offer scan"
           git pull --rebase origin main
           git push
