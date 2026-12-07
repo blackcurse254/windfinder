@@ -2,6 +2,12 @@ name: Scan Windscribe public offers
 
 on:
   workflow_dispatch:
+    inputs:
+      telegram_test:
+        description: "Send a one-time Telegram connection test message"
+        required: false
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -38,6 +44,12 @@ jobs:
         run: |
           mkdir -p data
           test -f data/alert_state.json || printf '{"sent": {}}\n' > data/alert_state.json
+      - name: Test Telegram connection
+        if: ${{ inputs.telegram_test }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python telegram_test.py
       - name: Scan public sources and notify Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
