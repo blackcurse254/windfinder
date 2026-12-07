@@ -2,7 +2,7 @@
 
 پایش چندمنبعی پیشنهادهای عمومی Windscribe با اعلان تلگرام برای مسابقات جدید Lifetime Pro. سیستم بین Giveaway، Referral، طرح رایگان و کد تخفیف پولی تفاوت می‌گذارد.
 
-**آخرین اسکن UTC:** 2026-12-07T02:40:55+00:00
+**آخرین اسکن UTC:** 2026-12-07T02:42:37+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. X فقط از طریق API رسمی و Discord فقط در کانال‌های عمومی مشخص‌شده‌ای که بات مجوز خواندن دارد پایش می‌شود؛ DMها و کانال‌های خصوصی اسکن نمی‌شوند.
 
@@ -50,15 +50,18 @@
 | Windscribe subreddit latest posts | 70/100 | موفق | 0 |
 | Windscribe official YouTube channel | 90/100 | موفق | 3 |
 | Windscribe Discord public server directory | 80/100 | موفق | 0 |
+| Windscribe official X account recent posts | 95/100 | نیازمند تنظیم | 0 |
+| X public Windscribe giveaway search | 75/100 | نیازمند تنظیم | 0 |
+| Windscribe Discord configured public channels | 80/100 | نیازمند تنظیم | 0 |
 
 ## انجمن‌ها و کانال‌های عمومی
 
 | کانال | توضیح |
 |---|---|
-| [Windscribe Discord](https://discord.gg/vpn) | لینک دعوت عمومی؛ پیام‌های داخل کانال‌ها بدون API مجاز یا دسترسی بات اسکن نمی‌شوند. |
+| [Windscribe Discord](https://discord.gg/vpn) | فقط کانال‌های عمومی مشخص‌شده، در صورت عضویت بات و داشتن مجوز View Channel و Read Message History پایش می‌شوند. |
 | [r/Windscribe](https://www.reddit.com/r/Windscribe/) | انجمن عمومی برای مسابقه‌ها، Giveawayها و خبرهای جامعه. |
 | [Windscribe YouTube](https://www.youtube.com/channel/UCL63ktaSZHYDyeryv5ROoxg) | پست‌ها و ویدئوهای کانال رسمی از طریق RSS پایش می‌شوند. |
-| [Windscribe on X](https://x.com/Windscribe) | کانال رسمی؛ لینک برای بررسی دستی خبرها و کمپین‌ها. |
+| [Windscribe on X](https://x.com/Windscribe) | پست‌های عمومی 7 روز اخیر با X API رسمی پایش می‌شوند؛ به X_BEARER_TOKEN نیاز دارد. |
 
 ## خطاهای اسکن
 - بدون خطا
