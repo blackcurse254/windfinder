@@ -1,8 +1,8 @@
 # Windscribe Pro Finder 2.0
 
-پایش چندمنبعی پیشنهادهای عمومی Windscribe: Giveaway، مسابقه، کد تخفیف، پاداش Referral و طرح رایگان.
+پایش چندمنبعی پیشنهادهای عمومی Windscribe. ربات بین جایزه رایگان Pro، پاداش Referral، طرح رایگان و کد تخفیف پولی تفاوت می‌گذارد.
 
-**آخرین اسکن UTC:** 2026-12-07T01:29:09+00:00
+**آخرین اسکن UTC:** 2026-12-07T01:31:28+00:00
 
 > این ابزار اطلاعات ورود، ایمیل، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. پیام‌های خصوصی Discord اسکن نمی‌شوند؛ فقط لینک عمومی انجمن برای مراجعه دستی ثبت شده است.
 
@@ -10,11 +10,12 @@
 
 | پیشنهاد / منبع | دسته‌بندی | وضعیت | کد عمومی | اعتبار منبع | تعداد منابع |
 |---|---|---|---|---|---|
-| [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes) | free_plan, promo_code | needs_manual_verification | BEEPBOOP | 100/100 | 1 |
+| [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes) | paid_discount_code | paid_discount, promo_code | needs_manual_verification | BEEPBOOP | 100/100 | 1 |
 
 ## خلاصه پایگاه داده
-- پیشنهادهای قابل نمایش: 1
-- موارد قدیمی/منقضی در آرشیو: 9
+- فرصت‌های رایگان Pro در اسکن اخیر: 0
+- کدهای تخفیف پولی در اسکن اخیر: 1
+- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 9
 - صفحات مرجع رسمی: 6
 
 ## معنی وضعیت‌ها
