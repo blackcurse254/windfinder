@@ -920,15 +920,18 @@ def parse_trial_hours(value: str) -> int | None:
 
 
 def parse_trial_duration_summary(value: str) -> list[str]:
-    """Collect platform-specific trial durations stated near the word trial."""
-    found = []
+    """Collect distinct platform-specific trial durations without refund-period false positives."""
+    found: dict[tuple[str, str], str] = {}
+    text = value or ""
     for unit, pattern in (
         ("hours", re.compile(r"(?i)\b(\d+)[ -]?hours?\b")),
         ("days", re.compile(r"(?i)\b(\d+)[ -]?days?\b")),
     ):
-        for match in pattern.finditer(value or ""):
-            context = (value or "")[match.start():min(len(value or ""), match.end() + 55)]
+        for match in pattern.finditer(text):
+            context = text[max(0, match.start() - 24):min(len(text), match.end() + 32)]
             if not re.search(r"(?i)\btrial\b", context):
+                continue
+            if re.search(r"(?i)\b(?:money[- ]back|refund|guarantee)\b", context):
                 continue
             platform = next(
                 (
@@ -937,12 +940,24 @@ def parse_trial_duration_summary(value: str) -> list[str]:
                 ),
                 None,
             )
+            key = (match.group(1), unit)
             label = f"{match.group(1)} {unit}"
             if platform:
                 label += f" ({platform})"
-            if label not in found:
-                found.append(label)
-    return found[:6]
+            previous = found.get(key)
+            if previous is None or ("(" not in previous and platform):
+                found[key] = label
+    return list(found.values())[:6]
+
+
+def trial_requirement_mentioned(value: str, terms: tuple[str, ...], radius: int = 220) -> bool:
+    """Only attach billing warnings when the requirement appears near a trial statement."""
+    text = value or ""
+    for match in re.finditer(r"(?i)\btrial\b", text):
+        context = text[max(0, match.start() - radius):min(len(text), match.end() + radius)]
+        if any(term in context.lower() for term in terms):
+            return True
+    return False
 
 
 def offer_from(item: dict, checked_at: str) -> dict:
@@ -952,7 +967,18 @@ def offer_from(item: dict, checked_at: str) -> dict:
     trial_days = parse_trial_days(full_text)
     trial_hours = parse_trial_hours(full_text)
     trial_durations = parse_trial_duration_summary(full_text)
-    has_trial = bool(trial_days or trial_hours or trial_durations) or "free trial" in full_text_low or "trial period" in full_text_low
+    has_trial = (
+        item.get("role", "offer") not in {"reference", "hub"}
+        and (
+            bool(trial_days or trial_hours or trial_durations)
+            or "free trial" in full_text_low
+            or "trial period" in full_text_low
+        )
+    )
+    if not has_trial:
+        trial_days = None
+        trial_hours = None
+        trial_durations = []
     provider = detect_provider(full_text, item.get("provider"))
     categories = classify(item["title"], item["url"], item["text"], provider)
     codes = extract_codes(item["text"])
@@ -994,22 +1020,30 @@ def offer_from(item: dict, checked_at: str) -> dict:
         "trial_days": trial_days,
         "trial_hours": trial_hours,
         "trial_durations": trial_durations,
-        "trial_requires_payment_method": has_trial and any(
-            term in full_text_low
-            for term in ("payment method", "credit card", "paypal", "payment details", "card details")
+        "trial_requires_payment_method": (
+            has_trial
+            and item.get("role", "offer") not in {"reference", "hub"}
+            and trial_requirement_mentioned(
+                full_text,
+                ("payment method", "credit card", "paypal", "payment details", "card details"),
+            )
         ),
-        "trial_auto_renews": has_trial and any(
-            term in full_text_low
-            for term in (
-                "automatically renew", "auto-renew", "automatically charged",
-                "automatically charge", "will begin automatically",
-                "after the 7-day trial, you will be charged",
-                "after the trial, you will be charged",
-                "charged after the trial", "charged when the trial ends",
-                "charged on the last day", "billed at the end of the free trial",
-                "you will be billed", "subscription to continue",
-                "cancel before it ends", "cancel the trial before",
-                "avoid renewal", "auto-renewal",
+        "trial_auto_renews": (
+            has_trial
+            and item.get("role", "offer") not in {"reference", "hub"}
+            and trial_requirement_mentioned(
+                full_text,
+                (
+                    "automatically renew", "auto-renew", "automatically charged",
+                    "automatically charge", "will begin automatically",
+                    "after the 7-day trial, you will be charged",
+                    "after the trial, you will be charged",
+                    "charged after the trial", "charged when the trial ends",
+                    "charged on the last day", "billed at the end of the free trial",
+                    "you will be billed", "subscription to continue",
+                    "cancel before it ends", "cancel the trial before",
+                    "avoid renewal", "auto-renewal",
+                ),
             )
         ),
         "verification_note": (
