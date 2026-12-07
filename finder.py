@@ -406,6 +406,7 @@ def load_existing() -> dict[str, dict]:
         old.setdefault("source_trust_score", 90 if old.get("trusted_source") else 50)
         old.setdefault("source_trust_label", source_trust_label(old["source_trust_score"]))
         old.setdefault("source_count", len(old["source_urls"]))
+        old.setdefault("last_seen_utc", old.get("last_checked_utc"))
         if old["id"] in offers:
             offers[old["id"]] = merge_offer(offers[old["id"]], old)
         else:
@@ -446,7 +447,8 @@ def write_outputs(
     rows = []
     visible_offers = [
         item for item in offers
-        if item.get("status") not in {"stale_needs_review", "expired_or_ended", "reference_only"}
+        if item.get("last_seen_utc") == checked_at
+        and item.get("status") not in {"stale_needs_review", "expired_or_ended", "reference_only"}
     ]
     for item in sorted(
         visible_offers,
@@ -466,7 +468,11 @@ def write_outputs(
             f"{item.get('source_count', 1)} |"
         )
     table = "\n".join(rows) or "| در اسکن فعلی پیشنهاد قابل نمایش پیدا نشد | — | — | — | — | — |"
-    archived_count = sum(x.get("status") in {"stale_needs_review", "expired_or_ended"} for x in offers)
+    archived_count = sum(
+        x.get("last_seen_utc") != checked_at
+        or x.get("status") in {"stale_needs_review", "expired_or_ended"}
+        for x in offers
+    )
     reference_count = sum(x.get("status") == "reference_only" for x in offers)
 
     health_rows = []
