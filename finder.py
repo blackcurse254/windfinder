@@ -446,7 +446,7 @@ def write_outputs(
     rows = []
     visible_offers = [
         item for item in offers
-        if item.get("status") not in {"stale_needs_review", "reference_only"}
+        if item.get("status") not in {"stale_needs_review", "expired_or_ended", "reference_only"}
     ]
     for item in sorted(
         visible_offers,
