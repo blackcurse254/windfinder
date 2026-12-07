@@ -1,4 +1,95 @@
 {
-  "last_scan_utc": null,
-  "sources": []
+  "last_scan_utc": "2026-12-07T01:24:58+00:00",
+  "sources": [
+    {
+      "name": "Windscribe official free plan",
+      "url": "https://windscribe.com/features/use-for-free",
+      "trust_score": 100,
+      "status": "ok",
+      "items_found": 1,
+      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "error": null
+    },
+    {
+      "name": "Windscribe official referral program",
+      "url": "https://windscribe.com/referafriend",
+      "trust_score": 100,
+      "status": "ok",
+      "items_found": 1,
+      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "error": null
+    },
+    {
+      "name": "Windscribe official promo-code page",
+      "url": "https://windscribe.com/blog/windscribe-promo-codes/",
+      "trust_score": 100,
+      "status": "ok",
+      "items_found": 1,
+      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "error": null
+    },
+    {
+      "name": "Windscribe referral program FAQ",
+      "url": "https://windscribe.com/knowledge-base/articles/does-windscribe-have-a-referral-or-affiliate-program",
+      "trust_score": 100,
+      "status": "ok",
+      "items_found": 1,
+      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "error": null
+    },
+    {
+      "name": "Windscribe Lifetime Pro and contests FAQ",
+      "url": "https://windscribe.com/knowledge-base/articles/do-you-offer-lifetime-accounts",
+      "trust_score": 100,
+      "status": "ok",
+      "items_found": 1,
+      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "error": null
+    },
+    {
+      "name": "Windscribe promotions FAQ",
+      "url": "https://windscribe.com/knowledge-base/articles/does-windscribe-have-any-promotions",
+      "trust_score": 100,
+      "status": "ok",
+      "items_found": 1,
+      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "error": null
+    },
+    {
+      "name": "Windscribe subreddit offer search",
+      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=free%20pro%20OR%20giveaway%20OR%20contest%20OR%20promo%20OR%20lifetime&restrict_sr=1&sort=new&t=year",
+      "trust_score": 75,
+      "status": "ok",
+      "items_found": 0,
+      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "error": null
+    },
+    {
+      "name": "Windscribe subreddit latest posts",
+      "url": "https://www.reddit.com/r/Windscribe/new/.rss",
+      "trust_score": 70,
+      "status": "ok",
+      "items_found": 0,
+      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "error": null
+    },
+    {
+      "name": "Windscribe official YouTube channel",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCL63ktaSZHYDyeryv5ROoxg",
+      "trust_score": 90,
+      "status": "ok",
+      "items_found": 9,
+      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "error": null
+    },
+    {
+      "name": "Windscribe Discord public server directory",
+      "url": "https://discord.com/servers/windscribe-435955361955053579",
+      "trust_score": 80,
+      "status": "link_only",
+      "items_found": 0,
+      "last_checked_utc": "2026-12-07T01:24:58+00:00",
+      "error": null
+    }
+  ]
 }
