@@ -482,7 +482,7 @@ class FinderTests(unittest.TestCase):
     def test_all_supported_vpn_provider_sources_are_configured(self):
         config = json.loads(Path("sources.json").read_text(encoding="utf-8"))
         providers = {source.get("provider") for source in config["sources"]}
-        self.assertTrue({"Windscribe", "Proton VPN", "PrivadoVPN", "hide.me", "TunnelBear"}.issubset(providers))
+        self.assertTrue({"Windscribe", "Proton VPN", "PrivadoVPN", "hide.me", "TunnelBear", "NordVPN", "Surfshark", "CyberGhost", "ExpressVPN", "RobinGood VPN"}.issubset(providers))
         source_names = {source["name"] for source in config["sources"]}
         self.assertIn("Reddit Proton VPN premium offer search", source_names)
         self.assertIn("Google News PrivadoVPN premium offer search", source_names)
@@ -596,6 +596,135 @@ class FinderTests(unittest.TestCase):
             finder.alert_fingerprint(first),
             finder.alert_fingerprint(later),
         )
+
+    def test_cyberghost_free_trial_and_platform_durations(self):
+        title = "CyberGhost VPN Free Trial"
+        text = (
+            "Start a 24-hour desktop trial. Get a 3-day trial for Android "
+            "and a 7-day trial for iOS. Payment method needed for mobile. "
+            "Cancel the mobile trial before it ends if you don't want the subscription to continue."
+        )
+        categories = finder.classify(title, "https://www.cyberghostvpn.com/vpn-free-trial", text, "CyberGhost")
+        self.assertIn("free_premium_access", categories)
+        self.assertEqual(finder.detect_provider(title), "CyberGhost")
+        self.assertEqual(finder.parse_trial_days(text), 3)
+        self.assertEqual(finder.parse_trial_hours(text), 24)
+        self.assertEqual(
+            finder.parse_trial_duration_summary(text),
+            ["24 hours (desktop)", "3 days (android)", "7 days (ios)"],
+        )
+        offer = finder.offer_from({
+            "title": title,
+            "text": text,
+            "url": "https://www.cyberghostvpn.com/vpn-free-trial",
+            "source_url": "https://www.cyberghostvpn.com/vpn-free-trial",
+            "source_name": "CyberGhost official trial",
+            "source_kind": "official_page",
+            "provider": "CyberGhost",
+            "role": "offer",
+            "trust_score": 100,
+        }, "2026-12-07T00:00:00+00:00")
+        self.assertTrue(offer["trial_requires_payment_method"])
+        self.assertTrue(offer["trial_auto_renews"])
+        self.assertEqual(len(offer["trial_durations"]), 3)
+
+    def test_expressvpn_3_day_trial_and_last_day_billing(self):
+        title = "ExpressVPN 3-day free trial"
+        text = (
+            "The 3-day free trial is available on iOS and Android. "
+            "You will be charged on the last day of your free trial."
+        )
+        categories = finder.classify(title, "https://www.expressvpn.com/features", text, "ExpressVPN")
+        self.assertIn("free_premium_access", categories)
+        self.assertEqual(finder.detect_provider(title), "ExpressVPN")
+        self.assertEqual(finder.parse_trial_days(text), 3)
+        offer = finder.offer_from({
+            "title": title,
+            "text": text,
+            "url": "https://www.expressvpn.com/features",
+            "source_url": "https://www.expressvpn.com/features",
+            "source_name": "ExpressVPN official trial",
+            "source_kind": "official_page",
+            "provider": "ExpressVPN",
+            "role": "offer",
+            "trust_score": 100,
+        }, "2026-12-07T00:00:00+00:00")
+        self.assertTrue(offer["trial_auto_renews"])
+        self.assertFalse(offer["trial_requires_payment_method"])
+
+    def test_telegram_public_preview_parser_extracts_post_links_and_provider(self):
+        source = {
+            "name": "Telegram Chollometro public VPN offers",
+            "url": "https://t.me/s/chollometro",
+            "provider": "multiple",
+            "role": "offer",
+            "source_kind": "telegram_public_channel",
+            "trust_score": 75,
+            "match_all": ["vpn"],
+            "match_any": ["gratis", "free", "trial"],
+        }
+        html = """
+        <div class="tgme_widget_message_wrap">
+          <div class="tgme_widget_message" data-post="chollometro/70496">
+            <div class="tgme_widget_message_text">
+              3 Meses GRATIS de Proton Unlimited / Proton VPN
+              <a href="https://chollo.to/7k6nd">deal</a>
+            </div>
+            <a class="tgme_widget_message_date" href="https://t.me/chollometro/70496">
+              <time datetime="2026-12-07T10:00:00+00:00"></time>
+            </a>
+          </div>
+        </div>
+        """
+        items = finder.telegram_public_items(source, html, "chollometro")
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["url"], "https://t.me/chollometro/70496")
+        self.assertIn("https://chollo.to/7k6nd", items[0]["text"])
+        self.assertEqual(items[0]["published"], "2026-12-07T10:00:00+00:00")
+        offer = finder.offer_from(items[0], "2026-12-07T10:01:00+00:00")
+        self.assertEqual(offer["provider"], "Proton VPN")
+        self.assertEqual(offer["offer_type"], "free_premium_opportunity")
+
+    def test_telegram_public_parser_rejects_proxy_configuration_posts(self):
+        source = {
+            "name": "Telegram public source",
+            "url": "https://t.me/s/examplechannel",
+            "provider": "multiple",
+            "role": "offer",
+            "source_kind": "telegram_public_channel",
+            "trust_score": 75,
+            "match_any": ["vpn", "free"],
+        }
+        html = """
+        <div class="tgme_widget_message_wrap">
+          <div class="tgme_widget_message" data-post="examplechannel/1">
+            <div class="tgme_widget_message_text">
+              Free VPN config Server: 192.0.2.1 Port: 443 Secret: abc123
+              vless://12345678-1234-1234-1234-123456789012@example.com:443
+            </div>
+          </div>
+        </div>
+        """
+        self.assertEqual(finder.telegram_public_items(source, html, "examplechannel"), [])
+
+    def test_telegram_public_source_requires_public_preview_url(self):
+        self.assertEqual(
+            finder.telegram_channel_username("https://t.me/s/chollometro"),
+            "chollometro",
+        )
+        with self.assertRaises(ValueError):
+            finder.telegram_channel_username("https://t.me/chollometro")
+        with self.assertRaises(ValueError):
+            finder.telegram_channel_username("https://example.com/s/chollometro")
+
+    def test_new_provider_and_telegram_sources_are_configured(self):
+        config = json.loads(Path("sources.json").read_text(encoding="utf-8"))
+        sources = {source["name"]: source for source in config["sources"]}
+        self.assertIn("CyberGhost official free trial options", sources)
+        self.assertIn("ExpressVPN official free trial details", sources)
+        self.assertEqual(sources["Telegram Chollometro public VPN offers"]["type"], "telegram_public")
+        self.assertEqual(sources["Telegram RobinGood VPN public offers"]["type"], "telegram_public")
+        self.assertEqual(sources["Telegram CyberGhost community channel (unverified)"]["trust_score"], 60)
 
 
 if __name__ == "__main__":
