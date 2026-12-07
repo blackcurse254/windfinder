@@ -200,8 +200,9 @@ def status_for(
 
 def dedupe_key(title: str, codes: list[str], categories: list[str]) -> str:
     if codes:
-        main_category = sorted(categories)[0] if categories else "offer"
-        return "code:" + ",".join(sorted(c.upper() for c in codes)) + "|" + main_category
+        # A public code is the strongest cross-source identifier; do not let
+        # minor category differences create duplicate records.
+        return "code:" + ",".join(sorted(c.upper() for c in codes))
     normalized = normalize_title(title)
     return "title:" + normalized if normalized else "title:unknown"
 
@@ -220,8 +221,11 @@ def relevant_snippet(text: str, limit: int = 650) -> str:
 
 
 def is_relevant(source: dict, title: str, text: str) -> bool:
-    combined = (title + " " + text).lower()
     custom = source.get("match_any") or KEYWORDS
+    if source.get("match_title_only"):
+        combined = (title or "").lower()
+    else:
+        combined = (title + " " + text).lower()
     return any(str(word).lower() in combined for word in custom)
 
 
@@ -316,6 +320,7 @@ def offer_from(item: dict, checked_at: str) -> dict:
         "expiry_date": expiry.isoformat() if expiry else None,
         "published": item.get("published"),
         "source_kind": item.get("source_kind"),
+        "role": item.get("role", "offer"),
         "source_name": item.get("source_name"),
         "source_names": [item.get("source_name", "unknown")],
         "source_urls": [source_url],
@@ -327,6 +332,7 @@ def offer_from(item: dict, checked_at: str) -> dict:
         "summary": safe_text,
         "first_seen_utc": checked_at,
         "last_checked_utc": checked_at,
+        "last_seen_utc": checked_at,
         "verification_note": (
             "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن."
             if trust >= 90
@@ -354,20 +360,27 @@ def merge_offer(existing: dict, incoming: dict) -> dict:
 
     old_expiry = existing.get("expiry_date")
     new_expiry = incoming.get("expiry_date")
-    if old_expiry and new_expiry and old_expiry != new_expiry:
+    if incoming.get("status") == "reference_only":
+        merged["status"] = "reference_only"
+        merged["expiry_date"] = None
+    elif existing.get("status") == "reference_only":
+        merged["status"] = incoming.get("status", "needs_manual_verification")
+        merged["expiry_date"] = new_expiry or old_expiry
+    elif old_expiry and new_expiry and old_expiry != new_expiry:
         merged["status"] = "needs_manual_verification"
         merged["expiry_date"] = None
         merged["verification_note"] = "منابع مختلف تاریخ‌های متفاوتی اعلام کرده‌اند؛ بررسی دستی لازم است."
     elif new_expiry:
         merged["expiry_date"] = new_expiry
         merged["status"] = incoming["status"]
-    elif not old_expiry and incoming.get("status") in {"expired_or_ended", "stale_needs_review"}:
+    elif incoming.get("status") in {"expired_or_ended", "stale_needs_review"}:
         merged["status"] = incoming["status"]
-    elif not old_expiry and existing.get("status") == "reference_only":
-        merged["status"] = incoming.get("status", existing["status"])
+    elif incoming.get("status") == "active_until_date":
+        merged["status"] = incoming["status"]
 
     merged["published"] = incoming.get("published") or existing.get("published")
     merged["last_checked_utc"] = incoming.get("last_checked_utc", existing.get("last_checked_utc"))
+    merged["last_seen_utc"] = incoming.get("last_checked_utc", existing.get("last_seen_utc"))
     merged["first_seen_utc"] = existing.get("first_seen_utc", incoming.get("first_seen_utc"))
     merged["source_count"] = len(merged["source_urls"])
     return merged
@@ -385,7 +398,7 @@ def load_existing() -> dict[str, dict]:
         title = old.get("title", "Unknown")
         codes = old.get("codes", [])
         categories = old.get("category", [])
-        key = old.get("dedupe_key") or dedupe_key(title, codes, categories)
+        key = dedupe_key(title, codes, categories)
         old["dedupe_key"] = key
         old["id"] = stable_id(key)
         old.setdefault("source_urls", [old.get("source_url") or old.get("url", "")])
@@ -431,10 +444,14 @@ def write_outputs(
     )
 
     rows = []
+    visible_offers = [
+        item for item in offers
+        if item.get("status") not in {"stale_needs_review", "reference_only"}
+    ]
     for item in sorted(
-        offers,
+        visible_offers,
         key=lambda x: (
-            x.get("status") not in {"active_until_date", "needs_manual_verification"},
+            x.get("status") != "active_until_date",
             -int(x.get("source_trust_score", 0)),
             x.get("title", "").lower(),
         ),
@@ -448,7 +465,9 @@ def write_outputs(
             f"{item.get('status', 'unknown')} | {codes} | {trust} | "
             f"{item.get('source_count', 1)} |"
         )
-    table = "\n".join(rows) or "| هنوز پیشنهاد منطبقی پیدا نشده است | — | — | — | — | — |"
+    table = "\n".join(rows) or "| در اسکن فعلی پیشنهاد قابل نمایش پیدا نشد | — | — | — | — | — |"
+    archived_count = sum(x.get("status") in {"stale_needs_review", "expired_or_ended"} for x in offers)
+    reference_count = sum(x.get("status") == "reference_only" for x in offers)
 
     health_rows = []
     for item in source_health:
@@ -477,6 +496,11 @@ def write_outputs(
 | پیشنهاد / منبع | دسته‌بندی | وضعیت | کد عمومی | اعتبار منبع | تعداد منابع |
 |---|---|---|---|---|---|
 {table}
+
+## خلاصه پایگاه داده
+- پیشنهادهای قابل نمایش: {len(visible_offers)}
+- موارد قدیمی/منقضی در آرشیو: {archived_count}
+- صفحات مرجع رسمی: {reference_count}
 
 ## معنی وضعیت‌ها
 - active_until_date: تاریخ انقضای صریح و آینده در منبع پیدا شده؛ شرایط را در صفحه منبع تأیید کن.
