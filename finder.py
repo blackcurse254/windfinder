@@ -772,6 +772,7 @@ def main() -> int:
     result.sort(key=lambda x: (x.get("category", [""])[0], x.get("title", "").lower()))
     write_outputs(result, checked_at, source_health, errors, config)
     alerts_sent = send_telegram_alerts(result, checked_at)
+    print(f"[INFO] Telegram alert count: {alerts_sent}")
     print(
         f"Saved {len(result)} deduplicated public records; "
         f"{sum(x['status'] == 'error' for x in source_health)} source errors."
