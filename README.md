@@ -1,8 +1,8 @@
-# Windscribe Pro Finder 2.0
+# Windscribe Pro Finder 3.0
 
-پایش چندمنبعی پیشنهادهای عمومی Windscribe. ربات بین جایزه رایگان Pro، پاداش Referral، طرح رایگان و کد تخفیف پولی تفاوت می‌گذارد.
+پایش چندمنبعی پیشنهادهای عمومی Windscribe با اعلان تلگرام برای مسابقات جدید Lifetime Pro. سیستم بین Giveaway، Referral، طرح رایگان و کد تخفیف پولی تفاوت می‌گذارد.
 
-**آخرین اسکن UTC:** 2026-12-07T01:33:03+00:00
+**آخرین اسکن UTC:** 2026-12-07T02:10:07+00:00
 
 > این ابزار اطلاعات ورود، ایمیل، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. پیام‌های خصوصی Discord اسکن نمی‌شوند؛ فقط لینک عمومی انجمن برای مراجعه دستی ثبت شده است.
 
@@ -46,6 +46,7 @@
 | Windscribe Lifetime Pro and contests FAQ | 100/100 | موفق | 1 |
 | Windscribe promotions FAQ | 100/100 | موفق | 1 |
 | Windscribe subreddit offer search | 75/100 | موفق | 0 |
+| Windscribe subreddit Lifetime Pro giveaway search | 75/100 | موفق | 0 |
 | Windscribe subreddit latest posts | 70/100 | موفق | 0 |
 | Windscribe official YouTube channel | 90/100 | موفق | 3 |
 | Windscribe Discord public server directory | 80/100 | موفق | 0 |
@@ -62,10 +63,22 @@
 ## خطاهای اسکن
 - بدون خطا
 
+## Telegram alerts (optional)
+برای فعال‌کردن اعلان خودکار:
+1. در تلگرام با @BotFather یک Bot بساز و توکن آن را دریافت کن.
+2. وارد گفت‌وگوی Bot شو و /start را بفرست.
+3. شناسه گفت‌وگو (chat_id) را از خروجی getUpdates ربات بردار؛ توکن یا URL حاوی توکن را برای کسی ارسال نکن.
+4. در GitHub مخزن، مسیر Settings → Secrets and variables → Actions → New repository secret را باز کن.
+5. دو Secret با نام‌های دقیق TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID بساز.
+6. از Actions، گردش کار Scan Windscribe public offers را با Run workflow اجرا کن.
+
+اعلان فقط برای رکورد جدید یا قبلاً اعلام‌نشده‌ای ارسال می‌شود که هم Giveaway مربوط به Lifetime Pro باشد، هم منبع حداقل امتیاز 70 داشته باشد و هم منقضی یا صفحه مرجع نباشد. کد تخفیف پولی و صفحه‌های راهنما اعلان Giveaway نمی‌سازند. شناسه اعلان‌های ارسال‌شده در data/alert_state.json ذخیره می‌شود تا پیام تکراری فرستاده نشود. توکن بات در کد، README یا فایل‌های داده ذخیره نمی‌شود.
+
 ## اجرای محلی
 1. نصب وابستگی‌ها: python -m pip install -r requirements.txt
 2. اجرای آزمون‌ها: python -m unittest discover -s tests -v
 3. اجرای اسکن: python finder.py
+4. برای اعلان محلی، متغیرهای محیطی TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID را تنظیم کن.
 
 ## منابع رسمی شروع
 - [طرح رایگان Windscribe](https://windscribe.com/features/use-for-free)
