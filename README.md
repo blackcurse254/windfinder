@@ -70,10 +70,8 @@
 ### Telegram
 دو Secret با نام‌های TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID لازم است. اعلان‌ها فقط برای Giveawayهای Lifetime Pro با اعتبار منبع حداقل 70 و وضعیت غیرمنقضی ارسال می‌شوند. وضعیت اعلان‌های ارسال‌شده در data/alert_state.json نگهداری می‌شود.
 
-### X (اختیاری)
-1. در https://console.x.com یک Developer App بساز و Bearer Token را از بخش Keys and tokens بگیر.
-2. در GitHub → Settings → Secrets and variables → Actions یک Secret با نام X_BEARER_TOKEN بساز.
-3. این منبع از Recent Search رسمی X API v2 استفاده می‌کند و فقط پست‌های 7 روز اخیر را می‌بیند. دسترسی، سهمیه و هزینه تابع طرح حساب X Developer است؛ رایگان بودن آن تضمین‌شده نیست.
+### X (بدون هزینه)
+برای جلوگیری از هرگونه هزینه API، جست‌وجوی خودکار X غیرفعال است. لینک حساب رسمی Windscribe و جست‌وجوی عمومی X در فهرست منابع باقی می‌ماند تا در صورت نیاز دستی بررسی شود. هیچ Bearer Token یا اعتبار X لازم نیست و پروژه هیچ درخواست API به X ارسال نمی‌کند.
 
 ### Discord (اختیاری)
 1. در https://discord.com/developers/applications یک Application و Bot بساز.
