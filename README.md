@@ -2,7 +2,7 @@
 
 پایش چندمنبعی پیشنهادهای عمومی Windscribe: Giveaway، مسابقه، کد تخفیف، پاداش Referral و طرح رایگان.
 
-**آخرین اسکن UTC:** 2026-12-07T01:27:12+00:00
+**آخرین اسکن UTC:** 2026-12-07T01:28:00+00:00
 
 > این ابزار اطلاعات ورود، ایمیل، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. پیام‌های خصوصی Discord اسکن نمی‌شوند؛ فقط لینک عمومی انجمن برای مراجعه دستی ثبت شده است.
 
@@ -46,7 +46,7 @@
 | Windscribe promotions FAQ | 100/100 | موفق | 1 |
 | Windscribe subreddit offer search | 75/100 | موفق | 0 |
 | Windscribe subreddit latest posts | 70/100 | موفق | 0 |
-| Windscribe official YouTube channel | 90/100 | موفق | 9 |
+| Windscribe official YouTube channel | 90/100 | موفق | 3 |
 | Windscribe Discord public server directory | 80/100 | موفق | 0 |
 
 ## انجمن‌ها و کانال‌های عمومی
