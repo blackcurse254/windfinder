@@ -568,6 +568,35 @@ class FinderTests(unittest.TestCase):
         self.assertIn("NordVPN official 7-day free trial terms", names)
         self.assertIn("Surfshark official 7-day free trial terms", names)
 
+    def test_surfshark_trial_is_not_mislabeled_as_referral(self):
+        categories = finder.classify(
+            "Does Surfshark offer a free trial?",
+            "https://support.surfshark.com/free-trial",
+            "Surfshark offers a 7-day free trial. The trial requires a payment method and renews automatically.",
+        )
+        self.assertIn("free_premium_access", categories)
+        self.assertNotIn("premium_referral_reward", categories)
+        self.assertEqual(
+            finder.classify_offer_type(categories, "offer"),
+            "free_premium_opportunity",
+        )
+
+    def test_alert_fingerprint_is_stable_when_feed_published_date_changes(self):
+        first = {
+            "id": "same-offer",
+            "url": "https://example.com/free-trial",
+            "published": "2026-12-01T10:00:00Z",
+        }
+        later = {
+            "id": "same-offer",
+            "url": "https://example.com/free-trial",
+            "published": "2026-12-02T10:00:00Z",
+        }
+        self.assertEqual(
+            finder.alert_fingerprint(first),
+            finder.alert_fingerprint(later),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
