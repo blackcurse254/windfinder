@@ -503,6 +503,71 @@ class FinderTests(unittest.TestCase):
             "paid_discount_code",
         )
 
+    def test_nordvpn_full_access_free_trial_is_classified(self):
+        categories = finder.classify(
+            "Does NordVPN have a free trial?",
+            "https://support.nordvpn.com/free-trial",
+            "NordVPN offers a free 7-day VPN trial with full access to every feature.",
+        )
+        self.assertIn("free_premium_access", categories)
+        self.assertEqual(finder.detect_provider("NordVPN free trial"), "NordVPN")
+
+    def test_surfshark_free_trial_is_classified(self):
+        categories = finder.classify(
+            "Does Surfshark offer a free trial?",
+            "https://support.surfshark.com/free-trial",
+            "Surfshark offers a 7-day free trial for new users.",
+        )
+        self.assertIn("free_premium_access", categories)
+        self.assertEqual(finder.detect_provider("Surfshark free trial"), "Surfshark")
+
+    def test_trial_duration_is_extracted_from_common_phrasings(self):
+        self.assertEqual(finder.parse_trial_days("7-day free trial"), 7)
+        self.assertEqual(finder.parse_trial_days("free 7-day VPN trial"), 7)
+        self.assertEqual(finder.parse_trial_days("free trial for 14 days"), 14)
+        self.assertIsNone(finder.parse_trial_days("free trial, duration not stated"))
+
+    def test_offer_records_payment_and_auto_renew_trial_warnings(self):
+        offer = finder.offer_from({
+            "title": "NordVPN free 7-day trial",
+            "text": "Start a free 7-day trial. A credit card or PayPal is required. Your plan will begin automatically and you will be charged if you do not cancel.",
+            "url": "https://support.nordvpn.com/free-trial",
+            "source_url": "https://support.nordvpn.com/free-trial",
+            "source_name": "NordVPN official trial",
+            "source_kind": "official_page",
+            "provider": "NordVPN",
+            "role": "offer",
+            "trust_score": 100,
+        }, "2026-12-07T00:00:00+00:00")
+        self.assertEqual(offer["trial_days"], 7)
+        self.assertTrue(offer["trial_requires_payment_method"])
+        self.assertTrue(offer["trial_auto_renews"])
+
+    def test_telegram_message_warns_about_trial_billing(self):
+        message = finder.build_telegram_message({
+            "provider": "Surfshark",
+            "offer_type": "free_premium_opportunity",
+            "title": "Surfshark 7-day free trial",
+            "source_trust_score": 100,
+            "status": "needs_manual_verification",
+            "source_name": "Official source",
+            "url": "https://example.com/surfshark-trial",
+            "trial_days": 7,
+            "trial_requires_payment_method": True,
+            "trial_auto_renews": True,
+        })
+        self.assertIn("مدت دوره آزمایشی: 7 روز", message)
+        self.assertIn("کارت بانکی یا PayPal", message)
+        self.assertIn("اشتراک به‌صورت خودکار پولی می‌شود", message)
+
+    def test_nordvpn_and_surfshark_sources_are_configured(self):
+        config = json.loads(Path("sources.json").read_text(encoding="utf-8"))
+        providers = {source.get("provider") for source in config["sources"]}
+        self.assertTrue({"NordVPN", "Surfshark"}.issubset(providers))
+        names = {source["name"] for source in config["sources"]}
+        self.assertIn("NordVPN official 7-day free trial terms", names)
+        self.assertIn("Surfshark official 7-day free trial terms", names)
+
 
 if __name__ == "__main__":
     unittest.main()
