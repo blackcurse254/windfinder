@@ -837,7 +837,7 @@ def write_outputs(
     DATA_DIR.mkdir(exist_ok=True)
     payload = {
         "project": "Windscribe Pro Finder",
-        "version": "4.0",
+        "version": "5.0",
         "last_scan_utc": checked_at,
         "scope": "Public legitimate free-Pro opportunities, vouchers, trials, referral rewards, and promotions only. No shared or leaked accounts, credentials, login tests, or redemptions.",
         "offers": offers,
