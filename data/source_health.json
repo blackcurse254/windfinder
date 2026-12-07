@@ -1,5 +1,5 @@
 {
-  "last_scan_utc": "2026-12-07T03:57:02+00:00",
+  "last_scan_utc": "2026-12-07T03:57:26+00:00",
   "sources": [
     {
       "name": "Windscribe official free plan",
@@ -7,7 +7,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -16,7 +16,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -25,7 +25,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -34,7 +34,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -43,7 +43,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -52,7 +52,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -61,7 +61,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -70,7 +70,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -79,7 +79,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -88,7 +88,7 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -97,7 +97,7 @@
       "trust_score": 90,
       "status": "ok",
       "items_found": 3,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -106,7 +106,7 @@
       "trust_score": 80,
       "status": "link_only",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -115,7 +115,7 @@
       "trust_score": 95,
       "status": "link_only",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -124,7 +124,7 @@
       "trust_score": 75,
       "status": "link_only",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -133,7 +133,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -142,7 +142,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -150,8 +150,8 @@
       "url": "https://news.google.com/rss/search?q=Windscribe%20(%22Pro%20account%22%20OR%20%22free%20Pro%22%20OR%20%22Pro%20upgrade%22%20OR%20%22free%20trial%22%20OR%20voucher%20OR%20credit%20OR%20referral%20OR%20giveaway)&hl=en-US&gl=US&ceid=US:en",
       "trust_score": 70,
       "status": "ok",
-      "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "items_found": 28,
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -160,7 +160,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -169,7 +169,7 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 4,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -178,7 +178,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -187,7 +187,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -196,7 +196,7 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 2,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -205,7 +205,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -214,7 +214,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -223,7 +223,7 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -232,7 +232,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -241,7 +241,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -250,7 +250,7 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -259,7 +259,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -268,7 +268,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     },
     {
@@ -277,7 +277,61 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-07T03:57:02+00:00",
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
+      "error": null
+    },
+    {
+      "name": "NordVPN official 7-day free trial terms",
+      "url": "https://support.nordvpn.com/hc/en-us/articles/19744837091217-Does-NordVPN-have-a-free-trial",
+      "trust_score": 100,
+      "status": "ok",
+      "items_found": 1,
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
+      "error": null
+    },
+    {
+      "name": "Reddit NordVPN free premium trial and promo search",
+      "url": "https://www.reddit.com/search.rss?q=NordVPN%20(free%20trial%20OR%20premium%20OR%20voucher%20OR%20coupon%20OR%20giveaway%20OR%20referral)%20when%3Amonth&sort=new&t=month",
+      "trust_score": 75,
+      "status": "ok",
+      "items_found": 0,
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
+      "error": null
+    },
+    {
+      "name": "Google News NordVPN free premium trial and promo search",
+      "url": "https://news.google.com/rss/search?q=NordVPN%20(free%20trial%20OR%20premium%20OR%20voucher%20OR%20coupon%20OR%20giveaway%20OR%20referral)%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+      "trust_score": 70,
+      "status": "ok",
+      "items_found": 1,
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
+      "error": null
+    },
+    {
+      "name": "Surfshark official 7-day free trial terms",
+      "url": "https://support.surfshark.com/hc/en-us/articles/360026123554-Does-Surfshark-offer-a-free-trial",
+      "trust_score": 100,
+      "status": "ok",
+      "items_found": 1,
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
+      "error": null
+    },
+    {
+      "name": "Reddit Surfshark free premium trial and promo search",
+      "url": "https://www.reddit.com/search.rss?q=Surfshark%20(free%20trial%20OR%20premium%20OR%20voucher%20OR%20coupon%20OR%20giveaway%20OR%20referral)&sort=new&t=month",
+      "trust_score": 75,
+      "status": "ok",
+      "items_found": 0,
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
+      "error": null
+    },
+    {
+      "name": "Google News Surfshark free premium trial and promo search",
+      "url": "https://news.google.com/rss/search?q=Surfshark%20(free%20trial%20OR%20premium%20OR%20voucher%20OR%20coupon%20OR%20giveaway%20OR%20referral)%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
+      "trust_score": 70,
+      "status": "ok",
+      "items_found": 1,
+      "last_checked_utc": "2026-12-07T03:57:26+00:00",
       "error": null
     }
   ]
