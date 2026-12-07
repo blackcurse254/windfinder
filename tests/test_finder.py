@@ -602,6 +602,7 @@ class FinderTests(unittest.TestCase):
         text = (
             "Start a 24-hour desktop trial. Get a 3-day trial for Android "
             "and a 7-day trial for iOS. Payment method needed for mobile. "
+            "Windows and macOS users don't need payment details. "
             "Cancel the mobile trial before it ends if you don't want the subscription to continue."
         )
         categories = finder.classify(title, "https://www.cyberghostvpn.com/vpn-free-trial", text, "CyberGhost")
@@ -626,6 +627,7 @@ class FinderTests(unittest.TestCase):
         }, "2026-12-07T00:00:00+00:00")
         self.assertTrue(offer["trial_requires_payment_method"])
         self.assertTrue(offer["trial_auto_renews"])
+        self.assertIn("فقط برای دوره آزمایشی موبایل", offer["trial_payment_note"])
         self.assertEqual(len(offer["trial_durations"]), 3)
 
     def test_expressvpn_3_day_trial_and_last_day_billing(self):
@@ -822,6 +824,29 @@ class FinderTests(unittest.TestCase):
             merged["trial_durations"],
             ["24 hours (desktop)", "3 days (android)", "7 days (ios)"],
         )
+
+    def test_trial_duration_summary_associates_preceding_android_platform(self):
+        self.assertEqual(
+            finder.parse_trial_duration_summary(
+                "Android (Google Play) trial: A separate 3-day free trial is available."
+            ),
+            ["3 days (android)"],
+        )
+
+    def test_telegram_alert_explains_mobile_only_payment_requirement(self):
+        message = finder.build_telegram_message({
+            "provider": "CyberGhost",
+            "offer_type": "free_premium_opportunity",
+            "title": "CyberGhost VPN Free Trial",
+            "source_trust_score": 100,
+            "status": "needs_manual_verification",
+            "source_name": "CyberGhost official page",
+            "url": "https://www.cyberghostvpn.com/vpn-free-trial",
+            "trial_payment_note": "روش پرداخت فقط برای دوره آزمایشی موبایل (Android/iOS) لازم است؛ نسخه دسکتاپ بدون کارت شروع می‌شود.",
+            "trial_requires_payment_method": True,
+        })
+        self.assertIn("فقط برای دوره آزمایشی موبایل", message)
+        self.assertNotIn("شروع دوره به کارت بانکی یا PayPal نیاز دارد", message)
 
 
 if __name__ == "__main__":
