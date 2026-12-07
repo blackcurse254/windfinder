@@ -920,52 +920,28 @@ def parse_trial_hours(value: str) -> int | None:
 
 
 def parse_trial_duration_summary(value: str) -> list[str]:
-    """Collect distinct trial durations and associate each with its nearest platform."""
-    found: dict[tuple[str, str], str] = {}
+    """Extract durations only when the duration is directly tied to a trial phrase."""
     text = value or ""
-    for unit, pattern in (
-        ("hours", re.compile(r"(?i)\b(\d+)[ -]?hours?\b")),
-        ("days", re.compile(r"(?i)\b(\d+)[ -]?days?\b")),
-    ):
-        for match in pattern.finditer(text):
-            left = max(
-                text.rfind(".", 0, match.start()),
-                text.rfind(";", 0, match.start()),
-                text.rfind("!", 0, match.start()),
-                text.rfind("?", 0, match.start()),
-                text.rfind("\n", 0, match.start()),
-            ) + 1
-            right_candidates = [
-                position for position in (
-                    text.find(".", match.end()),
-                    text.find(";", match.end()),
-                    text.find("!", match.end()),
-                    text.find("?", match.end()),
-                    text.find("\n", match.end()),
-                )
-                if position >= 0
-            ]
-            right = min(right_candidates) if right_candidates else len(text)
-            sentence = text[left:right]
-            if not re.search(r"(?i)\btrial\b", sentence):
-                continue
-            if re.search(r"(?i)\b(?:money[- ]back|refund|guarantee)\b", sentence):
-                continue
-            platform_matches = [
-                (abs(platform_match.start() - match.start()), platform_match.group(1).lower())
-                for platform_match in re.finditer(
-                    r"(?i)\b(desktop|windows|macos|android|ios|mobile)\b",
-                    sentence,
-                )
-            ]
-            platform = min(platform_matches)[1] if platform_matches else None
-            key = (match.group(1), unit)
-            label = f"{match.group(1)} {unit}"
-            if platform:
-                label += f" ({platform})"
-            previous = found.get(key)
-            if previous is None or ("(" not in previous and platform):
-                found[key] = label
+    found: dict[tuple[str, str], str] = {}
+    duration_pattern = re.compile(
+        r"(?i)\b(?P<number>\d+)[ -]?(?P<unit>hours?|days?)\b"
+        r"(?:\s+(?P<platform_before>desktop|windows|macos|android|ios|mobile))?"
+        r"(?:\s+(?:free\s+)?trial)\b"
+        r"(?:\s+(?:for|on)\s+(?P<platform_after>desktop|windows|macos|android|ios|mobile))?"
+    )
+    for match in duration_pattern.finditer(text):
+        number = match.group("number")
+        unit = "hours" if match.group("unit").lower().startswith("hour") else "days"
+        platform = (match.group("platform_before") or match.group("platform_after") or "").lower()
+        key = (number, unit)
+        label = f"{number} {unit}" + (f" ({platform})" if platform else "")
+        previous = found.get(key)
+        if previous is None or ("(" not in previous and platform):
+            found[key] = label
+
+    for match in re.finditer(r"(?i)\bfree trial for (\d+) days\b", text):
+        key = (match.group(1), "days")
+        found.setdefault(key, f"{match.group(1)} days")
     return list(found.values())[:6]
 
 
@@ -1085,13 +1061,28 @@ def merge_offer(existing: dict, incoming: dict) -> dict:
     merged["source_trust_label"] = source_trust_label(merged["source_trust_score"])
     merged["trusted_source"] = merged["source_trust_score"] >= 90
     merged["source_count"] = len(merged["source_urls"])
+    same_offer_url = normalize_url(existing.get("url", "")) == normalize_url(incoming.get("url", ""))
     for field in ("trial_requires_payment_method", "trial_auto_renews"):
-        merged[field] = bool(existing.get(field) or incoming.get(field))
-    merged["trial_days"] = incoming.get("trial_days") or existing.get("trial_days")
-    merged["trial_hours"] = incoming.get("trial_hours") or existing.get("trial_hours")
-    merged["trial_durations"] = list(dict.fromkeys(
-        (existing.get("trial_durations") or []) + (incoming.get("trial_durations") or [])
-    ))
+        merged[field] = (
+            bool(incoming.get(field))
+            if same_offer_url
+            else bool(existing.get(field) or incoming.get(field))
+        )
+    merged["trial_days"] = (
+        incoming.get("trial_days") if same_offer_url else
+        (incoming.get("trial_days") or existing.get("trial_days"))
+    )
+    merged["trial_hours"] = (
+        incoming.get("trial_hours") if same_offer_url else
+        (incoming.get("trial_hours") or existing.get("trial_hours"))
+    )
+    merged["trial_durations"] = (
+        list(incoming.get("trial_durations") or [])
+        if same_offer_url
+        else list(dict.fromkeys(
+            (existing.get("trial_durations") or []) + (incoming.get("trial_durations") or [])
+        ))
+    )
     merged["offer_type"] = incoming.get("offer_type", existing.get("offer_type", "reference_or_other"))
 
     # Prefer the highest-trust source for the primary title and link.
@@ -1138,10 +1129,13 @@ def load_existing() -> dict[str, dict]:
     for old in payload.get("offers", []):
         title = old.get("title", "Unknown")
         codes = old.get("codes", [])
-        categories = classify(title, old.get("url", ""), old.get("summary", ""))
+        provider = detect_provider(title + " " + old.get("summary", ""), old.get("provider"))
+        old["provider"] = provider
+        old["providers"] = list(dict.fromkeys((old.get("providers") or []) + [provider]))
+        categories = classify(title, old.get("url", ""), old.get("summary", ""), provider)
         old["category"] = categories
         old["offer_type"] = classify_offer_type(categories, old.get("role", "offer"))
-        key = dedupe_key(title, codes, categories)
+        key = dedupe_key(title, codes, categories, provider)
         old["dedupe_key"] = key
         old["id"] = stable_id(key)
         old.setdefault("source_urls", [old.get("source_url") or old.get("url", "")])
