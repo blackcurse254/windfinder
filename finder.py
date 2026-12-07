@@ -38,8 +38,12 @@ CREDENTIAL_RE = re.compile(
     r"\b(username|login|email)\s*[:=]\s*\S+@\S+"
 )
 CODE_RE = re.compile(
-    r"(?i)\b(?:promo(?:tion)?|voucher|coupon|discount)\s*(?:code)?"
-    r"\s*[:：-]?\s*([A-Z0-9][A-Z0-9_-]{3,24})\b"
+    r"(?i)\\b(?:promo(?:tion)?|voucher|coupon)\\s+codes?\\s*"
+    r"(?:[:：\\-–—]\\s*|👉\\s*)?([A-Z0-9][A-Z0-9_-]{3,24})\\b"
+)
+USE_CODE_RE = re.compile(
+    r"(?i)\\buse\\s+(?:the\\s+)?(?:promo\\s+)?code\\s*[:：-]?\\s*"
+    r"([A-Z0-9][A-Z0-9_-]{3,24})\\b"
 )
 EXPIRY_RE = re.compile(
     r"(?i)(?:expires?|valid\s+until|ends?\s+on|until)\s*[:：-]?\s*"
@@ -68,29 +72,31 @@ def published_date(value: str | None) -> date | None:
             return None
 
 
-def classify(value: str) -> list[str]:
-    low = value.lower()
+def classify(title: str, url: str, text: str) -> list[str]:
+    title_low = title.lower()
+    url_low = url.lower()
+    focus = (title + " " + url + " " + (text or "")[:1200]).lower()
     labels = []
-    if any(x in low for x in ("giveaway", "give away", "contest", "free pro")):
+    if any(x in focus for x in ("giveaway", "give away", "contest", "sweepstakes")):
         labels.append("pro_giveaway")
-    if "referral" in low or "refer a friend" in low:
+    if "referafriend" in url_low or "referral" in title_low or "refer a friend" in title_low:
         labels.append("referral_reward")
-    if any(x in low for x in ("promo code", "voucher", "coupon", "discount code")):
+    if any(x in title_low for x in ("promo code", "promo codes", "voucher")) or "promo-codes" in url_low:
         labels.append("promo_code")
-    if "free plan" in low or "free data" in low or "10 gb" in low:
+    if "use-for-free" in url_low or "free plan" in focus or "free vpn" in title_low:
         labels.append("free_plan")
-    if not labels:
-        labels.append("windscribe_related")
-    return labels
+    return labels or ["windscribe_related"]
 
 
 def extract_codes(value: str) -> list[str]:
     found = []
-    for code in CODE_RE.findall(value or ""):
-        code = code.strip(" .,:;()[]{}")
-        if len(code) >= 4 and code.lower() not in {"windscribe", "available", "expired"}:
-            if code not in found:
-                found.append(code)
+    for pattern in (CODE_RE, USE_CODE_RE):
+        for code in pattern.findall(value or ""):
+            code = code.strip(" .,:;()[]{}")
+            # Promo codes are normally uppercase; this avoids treating ordinary headings as codes.
+            if 4 <= len(code) <= 25 and any(ch.isalpha() for ch in code) and code == code.upper():
+                if code.lower() not in {"windscribe", "available", "expired", "codes", "code"} and code not in found:
+                    found.append(code)
     return found[:10]
 
 
@@ -104,15 +110,18 @@ def expiry_date(value: str) -> date | None:
         return None
 
 
-def status_for(value: str, expiry: date | None, published: str | None) -> str:
-    low = value.lower()
-    if any(marker in low for marker in EXPIRED_MARKERS):
-        return "expired_or_ended"
+def status_for(value: str, expiry: date | None, published: str | None, source_kind: str) -> str:
     if expiry:
         return "active_until_date" if expiry >= date.today() else "expired_or_ended"
     pub_date = published_date(published)
     if pub_date and (date.today() - pub_date).days > 90:
         return "stale_needs_review"
+    # Historical expired-sale wording on official overview pages is not enough to mark
+    # every promotion on that page as expired. Only apply this heuristic to community posts.
+    if source_kind == "community_rss":
+        low = (value or "").lower()
+        if any(x in low for x in ("giveaway has ended", "contest is over", "offer has ended")):
+            return "expired_or_ended"
     return "needs_manual_verification"
 
 
@@ -151,7 +160,7 @@ def fetch_source(source: dict) -> list[dict]:
         node.decompose()
     title = clean(soup.title.get_text(" ", strip=True) if soup.title else url)
     main = soup.find("main") or soup.find("article") or soup.body or soup
-    body = clean(main.get_text(" ", strip=True))
+    body = "\\n".join(line.strip() for line in main.get_text("\\n", strip=True).splitlines() if line.strip())
     combined = title + " " + body
     if contains_credentials(combined):
         return []
@@ -178,9 +187,9 @@ def offer_from(item: dict, checked_at: str) -> dict:
     return {
         "id": identity,
         "title": item["title"][:180],
-        "category": classify(full_text),
-        "codes": extract_codes(full_text),
-        "status": status_for(full_text, expiry, item.get("published")),
+        "category": classify(item["title"], item["url"], item["text"]),
+        "codes": extract_codes(item["text"]),
+        "status": status_for(full_text, expiry, item.get("published"), item.get("source_kind", "")),
         "expiry_date": expiry.isoformat() if expiry else None,
         "published": item.get("published"),
         "source_kind": item.get("source_kind"),
@@ -255,7 +264,7 @@ def write_results(offers: list[dict], checked_at: str, errors: list[str]) -> Non
 
 ## منابع رسمی
 - [طرح رایگان Windscribe](https://windscribe.com/features/use-for-free)
-- [برنامه Referral](https://windscribe.com/refer-a-friend)
+- [برنامه Referral](https://windscribe.com/referafriend)
 - [کدهای تخفیف](https://windscribe.com/blog/windscribe-promo-codes/)
 - [انجمن Windscribe](https://www.reddit.com/r/Windscribe/)
 
