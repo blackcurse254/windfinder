@@ -124,10 +124,10 @@
         "promo",
         "free pro",
         "lifetime",
-        "voucher",
-        "windscribe"
+        "voucher"
       ],
-      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCL63ktaSZHYDyeryv5ROoxg"
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCL63ktaSZHYDyeryv5ROoxg",
+      "match_title_only": true
     },
     {
       "name": "Windscribe Discord public server directory",
