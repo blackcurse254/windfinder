@@ -2,6 +2,13 @@ name: Scan Windscribe public offers
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "finder.py"
+      - "sources.json"
+      - "requirements.txt"
+      - ".github/workflows/scan.yml"
   schedule:
     - cron: "17 7 * * *"
 
