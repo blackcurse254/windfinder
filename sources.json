@@ -871,6 +871,7 @@
         "vpn"
       ],
       "match_any": [
+        "vpn",
         "free",
         "gratis",
         "trial",
