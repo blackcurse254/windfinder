@@ -10,7 +10,7 @@
       "name": "Windscribe official referral program",
       "type": "html",
       "trusted": true,
-      "url": "https://windscribe.com/refer-a-friend"
+      "url": "https://windscribe.com/referafriend"
     },
     {
       "name": "Windscribe official promo-code page",
@@ -23,6 +23,12 @@
       "type": "rss",
       "trusted": false,
       "url": "https://www.reddit.com/r/Windscribe/search.rss?q=free%20pro%20OR%20giveaway%20OR%20contest%20OR%20promo&restrict_sr=1&sort=new&t=year"
+    },
+    {
+      "name": "Windscribe official referral account-linking help",
+      "type": "html",
+      "trusted": true,
+      "url": "https://windscribe.com/knowledge-base/articles/referral-and-affiliate-account-linking-instructions"
     }
   ]
 }
