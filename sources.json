@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "name": "Windscribe official free plan",
+      "type": "html",
+      "trusted": true,
+      "url": "https://windscribe.com/features/use-for-free"
+    },
+    {
+      "name": "Windscribe official referral program",
+      "type": "html",
+      "trusted": true,
+      "url": "https://windscribe.com/refer-a-friend"
+    },
+    {
+      "name": "Windscribe official promo-code page",
+      "type": "html",
+      "trusted": true,
+      "url": "https://windscribe.com/blog/windscribe-promo-codes/"
+    },
+    {
+      "name": "Windscribe subreddit: public offers",
+      "type": "rss",
+      "trusted": false,
+      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=free%20pro%20OR%20giveaway%20OR%20contest%20OR%20promo&restrict_sr=1&sort=new&t=year"
+    }
+  ]
+}
