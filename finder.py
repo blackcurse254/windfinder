@@ -495,6 +495,7 @@ def write_outputs(
     table = "\n".join(rows) or "| در اسکن فعلی پیشنهاد قابل نمایش پیدا نشد | — | — | — | — | — | — |"
     free_pro_count = sum(x.get("offer_type") == "free_pro_giveaway" for x in visible_offers)
     discount_count = sum(x.get("offer_type") == "paid_discount_code" for x in visible_offers)
+    referral_count = sum(x.get("offer_type") == "referral_reward" and x.get("last_seen_utc") == checked_at for x in offers)
     archived_count = sum(
         x.get("last_seen_utc") != checked_at
         or x.get("status") in {"stale_needs_review", "expired_or_ended"}
@@ -526,12 +527,13 @@ def write_outputs(
 
 ## پیشنهادها
 
-| پیشنهاد / منبع | دسته‌بندی | وضعیت | کد عمومی | اعتبار منبع | تعداد منابع |
+| پیشنهاد / منبع | نوع فرصت | دسته‌بندی | وضعیت | کد عمومی | اعتبار منبع | تعداد منابع |
 |---|---|---|---|---|---|
 {table}
 
 ## خلاصه پایگاه داده
 - فرصت‌های رایگان Pro در اسکن اخیر: {free_pro_count}
+- مسیرهای Referral شناسایی‌شده: {referral_count}
 - کدهای تخفیف پولی در اسکن اخیر: {discount_count}
 - موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: {archived_count}
 - صفحات مرجع رسمی: {reference_count}
