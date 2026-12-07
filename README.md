@@ -1,10 +1,10 @@
-# Windscribe Pro Finder 3.0
+# Windscribe Pro Finder 4.0
 
 پایش چندمنبعی پیشنهادهای عمومی Windscribe با اعلان تلگرام برای مسابقات جدید Lifetime Pro. سیستم بین Giveaway، Referral، طرح رایگان و کد تخفیف پولی تفاوت می‌گذارد.
 
-**آخرین اسکن UTC:** 2026-12-07T02:36:13+00:00
+**آخرین اسکن UTC:** 2026-12-07T02:40:55+00:00
 
-> این ابزار اطلاعات ورود، ایمیل، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. پیام‌های خصوصی Discord اسکن نمی‌شوند؛ فقط لینک عمومی انجمن برای مراجعه دستی ثبت شده است.
+> این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. X فقط از طریق API رسمی و Discord فقط در کانال‌های عمومی مشخص‌شده‌ای که بات مجوز خواندن دارد پایش می‌شود؛ DMها و کانال‌های خصوصی اسکن نمی‌شوند.
 
 ## پیشنهادها
 
@@ -63,16 +63,24 @@
 ## خطاهای اسکن
 - بدون خطا
 
-## Telegram alerts (optional)
-برای فعال‌کردن اعلان خودکار:
-1. در تلگرام با @BotFather یک Bot بساز و توکن آن را دریافت کن.
-2. وارد گفت‌وگوی Bot شو و /start را بفرست.
-3. شناسه گفت‌وگو (chat_id) را از خروجی getUpdates ربات بردار؛ توکن یا URL حاوی توکن را برای کسی ارسال نکن.
-4. در GitHub مخزن، مسیر Settings → Secrets and variables → Actions → New repository secret را باز کن.
-5. دو Secret با نام‌های دقیق TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID بساز.
-6. از Actions، گردش کار Scan Windscribe public offers را با Run workflow اجرا کن.
+## اتصال‌ها و اعلان‌ها
+### Telegram
+دو Secret با نام‌های TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID لازم است. اعلان‌ها فقط برای Giveawayهای Lifetime Pro با اعتبار منبع حداقل 70 و وضعیت غیرمنقضی ارسال می‌شوند. وضعیت اعلان‌های ارسال‌شده در data/alert_state.json نگهداری می‌شود.
 
-اعلان فقط برای رکورد جدید یا قبلاً اعلام‌نشده‌ای ارسال می‌شود که هم Giveaway مربوط به Lifetime Pro باشد، هم منبع حداقل امتیاز 70 داشته باشد و هم منقضی یا صفحه مرجع نباشد. کد تخفیف پولی و صفحه‌های راهنما اعلان Giveaway نمی‌سازند. شناسه اعلان‌های ارسال‌شده در data/alert_state.json ذخیره می‌شود تا پیام تکراری فرستاده نشود. توکن بات در کد، README یا فایل‌های داده ذخیره نمی‌شود.
+### X (اختیاری)
+1. در https://console.x.com یک Developer App بساز و Bearer Token را از بخش Keys and tokens بگیر.
+2. در GitHub → Settings → Secrets and variables → Actions یک Secret با نام X_BEARER_TOKEN بساز.
+3. این منبع از Recent Search رسمی X API v2 استفاده می‌کند و فقط پست‌های 7 روز اخیر را می‌بیند. دسترسی، سهمیه و هزینه تابع طرح حساب X Developer است؛ رایگان بودن آن تضمین‌شده نیست.
+
+### Discord (اختیاری)
+1. در https://discord.com/developers/applications یک Application و Bot بساز.
+2. Bot را فقط با اجازه مدیر سرور به سرور موردنظر اضافه کن و دسترسی حداقلی View Channel و Read Message History بده.
+3. در Developer Portal، Message Content Intent را فعال کن؛ Discord محتوای پیام را در APIها به این دسترسی وابسته می‌کند.
+4. در Discord Developer Mode را فعال کن و شناسه کانال‌های عمومی موردنظر را با Copy Channel ID بردار.
+5. در GitHub دو Secret با نام‌های DISCORD_BOT_TOKEN و DISCORD_CHANNEL_IDS بساز. شناسه چند کانال را با کاما جدا کن.
+6. فقط کانال‌هایی خوانده می‌شوند که بات عضو آن‌هاست و مجوز خواندن دارد؛ پیام خصوصی و کانال خصوصی اسکن نمی‌شود. اگر مدیر سرور اجازه افزودن بات ندهد، آن سرور قابل پایش نیست.
+
+توکن‌های X و Discord را در کد، README یا پیام‌های عمومی قرار نده؛ فقط در GitHub Secrets ذخیره کن.
 
 ## اجرای محلی
 1. نصب وابستگی‌ها: python -m pip install -r requirements.txt
