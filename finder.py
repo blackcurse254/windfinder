@@ -155,7 +155,7 @@ def classify(title: str, url: str, text: str) -> list[str]:
     pro_terms = (
         "windscribe pro", "lifetime pro", "pro voucher", "free pro", "pro account",
         "pro subscription", "pro upgrade", "upgrade to pro", "pro access",
-        "pro membership", "pro credit", "premium windscribe",
+        "pro membership", "pro credit", "premium windscribe", "upgrades to pro", "get pro for free", "pro for free",
     )
     pro_signal = any(term in focus for term in pro_terms)
     free_access_terms = (
