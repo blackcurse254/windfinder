@@ -87,6 +87,28 @@ class FinderTests(unittest.TestCase):
         self.assertFalse(finder.is_relevant(source, "Bussy the Cool Bus", "Windscribe giveaway and contests are fun"))
         self.assertTrue(finder.is_relevant(source, "Windscribe Lifetime Pro Contest", "A new video"))
 
+    def test_paid_promo_is_not_mislabeled_as_free_pro(self):
+        categories = finder.classify(
+            "Windscribe Voucher & Promo Codes",
+            "https://windscribe.com/blog/windscribe-promo-codes/",
+            "Black Friday Cyber Monday discount. Get Windscribe Pro for $29 per year. Free plan information below.",
+        )
+        self.assertIn("paid_discount", categories)
+        self.assertIn("promo_code", categories)
+        self.assertNotIn("free_plan", categories)
+        self.assertNotIn("pro_giveaway", categories)
+        self.assertEqual(finder.classify_offer_type(categories), "paid_discount_code")
+
+    def test_lifetime_pro_contest_is_a_free_pro_lead(self):
+        categories = finder.classify(
+            "Windscribe Lifetime Pro Giveaway",
+            "https://example.com/giveaway",
+            "Win a Windscribe Pro voucher in our contest.",
+        )
+        self.assertIn("pro_giveaway", categories)
+        self.assertIn("lifetime_pro", categories)
+        self.assertEqual(finder.classify_offer_type(categories), "free_pro_giveaway")
+
 
 if __name__ == "__main__":
     unittest.main()
