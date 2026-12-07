@@ -2,7 +2,7 @@
 
 پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me و TunnelBear؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
-**آخرین اسکن UTC:** 2026-12-07T03:53:33+00:00
+**آخرین اسکن UTC:** 2026-12-07T03:54:50+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، انجمن‌های عمومی و کانال رسمی YouTube را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
 
@@ -26,8 +26,8 @@
 - فرصت‌های عمومی دسترسی رایگان Pro/Premium در اسکن اخیر: 0
 - صفحات رسمی توضیح‌دهنده Referral: 4
 - کدهای تخفیف پولی در اسکن اخیر: 1
-- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 82
-- صفحات مرجع رسمی: 15
+- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 87
+- صفحات مرجع رسمی: 19
 
 ## معنی وضعیت‌ها
 - active_until_date: تاریخ انقضای صریح و آینده در منبع پیدا شده؛ شرایط را در صفحه منبع تأیید کن.
@@ -76,7 +76,7 @@
 | hide.me official free vs premium comparison | 100/100 | موفق | 1 |
 | Reddit hide.me premium offer search | 75/100 | موفق | 0 |
 | Google News hide.me premium offer search | 70/100 | موفق | 0 |
-| TunnelBear official free vs paid comparison | 100/100 | خطا | 0 |
+| TunnelBear official free vs paid comparison | 100/100 | موفق | 1 |
 | Reddit TunnelBear premium offer search | 75/100 | موفق | 0 |
 | Google News TunnelBear premium offer search | 70/100 | موفق | 0 |
 
@@ -90,7 +90,7 @@
 | [Windscribe on X](https://x.com/Windscribe) | لینک عمومی X برای بررسی دستی نگه داشته شده است؛ API پولی استفاده نمی‌شود. |
 
 ## خطاهای اسکن
-- TunnelBear official free vs paid comparison: HTTPError: 403 Client Error: Forbidden for url: https://help.tunnelbear.com/hc/en-us/articles/360059027431-What-is-the-difference-between-a-free-and-paid-TunnelBear-account
+- بدون خطا
 
 ## اتصال‌ها و اعلان‌ها
 ### Telegram
