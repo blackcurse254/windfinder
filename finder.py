@@ -359,7 +359,9 @@ def build_telegram_message(offer: dict) -> str:
         lines.append(f"مدت دوره آزمایشی: {offer['trial_hours']} ساعت")
     elif offer.get("trial_days"):
         lines.append(f"مدت دوره آزمایشی: {offer['trial_days']} روز")
-    if offer.get("trial_requires_payment_method"):
+    if offer.get("trial_payment_note"):
+        lines.append("⚠️ " + offer["trial_payment_note"])
+    elif offer.get("trial_requires_payment_method"):
         lines.append("⚠️ شروع دوره به کارت بانکی یا PayPal نیاز دارد.")
     if offer.get("trial_auto_renews"):
         lines.append("⚠️ پس از پایان دوره، اگر لغو نشود، اشتراک به‌صورت خودکار پولی می‌شود.")
@@ -933,6 +935,16 @@ def parse_trial_duration_summary(value: str) -> list[str]:
         number = match.group("number")
         unit = "hours" if match.group("unit").lower().startswith("hour") else "days"
         platform = (match.group("platform_before") or match.group("platform_after") or "").lower()
+        if not platform:
+            prefix = text[max(0, match.start() - 100):match.start()]
+            previous_platforms = list(re.finditer(
+                r"(?i)\b(desktop|windows|macos|android|ios|mobile)\b",
+                prefix,
+            ))
+            if previous_platforms:
+                nearest = previous_platforms[-1]
+                if re.search(r"(?i)\btrial\b", prefix[nearest.start():]):
+                    platform = nearest.group(1).lower()
         key = (number, unit)
         label = f"{number} {unit}" + (f" ({platform})" if platform else "")
         previous = found.get(key)
@@ -1023,6 +1035,29 @@ def offer_from(item: dict, checked_at: str) -> dict:
                 ("payment method", "credit card", "paypal", "payment details", "card details"),
             )
         ),
+        "trial_payment_note": (
+            "روش پرداخت فقط برای دوره آزمایشی موبایل (Android/iOS) لازم است؛ نسخه دسکتاپ بدون کارت شروع می‌شود."
+            if has_trial
+            and any(term in full_text_low for term in (
+                "payment method needed for mobile",
+                "android and ios users require a payment method",
+                "mobile users require a payment method",
+            ))
+            and any(term in full_text_low for term in (
+                "windows and macos users don't need payment details",
+                "windows and macos users do not need payment details",
+                "desktop trial without using your card",
+            ))
+            else (
+                "برای فعال‌سازی دوره آزمایشی، کارت بانکی یا PayPal لازم است."
+                if has_trial
+                and trial_requirement_mentioned(
+                    full_text,
+                    ("payment method", "credit card", "paypal", "payment details", "card details"),
+                )
+                else None
+            )
+        ),
         "trial_auto_renews": (
             has_trial
             and item.get("role", "offer") not in {"reference", "hub"}
@@ -1075,6 +1110,10 @@ def merge_offer(existing: dict, incoming: dict) -> dict:
     merged["trial_hours"] = (
         incoming.get("trial_hours") if same_offer_url else
         (incoming.get("trial_hours") or existing.get("trial_hours"))
+    )
+    merged["trial_payment_note"] = (
+        incoming.get("trial_payment_note") if same_offer_url else
+        (incoming.get("trial_payment_note") or existing.get("trial_payment_note"))
     )
     merged["trial_durations"] = (
         list(incoming.get("trial_durations") or [])
