@@ -798,6 +798,9 @@ def parse_trial_days(value: str) -> int | None:
 def offer_from(item: dict, checked_at: str) -> dict:
     full_text = clean(item["title"] + " " + item["text"])
     safe_text = relevant_snippet(item["text"])
+    full_text_low = full_text.lower()
+    trial_days = parse_trial_days(full_text)
+    has_trial = trial_days is not None or "free trial" in full_text_low or "trial period" in full_text_low
     provider = detect_provider(full_text, item.get("provider"))
     categories = classify(item["title"], item["url"], item["text"], provider)
     codes = extract_codes(item["text"])
@@ -836,13 +839,13 @@ def offer_from(item: dict, checked_at: str) -> dict:
         "first_seen_utc": checked_at,
         "last_checked_utc": checked_at,
         "last_seen_utc": checked_at,
-        "trial_days": parse_trial_days(full_text),
-        "trial_requires_payment_method": any(
-            term in full_text.lower()
+        "trial_days": trial_days,
+        "trial_requires_payment_method": has_trial and any(
+            term in full_text_low
             for term in ("payment method", "credit card", "paypal", "payment details", "card details")
         ),
-        "trial_auto_renews": any(
-            term in full_text.lower()
+        "trial_auto_renews": has_trial and any(
+            term in full_text_low
             for term in (
                 "automatically renew", "auto-renew", "automatically charged",
                 "automatically charge", "will begin automatically",
