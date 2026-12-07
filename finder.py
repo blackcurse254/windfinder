@@ -137,17 +137,36 @@ def classify(title: str, url: str, text: str) -> list[str]:
     url_low = url.lower()
     focus = (title + " " + url + " " + (text or "")[:1800]).lower()
     labels = []
-    if any(x in focus for x in ("giveaway", "give away", "contest", "sweepstakes", "win lifetime pro")):
+    event_in_title = any(
+        word in title_low for word in ("giveaway", "give away", "contest", "sweepstakes")
+    )
+    pro_signal = any(word in focus for word in ("windscribe pro", "lifetime pro", "pro voucher", "free pro"))
+    if event_in_title and pro_signal:
         labels.append("pro_giveaway")
     if "referafriend" in url_low or "referral" in title_low or "refer a friend" in title_low:
         labels.append("referral_reward")
     if any(x in title_low for x in ("promo code", "promo codes", "voucher")) or "promo-codes" in url_low:
         labels.append("promo_code")
-    if "use-for-free" in url_low or "free plan" in focus or "free vpn" in title_low:
+    if "use-for-free" in url_low or "free plan" in title_low or "free vpn" in title_low:
         labels.append("free_plan")
     if "lifetime" in focus and "pro" in focus:
         labels.append("lifetime_pro")
+    paid_signals = ("black friday", "cyber monday", "discount", "off our regular", "buy windscribe", "$")
+    if "promo_code" in labels and any(signal in focus for signal in paid_signals):
+        labels.append("paid_discount")
     return labels or ["windscribe_related"]
+
+
+def classify_offer_type(categories: list[str], role: str = "offer") -> str:
+    if "paid_discount" in categories:
+        return "paid_discount_code"
+    if "pro_giveaway" in categories or "lifetime_pro" in categories:
+        return "free_pro_giveaway"
+    if "referral_reward" in categories:
+        return "referral_reward"
+    if "free_plan" in categories:
+        return "free_plan"
+    return "reference_or_other"
 
 
 def extract_codes(value: str) -> list[str]:
@@ -305,6 +324,7 @@ def offer_from(item: dict, checked_at: str) -> dict:
     expiry = parse_expiry_date(full_text)
     trust = max(0, min(100, int(item.get("trust_score", 50))))
     key = dedupe_key(item["title"], codes, categories)
+    offer_type = classify_offer_type(categories, item.get("role", "offer"))
     source_url = item.get("source_url", item["url"])
     status = status_for(
         full_text, expiry, item.get("published"),
@@ -315,6 +335,7 @@ def offer_from(item: dict, checked_at: str) -> dict:
         "dedupe_key": key,
         "title": item["title"][:180],
         "category": categories,
+        "offer_type": offer_type,
         "codes": codes,
         "status": status,
         "expiry_date": expiry.isoformat() if expiry else None,
@@ -352,6 +373,7 @@ def merge_offer(existing: dict, incoming: dict) -> dict:
     merged["source_trust_label"] = source_trust_label(merged["source_trust_score"])
     merged["trusted_source"] = merged["source_trust_score"] >= 90
     merged["source_count"] = len(merged["source_urls"])
+    merged["offer_type"] = incoming.get("offer_type", existing.get("offer_type", "reference_or_other"))
 
     # Prefer the highest-trust source for the primary title and link.
     if int(incoming.get("source_trust_score", 0)) > int(existing.get("source_trust_score", 0)):
@@ -397,7 +419,9 @@ def load_existing() -> dict[str, dict]:
     for old in payload.get("offers", []):
         title = old.get("title", "Unknown")
         codes = old.get("codes", [])
-        categories = old.get("category", [])
+        categories = classify(title, old.get("url", ""), old.get("summary", ""))
+        old["category"] = categories
+        old["offer_type"] = classify_offer_type(categories, old.get("role", "offer"))
         key = dedupe_key(title, codes, categories)
         old["dedupe_key"] = key
         old["id"] = stable_id(key)
@@ -459,15 +483,18 @@ def write_outputs(
         ),
     ):
         categories = ", ".join(item.get("category", []))
+        offer_type = item.get("offer_type", "reference_or_other")
         codes = ", ".join(item.get("codes", [])) or "—"
         trust = f'{item.get("source_trust_score", 0)}/100'
         title = item.get("title", "Untitled").replace("|", "/")
         rows.append(
-            f"| [{title}]({item.get('url', '#')}) | {categories} | "
+            f"| [{title}]({item.get('url', '#')}) | {offer_type} | {categories} | "
             f"{item.get('status', 'unknown')} | {codes} | {trust} | "
             f"{item.get('source_count', 1)} |"
         )
-    table = "\n".join(rows) or "| در اسکن فعلی پیشنهاد قابل نمایش پیدا نشد | — | — | — | — | — |"
+    table = "\n".join(rows) or "| در اسکن فعلی پیشنهاد قابل نمایش پیدا نشد | — | — | — | — | — | — |"
+    free_pro_count = sum(x.get("offer_type") == "free_pro_giveaway" for x in visible_offers)
+    discount_count = sum(x.get("offer_type") == "paid_discount_code" for x in visible_offers)
     archived_count = sum(
         x.get("last_seen_utc") != checked_at
         or x.get("status") in {"stale_needs_review", "expired_or_ended"}
@@ -491,7 +518,7 @@ def write_outputs(
     error_text = "\n".join(f"- {e}" for e in errors) or "- بدون خطا"
     readme = f"""# Windscribe Pro Finder 2.0
 
-پایش چندمنبعی پیشنهادهای عمومی Windscribe: Giveaway، مسابقه، کد تخفیف، پاداش Referral و طرح رایگان.
+پایش چندمنبعی پیشنهادهای عمومی Windscribe. ربات بین جایزه رایگان Pro، پاداش Referral، طرح رایگان و کد تخفیف پولی تفاوت می‌گذارد.
 
 **آخرین اسکن UTC:** {checked_at}
 
@@ -504,8 +531,9 @@ def write_outputs(
 {table}
 
 ## خلاصه پایگاه داده
-- پیشنهادهای قابل نمایش: {len(visible_offers)}
-- موارد قدیمی/منقضی در آرشیو: {archived_count}
+- فرصت‌های رایگان Pro در اسکن اخیر: {free_pro_count}
+- کدهای تخفیف پولی در اسکن اخیر: {discount_count}
+- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: {archived_count}
 - صفحات مرجع رسمی: {reference_count}
 
 ## معنی وضعیت‌ها
