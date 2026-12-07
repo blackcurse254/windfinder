@@ -110,6 +110,21 @@
       "url": "https://www.reddit.com/r/Windscribe/search.rss?q=free%20pro%20OR%20giveaway%20OR%20contest%20OR%20promo%20OR%20lifetime&restrict_sr=1&sort=new&t=year"
     },
     {
+      "name": "Windscribe subreddit Lifetime Pro giveaway search",
+      "type": "rss",
+      "role": "offer",
+      "source_kind": "community_rss",
+      "trust_score": 75,
+      "match_any": [
+        "lifetime pro",
+        "lifetime voucher",
+        "free pro",
+        "giveaway",
+        "contest"
+      ],
+      "url": "https://www.reddit.com/r/Windscribe/search.rss?q=%22lifetime%20pro%22%20OR%20%22lifetime%20voucher%22%20OR%20%22free%20pro%22%20OR%20giveaway%20OR%20contest&restrict_sr=1&sort=new&t=all"
+    },
+    {
       "name": "Windscribe subreddit latest posts",
       "type": "rss",
       "role": "offer",
