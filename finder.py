@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import os
 import re
 import sys
 from datetime import date, datetime, timezone
@@ -21,9 +22,10 @@ SOURCES_PATH = ROOT / "sources.json"
 DATA_DIR = ROOT / "data"
 OFFERS_PATH = DATA_DIR / "offers.json"
 HEALTH_PATH = DATA_DIR / "source_health.json"
+ALERT_STATE_PATH = DATA_DIR / "alert_state.json"
 README_PATH = ROOT / "README.md"
 
-HEADERS = {"User-Agent": "WindscribeProFinder/2.0 (public-offer-monitor; no-login)"}
+HEADERS = {"User-Agent": "WindscribeProFinder/3.0 (public-offer-monitor; no-login)"}
 MAX_ITEMS_PER_SOURCE = 50
 STALE_AFTER_DAYS = 90
 
@@ -175,6 +177,129 @@ def classify_offer_type(categories: list[str], role: str = "offer") -> str:
     if "free_plan" in categories:
         return "free_plan"
     return "reference_or_other"
+
+
+
+def is_alert_candidate(offer: dict) -> bool:
+    """Only alert on new, non-expired Lifetime Pro giveaway posts."""
+    categories = set(offer.get("category") or [])
+    return (
+        offer.get("offer_type") == "free_pro_giveaway"
+        and "lifetime_pro" in categories
+        and offer.get("role", "offer") not in {"reference", "hub"}
+        and offer.get("status") in {"active_until_date", "needs_manual_verification"}
+        and int(offer.get("source_trust_score", 0)) >= 70
+    )
+
+
+def alert_fingerprint(offer: dict) -> str:
+    parts = (
+        str(offer.get("id", "")),
+        str(offer.get("url", "")),
+        str(offer.get("published", "")),
+        str(offer.get("expiry_date", "")),
+    )
+    return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()
+
+
+def build_telegram_message(offer: dict) -> str:
+    trust = int(offer.get("source_trust_score", 0))
+    trust_label = source_trust_label(trust)
+    status = (
+        "تاریخ پایان مشخص شده؛ شرایط را در منبع بررسی کن"
+        if offer.get("status") == "active_until_date"
+        else "نیازمند بررسی دستی"
+    )
+    title = clean(offer.get("title", "Windscribe Lifetime Pro giveaway"))[:180]
+    summary = clean(offer.get("summary", ""))[:650]
+    source_names = ", ".join(offer.get("source_names") or [offer.get("source_name", "Public source")])
+    lines = [
+        "🎁 WINDSCRIBE LIFETIME PRO GIVEAWAY",
+        title,
+        "",
+        f"اعتبار منبع: {trust}/100 ({trust_label})",
+        f"وضعیت: {status}",
+        f"منبع: {source_names}",
+    ]
+    if offer.get("published"):
+        lines.append(f"تاریخ انتشار: {offer['published']}")
+    if offer.get("expiry_date"):
+        lines.append(f"تاریخ پایان: {offer['expiry_date']}")
+    if summary:
+        lines.extend(["", summary])
+    lines.extend([
+        "",
+        "لینک مستقیم:",
+        str(offer.get("url", "")),
+        "",
+        "قبل از شرکت، قوانین و مهلت را در صفحه اصلی بررسی کن. این ربات در مسابقه ثبت‌نام نمی‌کند و کدی را Redeem نمی‌کند.",
+    ])
+    return "\n".join(lines)[:3900]
+
+
+def load_alert_state() -> dict:
+    try:
+        state = json.loads(ALERT_STATE_PATH.read_text(encoding="utf-8"))
+        if isinstance(state, dict) and isinstance(state.get("sent"), dict):
+            return state
+    except (OSError, json.JSONDecodeError):
+        pass
+    return {"sent": {}}
+
+
+def send_telegram_alerts(offers: list[dict], checked_at: str) -> int:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        print("[INFO] Telegram notifications skipped; configure TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.")
+        return 0
+
+    state = load_alert_state()
+    sent = state.setdefault("sent", {})
+    sent_count = 0
+
+    candidates = sorted(
+        (offer for offer in offers if is_alert_candidate(offer)),
+        key=lambda offer: (offer.get("published") or "", offer.get("title", "")),
+    )
+    for offer in candidates:
+        fingerprint = alert_fingerprint(offer)
+        if fingerprint in sent:
+            continue
+        try:
+            response = requests.post(
+                f"https://api.telegram.org/bot{token}/sendMessage",
+                json={
+                    "chat_id": chat_id,
+                    "text": build_telegram_message(offer),
+                    "link_preview_options": {"is_disabled": True},
+                },
+                timeout=20,
+            )
+            response.raise_for_status()
+            payload = response.json()
+            if not payload.get("ok"):
+                raise RuntimeError("Telegram API returned ok=false")
+            sent[fingerprint] = {
+                "sent_at_utc": checked_at,
+                "offer_id": offer.get("id"),
+                "url": offer.get("url"),
+            }
+            sent_count += 1
+            print("[ALERT] Telegram notification sent for: " + clean(offer.get("title", ""))[:120])
+        except Exception as exc:
+            # Never print the exception text: request URLs contain the bot token.
+            print(f"[WARN] Telegram notification failed ({type(exc).__name__}).", file=sys.stderr)
+
+    if sent_count:
+        state["sent"] = dict(list(sent.items())[-500:])
+        ALERT_STATE_PATH.parent.mkdir(exist_ok=True)
+        ALERT_STATE_PATH.write_text(
+            json.dumps(state, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    print(f"[INFO] Telegram alerts sent: {sent_count}")
+    return sent_count
 
 
 def extract_codes(value: str) -> list[str]:
@@ -460,7 +585,7 @@ def write_outputs(
     DATA_DIR.mkdir(exist_ok=True)
     payload = {
         "project": "Windscribe Pro Finder",
-        "version": "2.0",
+        "version": "3.0",
         "last_scan_utc": checked_at,
         "scope": "Public promotions, giveaways, referral rewards, and free-plan information only. No account credentials.",
         "offers": offers,
@@ -525,9 +650,9 @@ def write_outputs(
     hub_table = "\n".join(hub_rows) or "| — | — |"
 
     error_text = "\n".join(f"- {e}" for e in errors) or "- بدون خطا"
-    readme = f"""# Windscribe Pro Finder 2.0
+    readme = f"""# Windscribe Pro Finder 3.0
 
-پایش چندمنبعی پیشنهادهای عمومی Windscribe. ربات بین جایزه رایگان Pro، پاداش Referral، طرح رایگان و کد تخفیف پولی تفاوت می‌گذارد.
+پایش چندمنبعی پیشنهادهای عمومی Windscribe با اعلان تلگرام برای مسابقات جدید Lifetime Pro. سیستم بین Giveaway، Referral، طرح رایگان و کد تخفیف پولی تفاوت می‌گذارد.
 
 **آخرین اسکن UTC:** {checked_at}
 
@@ -576,10 +701,22 @@ def write_outputs(
 ## خطاهای اسکن
 {error_text}
 
+## Telegram alerts (optional)
+برای فعال‌کردن اعلان خودکار:
+1. در تلگرام با @BotFather یک Bot بساز و توکن آن را دریافت کن.
+2. وارد گفت‌وگوی Bot شو و /start را بفرست.
+3. شناسه گفت‌وگو (chat_id) را از خروجی getUpdates ربات بردار؛ توکن یا URL حاوی توکن را برای کسی ارسال نکن.
+4. در GitHub مخزن، مسیر Settings → Secrets and variables → Actions → New repository secret را باز کن.
+5. دو Secret با نام‌های دقیق TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID بساز.
+6. از Actions، گردش کار Scan Windscribe public offers را با Run workflow اجرا کن.
+
+اعلان فقط برای رکورد جدید یا قبلاً اعلام‌نشده‌ای ارسال می‌شود که هم Giveaway مربوط به Lifetime Pro باشد، هم منبع حداقل امتیاز 70 داشته باشد و هم منقضی یا صفحه مرجع نباشد. کد تخفیف پولی و صفحه‌های راهنما اعلان Giveaway نمی‌سازند. شناسه اعلان‌های ارسال‌شده در data/alert_state.json ذخیره می‌شود تا پیام تکراری فرستاده نشود. توکن بات در کد، README یا فایل‌های داده ذخیره نمی‌شود.
+
 ## اجرای محلی
 1. نصب وابستگی‌ها: python -m pip install -r requirements.txt
 2. اجرای آزمون‌ها: python -m unittest discover -s tests -v
 3. اجرای اسکن: python finder.py
+4. برای اعلان محلی، متغیرهای محیطی TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID را تنظیم کن.
 
 ## منابع رسمی شروع
 - [طرح رایگان Windscribe](https://windscribe.com/features/use-for-free)
@@ -634,6 +771,7 @@ def main() -> int:
     result = list(offers.values())
     result.sort(key=lambda x: (x.get("category", [""])[0], x.get("title", "").lower()))
     write_outputs(result, checked_at, source_health, errors, config)
+    alerts_sent = send_telegram_alerts(result, checked_at)
     print(
         f"Saved {len(result)} deduplicated public records; "
         f"{sum(x['status'] == 'error' for x in source_health)} source errors."
