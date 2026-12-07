@@ -2,7 +2,7 @@
 
 پایش پیشنهادهای عمومی Windscribe؛ شامل Giveaway، مسابقه، کد تخفیف، Referral و طرح رایگان.
 
-**آخرین اسکن UTC:** 2026-12-07T01:04:54+00:00
+**آخرین اسکن UTC:** 2026-12-07T01:05:19+00:00
 
 > این ابزار اطلاعات ورود، ایمیل، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری و منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و فرمی ارسال نمی‌کند. پست‌های انجمن صرفاً سرنخ هستند.
 
@@ -13,7 +13,7 @@
 | [Free VPN: Get Pro Features for $0 / Windscribe](https://windscribe.com/features/use-for-free) | free_plan | needs_manual_verification | — | رسمی |
 | [Referral account linking instructions / Windscribe](https://windscribe.com/knowledge-base/articles/referral-and-affiliate-account-linking-instructions) | referral_reward | needs_manual_verification | — | رسمی |
 | [Turn your friend into a best friend / Windscribe](https://windscribe.com/referafriend) | referral_reward | needs_manual_verification | — | رسمی |
-| [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes/) | promo_code | needs_manual_verification | — | رسمی |
+| [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes/) | promo_code | needs_manual_verification | BEEPBOOP | رسمی |
 
 ## معنی وضعیت‌ها
 - active_until_date: تاریخ انقضای صریح و آینده پیدا شده؛ شرایط را در منبع تأیید کن.
