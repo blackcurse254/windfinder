@@ -119,6 +119,8 @@ class FinderTests(unittest.TestCase):
 
     def test_only_lifetime_pro_giveaways_are_alertable(self):
         offer = {
+            "provider": "Windscribe",
+            "title": "Windscribe Lifetime Pro giveaway",
             "offer_type": "free_pro_giveaway",
             "category": ["pro_giveaway", "lifetime_pro"],
             "role": "offer",
@@ -445,7 +447,7 @@ class FinderTests(unittest.TestCase):
         self.assertNotIn("free_premium_access", categories)
         self.assertEqual(
             finder.classify_offer_type(categories, "reference"),
-            "reference",
+            "free_plan_reference",
         )
 
     def test_multi_provider_free_premium_offer_is_alertable(self):
