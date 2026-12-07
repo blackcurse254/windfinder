@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monitor public Windscribe promotions. Never collect or test account credentials."""
+"""Windscribe public-offer monitor. Never collect or test account credentials."""
 from __future__ import annotations
 
 import hashlib
@@ -10,7 +10,7 @@ import sys
 from datetime import date, datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import feedparser
 import requests
@@ -20,35 +20,46 @@ ROOT = Path(__file__).resolve().parent
 SOURCES_PATH = ROOT / "sources.json"
 DATA_DIR = ROOT / "data"
 OFFERS_PATH = DATA_DIR / "offers.json"
+HEALTH_PATH = DATA_DIR / "source_health.json"
 README_PATH = ROOT / "README.md"
 
-HEADERS = {"User-Agent": "WindscribeProFinder/1.0 (public-offer-monitor)"}
+HEADERS = {"User-Agent": "WindscribeProFinder/2.0 (public-offer-monitor; no-login)"}
+MAX_ITEMS_PER_SOURCE = 50
+STALE_AFTER_DAYS = 90
+
 KEYWORDS = (
     "windscribe", "windscribe pro", "free pro", "giveaway", "give away",
     "contest", "promo code", "voucher", "referral", "refer a friend",
-    "free data", "free plan",
+    "free data", "free plan", "lifetime pro", "win pro",
 )
 EXPIRED_MARKERS = (
-    "promotion has ended", "offer has ended", "sale is over", "expired",
-    "no longer available", "contest is over", "giveaway has ended",
+    "giveaway has ended", "contest is over", "offer has ended",
+    "promotion has ended", "entries are now closed", "giveaway is closed",
+    "contest has ended", "winners have been announced",
 )
 EMAIL_RE = re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I)
 CREDENTIAL_RE = re.compile(
     r"(?i)\b(password|passwd|pass)\s*[:=]\s*\S+|"
-    r"\b(username|login|email)\s*[:=]\s*\S+@\S+"
+    r"\b(username|login|email)\s*[:=]\s*\S+@\S+|"
+    r"\b(?:windscribe|vpn)\b.{0,70}\b(?:password|passwd)\s*[:=]"
 )
-CODE_RE = re.compile(
-    r"(?i)\b(?:promo(?:tion)?|voucher|coupon)\s+codes?\s*"
-    r"(?:[:：\-–—]\s*|👉\s*)?([A-Z0-9][A-Z0-9_-]{3,24})\b"
-)
-USE_CODE_RE = re.compile(
-    r"(?i)\buse\s+(?:the\s+)?(?:promo\s+)?code\s*[:：-]?\s*"
-    r"([A-Z0-9][A-Z0-9_-]{3,24})\b"
+CODE_PATTERNS = (
+    re.compile(
+        r"(?i)\b(?:promo(?:tion)?|voucher|coupon)\s+codes?\s*"
+        r"(?:[:：\-–—]\s*|👉\s*)?([A-Z0-9][A-Z0-9_-]{3,24})\b"
+    ),
+    re.compile(
+        r"(?i)\buse\s+(?:the\s+)?(?:promo\s+)?code\s*[:：-]?\s*"
+        r"([A-Z0-9][A-Z0-9_-]{3,24})\b"
+    ),
 )
 EXPIRY_RE = re.compile(
-    r"(?i)(?:expires?|valid\s+until|ends?\s+on|until)\s*[:：-]?\s*"
-    r"(\d{4}-\d{1,2}-\d{1,2})"
+    r"(?i)(?:expires?|valid\s+until|ends?(?:\s+on)?|deadline(?:\s+is)?|until)"
+    r"\s*[:：\-]?\s*"
+    r"(\d{4}-\d{1,2}-\d{1,2}|[A-Z][a-z]+\s+\d{1,2},?\s+\d{4}|"
+    r"\d{1,2}\s+[A-Z][a-z]+\s+\d{4})"
 )
+TRACKING_KEYS = {"fbclid", "gclid", "mc_cid", "mc_eid", "ref", "ref_src"}
 
 
 def clean(value: str) -> str:
@@ -56,28 +67,77 @@ def clean(value: str) -> str:
 
 
 def contains_credentials(value: str) -> bool:
-    # Skip a whole item if it appears to expose account credentials.
+    """Reject content that appears to expose account credentials."""
     return bool(CREDENTIAL_RE.search(value or ""))
 
 
-def published_date(value: str | None) -> date | None:
+def redact_personal_data(value: str) -> str:
+    value = EMAIL_RE.sub("[email redacted]", value or "")
+    value = re.sub(
+        r"(?i)\b(password|passwd|pass)\s*[:=]\s*\S+",
+        r"\1: [redacted]",
+        value,
+    )
+    return value
+
+
+def parse_published_date(value: str | None) -> date | None:
     if not value:
         return None
     try:
         return parsedate_to_datetime(value).date()
     except (TypeError, ValueError, OverflowError):
+        pass
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).date()
+    except ValueError:
+        return None
+
+
+def parse_expiry_date(value: str) -> date | None:
+    match = EXPIRY_RE.search(value or "")
+    if not match:
+        return None
+    raw = match.group(1).strip()
+    for fmt in (
+        "%Y-%m-%d", "%B %d, %Y", "%B %d %Y",
+        "%b %d, %Y", "%b %d %Y", "%d %B %Y", "%d %b %Y",
+    ):
         try:
-            return datetime.fromisoformat(value.replace("Z", "+00:00")).date()
+            return datetime.strptime(raw, fmt).date()
         except ValueError:
-            return None
+            continue
+    return None
+
+
+def normalize_url(url: str) -> str:
+    parts = urlsplit(url.strip())
+    if parts.scheme.lower() not in {"http", "https"} or not parts.netloc:
+        return url.strip()
+    query = []
+    for key, value in parse_qsl(parts.query, keep_blank_values=True):
+        low = key.lower()
+        if low.startswith("utm_") or low in TRACKING_KEYS:
+            continue
+        query.append((key, value))
+    path = parts.path.rstrip("/") or "/"
+    return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), path, urlencode(query), ""))
+
+
+def normalize_title(title: str) -> str:
+    value = (title or "").lower()
+    value = re.sub(r"\s*[|–—-]\s*(windscribe|youtube|reddit).*$", "", value)
+    value = re.sub(r"https?://\S+", " ", value)
+    value = re.sub(r"[^a-z0-9]+", " ", value)
+    return " ".join(value.split())
 
 
 def classify(title: str, url: str, text: str) -> list[str]:
     title_low = title.lower()
     url_low = url.lower()
-    focus = (title + " " + url + " " + (text or "")[:1200]).lower()
+    focus = (title + " " + url + " " + (text or "")[:1800]).lower()
     labels = []
-    if any(x in focus for x in ("giveaway", "give away", "contest", "sweepstakes")):
+    if any(x in focus for x in ("giveaway", "give away", "contest", "sweepstakes", "win lifetime pro")):
         labels.append("pro_giveaway")
     if "referafriend" in url_low or "referral" in title_low or "refer a friend" in title_low:
         labels.append("referral_reward")
@@ -85,73 +145,125 @@ def classify(title: str, url: str, text: str) -> list[str]:
         labels.append("promo_code")
     if "use-for-free" in url_low or "free plan" in focus or "free vpn" in title_low:
         labels.append("free_plan")
+    if "lifetime" in focus and "pro" in focus:
+        labels.append("lifetime_pro")
     return labels or ["windscribe_related"]
 
 
 def extract_codes(value: str) -> list[str]:
     found = []
-    for pattern in (CODE_RE, USE_CODE_RE):
+    for pattern in CODE_PATTERNS:
         for code in pattern.findall(value or ""):
             code = code.strip(" .,:;()[]{}")
-            # Promo codes are normally uppercase; this avoids treating ordinary headings as codes.
-            if 4 <= len(code) <= 25 and any(ch.isalpha() for ch in code) and code == code.upper():
-                if code.lower() not in {"windscribe", "available", "expired", "codes", "code"} and code not in found:
-                    found.append(code)
+            if (
+                4 <= len(code) <= 25
+                and any(ch.isalpha() for ch in code)
+                and code == code.upper()
+                and code.lower() not in {"windscribe", "available", "expired", "codes", "code"}
+                and code not in found
+            ):
+                found.append(code)
     return found[:10]
 
 
-def expiry_date(value: str) -> date | None:
-    match = EXPIRY_RE.search(value or "")
-    if not match:
-        return None
-    try:
-        return date.fromisoformat(match.group(1))
-    except ValueError:
-        return None
+def source_trust_label(score: int) -> str:
+    if score >= 90:
+        return "official"
+    if score >= 80:
+        return "high"
+    if score >= 65:
+        return "medium"
+    return "low"
 
 
-def status_for(value: str, expiry: date | None, published: str | None, source_kind: str) -> str:
+def status_for(
+    value: str,
+    expiry: date | None,
+    published: str | None,
+    source_kind: str,
+    role: str = "offer",
+) -> str:
+    if role in {"reference", "hub"}:
+        return "reference_only"
     if expiry:
         return "active_until_date" if expiry >= date.today() else "expired_or_ended"
-    pub_date = published_date(published)
-    if pub_date and (date.today() - pub_date).days > 90:
+    low = (value or "").lower()
+    if source_kind in {"community_rss", "official_youtube"} and any(
+        marker in low for marker in EXPIRED_MARKERS
+    ):
+        return "expired_or_ended"
+    pub_date = parse_published_date(published)
+    if pub_date and (date.today() - pub_date).days > STALE_AFTER_DAYS:
         return "stale_needs_review"
-    # Historical expired-sale wording on official overview pages is not enough to mark
-    # every promotion on that page as expired. Only apply this heuristic to community posts.
-    if source_kind == "community_rss":
-        low = (value or "").lower()
-        if any(x in low for x in ("giveaway has ended", "contest is over", "offer has ended")):
-            return "expired_or_ended"
     return "needs_manual_verification"
+
+
+def dedupe_key(title: str, codes: list[str], categories: list[str]) -> str:
+    if codes:
+        main_category = sorted(categories)[0] if categories else "offer"
+        return "code:" + ",".join(sorted(c.upper() for c in codes)) + "|" + main_category
+    normalized = normalize_title(title)
+    return "title:" + normalized if normalized else "title:unknown"
+
+
+def stable_id(key: str) -> str:
+    return hashlib.sha256(key.encode("utf-8")).hexdigest()[:14]
+
+
+def relevant_snippet(text: str, limit: int = 650) -> str:
+    lines = [clean(line) for line in (text or "").splitlines()]
+    lines = [line for line in lines if line]
+    markers = KEYWORDS + ("expires", "valid until", "ends on", "deadline", "code:")
+    selected = [line for line in lines if any(m in line.lower() for m in markers)]
+    candidate = " | ".join(selected[:8]) if selected else " ".join(lines[:5])
+    return redact_personal_data(candidate[:limit])
+
+
+def is_relevant(source: dict, title: str, text: str) -> bool:
+    combined = (title + " " + text).lower()
+    custom = source.get("match_any") or KEYWORDS
+    return any(str(word).lower() in combined for word in custom)
 
 
 def fetch_source(source: dict) -> list[dict]:
     url = source["url"]
-    parsed = urlparse(url)
+    parsed = urlsplit(url)
     if parsed.scheme != "https" or not parsed.netloc:
         raise ValueError(f"Only public HTTPS sources are allowed: {url}")
 
-    if source.get("type") == "rss":
+    source_type = source.get("type", "html")
+    role = source.get("role", "offer")
+    if source_type == "hub":
+        # Public directory/invite only; private Discord channel messages are not scraped.
+        return []
+
+    if source_type == "rss":
         feed = feedparser.parse(url, request_headers=HEADERS)
         results = []
-        for entry in feed.entries[:40]:
+        for entry in feed.entries[:MAX_ITEMS_PER_SOURCE]:
             title = clean(entry.get("title", "Windscribe community post"))
-            summary = clean(BeautifulSoup(entry.get("summary", ""), "html.parser").get_text(" "))
+            raw_summary = entry.get("summary", entry.get("description", ""))
+            summary = clean(BeautifulSoup(raw_summary, "html.parser").get_text(" "))
             combined = title + " " + summary
-            if contains_credentials(combined):
+            if contains_credentials(combined) or not is_relevant(source, title, summary):
                 continue
-            if not any(word in combined.lower() for word in KEYWORDS):
-                continue
+            entry_url = normalize_url(entry.get("link", url))
+            published = entry.get("published") or entry.get("updated")
             results.append({
                 "title": title,
                 "text": summary,
-                "url": entry.get("link", url),
-                "published": entry.get("published"),
+                "url": entry_url,
+                "published": published,
                 "source_url": url,
-                "trusted_source": bool(source.get("trusted")),
-                "source_kind": "community_rss",
+                "source_name": source["name"],
+                "source_kind": source.get("source_kind", "community_rss"),
+                "role": role,
+                "trust_score": int(source.get("trust_score", 50)),
             })
         return results
+
+    if source_type != "html":
+        raise ValueError(f"Unsupported source type: {source_type}")
 
     response = requests.get(url, headers=HEADERS, timeout=25)
     response.raise_for_status()
@@ -160,122 +272,255 @@ def fetch_source(source: dict) -> list[dict]:
         node.decompose()
     title = clean(soup.title.get_text(" ", strip=True) if soup.title else url)
     main = soup.find("main") or soup.find("article") or soup.body or soup
-    body = "\n".join(line.strip() for line in main.get_text("\n", strip=True).splitlines() if line.strip())
+    body = "\n".join(
+        line.strip()
+        for line in main.get_text("\n", strip=True).splitlines()
+        if line.strip()
+    )
     combined = title + " " + body
-    if contains_credentials(combined):
-        return []
-    if not any(word in combined.lower() for word in KEYWORDS):
+    if contains_credentials(combined) or not is_relevant(source, title, body):
         return []
     return [{
         "title": title,
         "text": body,
-        "url": response.url,
+        "url": normalize_url(response.url),
         "published": None,
         "source_url": url,
-        "trusted_source": bool(source.get("trusted")),
-        "source_kind": "official_page" if source.get("trusted") else "public_page",
+        "source_name": source["name"],
+        "source_kind": source.get("source_kind", "official_page"),
+        "role": role,
+        "trust_score": int(source.get("trust_score", 50)),
     }]
 
 
 def offer_from(item: dict, checked_at: str) -> dict:
     full_text = clean(item["title"] + " " + item["text"])
-    safe_text = EMAIL_RE.sub("[email redacted]", full_text)
-    expiry = expiry_date(full_text)
-    identity = hashlib.sha256(
-        (item["url"] + "|" + item["title"]).encode("utf-8")
-    ).hexdigest()[:14]
+    safe_text = relevant_snippet(item["text"])
+    categories = classify(item["title"], item["url"], item["text"])
+    codes = extract_codes(item["text"])
+    expiry = parse_expiry_date(full_text)
+    trust = max(0, min(100, int(item.get("trust_score", 50))))
+    key = dedupe_key(item["title"], codes, categories)
+    source_url = item.get("source_url", item["url"])
+    status = status_for(
+        full_text, expiry, item.get("published"),
+        item.get("source_kind", ""), item.get("role", "offer"),
+    )
     return {
-        "id": identity,
+        "id": stable_id(key),
+        "dedupe_key": key,
         "title": item["title"][:180],
-        "category": classify(item["title"], item["url"], item["text"]),
-        "codes": extract_codes(item["text"]),
-        "status": status_for(full_text, expiry, item.get("published"), item.get("source_kind", "")),
+        "category": categories,
+        "codes": codes,
+        "status": status,
         "expiry_date": expiry.isoformat() if expiry else None,
         "published": item.get("published"),
         "source_kind": item.get("source_kind"),
-        "trusted_source": item.get("trusted_source", False),
-        "source_url": item.get("source_url"),
+        "source_name": item.get("source_name"),
+        "source_names": [item.get("source_name", "unknown")],
+        "source_urls": [source_url],
+        "source_trust_score": trust,
+        "source_trust_label": source_trust_label(trust),
+        "trusted_source": trust >= 90,
+        "source_url": source_url,
         "url": item["url"],
-        "summary": safe_text[:420],
+        "summary": safe_text,
+        "first_seen_utc": checked_at,
         "last_checked_utc": checked_at,
         "verification_note": (
-            "منبع رسمی؛ شرایط و اعتبار پیشنهاد را در صفحه اصلی بررسی کن."
-            if item.get("trusted_source")
-            else "منبع عمومی/انجمنی؛ اصالت و اعتبار فعلی را دستی بررسی کن."
+            "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن."
+            if trust >= 90
+            else "منبع انجمنی/عمومی؛ اصالت و اعتبار فعلی را دستی بررسی کن."
         ),
     }
 
 
-def load_existing() -> dict:
+def merge_offer(existing: dict, incoming: dict) -> dict:
+    merged = dict(existing)
+    for field in ("category", "codes", "source_names", "source_urls"):
+        merged[field] = sorted(set((existing.get(field) or []) + (incoming.get(field) or [])))
+    merged["source_trust_score"] = max(
+        int(existing.get("source_trust_score", 0)),
+        int(incoming.get("source_trust_score", 0)),
+    )
+    merged["source_trust_label"] = source_trust_label(merged["source_trust_score"])
+    merged["trusted_source"] = merged["source_trust_score"] >= 90
+    merged["source_count"] = len(merged["source_urls"])
+
+    # Prefer the highest-trust source for the primary title and link.
+    if int(incoming.get("source_trust_score", 0)) > int(existing.get("source_trust_score", 0)):
+        for field in ("title", "url", "source_url", "source_name", "source_kind", "summary", "verification_note"):
+            merged[field] = incoming.get(field, merged.get(field))
+
+    old_expiry = existing.get("expiry_date")
+    new_expiry = incoming.get("expiry_date")
+    if old_expiry and new_expiry and old_expiry != new_expiry:
+        merged["status"] = "needs_manual_verification"
+        merged["expiry_date"] = None
+        merged["verification_note"] = "منابع مختلف تاریخ‌های متفاوتی اعلام کرده‌اند؛ بررسی دستی لازم است."
+    elif new_expiry:
+        merged["expiry_date"] = new_expiry
+        merged["status"] = incoming["status"]
+    elif not old_expiry and incoming.get("status") in {"expired_or_ended", "stale_needs_review"}:
+        merged["status"] = incoming["status"]
+    elif not old_expiry and existing.get("status") == "reference_only":
+        merged["status"] = incoming.get("status", existing["status"])
+
+    merged["published"] = incoming.get("published") or existing.get("published")
+    merged["last_checked_utc"] = incoming.get("last_checked_utc", existing.get("last_checked_utc"))
+    merged["first_seen_utc"] = existing.get("first_seen_utc", incoming.get("first_seen_utc"))
+    merged["source_count"] = len(merged["source_urls"])
+    return merged
+
+
+def load_existing() -> dict[str, dict]:
     if not OFFERS_PATH.exists():
         return {}
     try:
-        data = json.loads(OFFERS_PATH.read_text(encoding="utf-8"))
-        return {x["id"]: x for x in data.get("offers", []) if "id" in x}
+        payload = json.loads(OFFERS_PATH.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {}
+    offers: dict[str, dict] = {}
+    for old in payload.get("offers", []):
+        title = old.get("title", "Unknown")
+        codes = old.get("codes", [])
+        categories = old.get("category", [])
+        key = old.get("dedupe_key") or dedupe_key(title, codes, categories)
+        old["dedupe_key"] = key
+        old["id"] = stable_id(key)
+        old.setdefault("source_urls", [old.get("source_url") or old.get("url", "")])
+        old.setdefault("source_names", [old.get("source_name", "legacy")])
+        old.setdefault("source_trust_score", 90 if old.get("trusted_source") else 50)
+        old.setdefault("source_trust_label", source_trust_label(old["source_trust_score"]))
+        old.setdefault("source_count", len(old["source_urls"]))
+        if old["id"] in offers:
+            offers[old["id"]] = merge_offer(offers[old["id"]], old)
+        else:
+            offers[old["id"]] = old
+    return offers
 
 
-def write_results(offers: list[dict], checked_at: str, errors: list[str]) -> None:
+def load_config() -> dict:
+    return json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
+
+
+def write_outputs(
+    offers: list[dict],
+    checked_at: str,
+    source_health: list[dict],
+    errors: list[str],
+    config: dict,
+) -> None:
     DATA_DIR.mkdir(exist_ok=True)
     payload = {
         "project": "Windscribe Pro Finder",
+        "version": "2.0",
         "last_scan_utc": checked_at,
-        "scope": "Public promotions and free-plan information only. No account credentials.",
+        "scope": "Public promotions, giveaways, referral rewards, and free-plan information only. No account credentials.",
         "offers": offers,
         "scan_errors": errors,
     }
-    OFFERS_PATH.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+    OFFERS_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    HEALTH_PATH.write_text(
+        json.dumps(
+            {"last_scan_utc": checked_at, "sources": source_health},
+            ensure_ascii=False,
+            indent=2,
+        ) + "\n",
         encoding="utf-8",
     )
 
     rows = []
-    for item in sorted(offers, key=lambda x: (x["status"], x["title"].lower())):
-        categories = ", ".join(item["category"])
-        codes = ", ".join(item["codes"]) or "—"
-        kind = "رسمی" if item["trusted_source"] else "عمومی/انجمنی"
-        title = item["title"].replace("|", "/")
+    for item in sorted(
+        offers,
+        key=lambda x: (
+            x.get("status") not in {"active_until_date", "needs_manual_verification"},
+            -int(x.get("source_trust_score", 0)),
+            x.get("title", "").lower(),
+        ),
+    ):
+        categories = ", ".join(item.get("category", []))
+        codes = ", ".join(item.get("codes", [])) or "—"
+        trust = f'{item.get("source_trust_score", 0)}/100'
+        title = item.get("title", "Untitled").replace("|", "/")
         rows.append(
-            f"| [{title}]({item['url']}) | {categories} | "
-            f"{item['status']} | {codes} | {kind} |"
+            f"| [{title}]({item.get('url', '#')}) | {categories} | "
+            f"{item.get('status', 'unknown')} | {codes} | {trust} | "
+            f"{item.get('source_count', 1)} |"
         )
-    table = "\n".join(rows) or "| هنوز پیشنهاد منطبقی پیدا نشده است | — | — | — | — |"
-    error_text = "\n".join(f"- {e}" for e in errors) or "- بدون خطا"
-    readme = f"""# Windscribe Pro Finder
+    table = "\n".join(rows) or "| هنوز پیشنهاد منطبقی پیدا نشده است | — | — | — | — | — |"
 
-پایش پیشنهادهای عمومی Windscribe؛ شامل Giveaway، مسابقه، کد تخفیف، Referral و طرح رایگان.
+    health_rows = []
+    for item in source_health:
+        label = "موفق" if item["status"] in {"ok", "link_only"} else "خطا"
+        health_rows.append(
+            f"| {item['name']} | {item['trust_score']}/100 | {label} | {item['items_found']} |"
+        )
+    health_table = "\n".join(health_rows) or "| منبعی ثبت نشده | — | — | — |"
+
+    hub_rows = []
+    for hub in config.get("community_hubs", []):
+        hub_rows.append(f"| [{hub['name']}]({hub['url']}) | {hub.get('note', '')} |")
+    hub_table = "\n".join(hub_rows) or "| — | — |"
+
+    error_text = "\n".join(f"- {e}" for e in errors) or "- بدون خطا"
+    readme = f"""# Windscribe Pro Finder 2.0
+
+پایش چندمنبعی پیشنهادهای عمومی Windscribe: Giveaway، مسابقه، کد تخفیف، پاداش Referral و طرح رایگان.
 
 **آخرین اسکن UTC:** {checked_at}
 
-> این ابزار اطلاعات ورود، ایمیل، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری و منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و فرمی ارسال نمی‌کند. پست‌های انجمن صرفاً سرنخ هستند.
+> این ابزار اطلاعات ورود، ایمیل، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. پیام‌های خصوصی Discord اسکن نمی‌شوند؛ فقط لینک عمومی انجمن برای مراجعه دستی ثبت شده است.
 
-## نتایج
+## پیشنهادها
 
-| پیشنهاد / منبع | دسته‌بندی | وضعیت | کد عمومی | نوع منبع |
-|---|---|---|---|---|
+| پیشنهاد / منبع | دسته‌بندی | وضعیت | کد عمومی | اعتبار منبع | تعداد منابع |
+|---|---|---|---|---|---|
 {table}
 
 ## معنی وضعیت‌ها
-- active_until_date: تاریخ انقضای صریح و آینده پیدا شده؛ شرایط را در منبع تأیید کن.
+- active_until_date: تاریخ انقضای صریح و آینده در منبع پیدا شده؛ شرایط را در صفحه منبع تأیید کن.
 - needs_manual_verification: مرتبط است اما فعال بودن پیشنهاد قطعی نیست.
-- stale_needs_review: پست عمومی بیش از ۹۰ روز قدمت دارد.
-- expired_or_ended: پیشنهاد پایان یافته یا تاریخ انقضایش گذشته است.
+- stale_needs_review: پست بیش از {STALE_AFTER_DAYS} روز قدمت دارد.
+- expired_or_ended: منبع می‌گوید پیشنهاد پایان یافته یا تاریخ انقضایش گذشته است.
+- reference_only: صفحه راهنما یا مرجع دائمی است، نه یک جایزه فعال.
 
-## منابع رسمی
-- [طرح رایگان Windscribe](https://windscribe.com/features/use-for-free)
-- [برنامه Referral](https://windscribe.com/referafriend)
-- [کدهای تخفیف](https://windscribe.com/blog/windscribe-promo-codes/)
-- [انجمن Windscribe](https://www.reddit.com/r/Windscribe/)
+## امتیاز اعتبار منبع
+- 90 تا 100: وب‌سایت یا کانال رسمی Windscribe.
+- 80 تا 89: صفحه معرفی یا جامعه‌ای که به منبع رسمی متصل است.
+- 65 تا 79: انجمن عمومی مرتبط؛ محتوا باید دستی راستی‌آزمایی شود.
+- کمتر از 65: منبع کم‌اعتبار و صرفاً سرنخ.
+
+امتیاز اعتبار، اعتبار ناشر را نشان می‌دهد؛ فعال بودن جایزه را تضمین نمی‌کند.
+
+## وضعیت منابع
+
+| منبع | اعتبار | وضعیت | موارد پیدا شده |
+|---|---:|---|---:|
+{health_table}
+
+## انجمن‌ها و کانال‌های عمومی
+
+| کانال | توضیح |
+|---|---|
+{hub_table}
 
 ## خطاهای اسکن
 {error_text}
 
-## اجرا
-python -m pip install -r requirements.txt
-python finder.py
+## اجرای محلی
+1. نصب وابستگی‌ها: python -m pip install -r requirements.txt
+2. اجرای آزمون‌ها: python -m unittest discover -s tests -v
+3. اجرای اسکن: python finder.py
 
-برای افزودن منابع عمومی HTTPS یا RSS، فایل sources.json را ویرایش کن.
+## منابع رسمی شروع
+- [طرح رایگان Windscribe](https://windscribe.com/features/use-for-free)
+- [برنامه Referral](https://windscribe.com/referafriend)
+- [راهنمای Lifetime Pro و مسابقات](https://windscribe.com/knowledge-base/articles/do-you-offer-lifetime-accounts)
+- [راهنمای تبلیغات و تخفیف‌ها](https://windscribe.com/knowledge-base/articles/does-windscribe-have-any-promotions)
+- [کدهای تخفیف](https://windscribe.com/blog/windscribe-promo-codes/)
+
+برای افزودن منابع عمومی HTTPS یا RSS، فایل sources.json را ویرایش کن. فقط منابع عمومی را اضافه کن؛ صفحات ورود یا منابع حاوی اطلاعات حساب را اضافه نکن.
 """
     README_PATH.write_text(readme, encoding="utf-8")
 
@@ -283,26 +528,48 @@ python finder.py
 def main() -> int:
     checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     offers = load_existing()
-    errors = []
+    errors: list[str] = []
+    source_health: list[dict] = []
+    config = load_config()
 
-    config = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
     for source in config.get("sources", []):
+        health = {
+            "name": source["name"],
+            "url": source["url"],
+            "trust_score": int(source.get("trust_score", 50)),
+            "status": "pending",
+            "items_found": 0,
+            "last_checked_utc": checked_at,
+            "error": None,
+        }
         try:
-            for item in fetch_source(source):
-                offer = offer_from(item, checked_at)
-                previous = offers.get(offer["id"], {})
-                offer["first_seen_utc"] = previous.get("first_seen_utc", checked_at)
-                offers[offer["id"]] = offer
-            print("[OK] " + source.get("name", source["url"]))
+            items = fetch_source(source)
+            health["items_found"] = len(items)
+            health["status"] = "link_only" if source.get("type") == "hub" else "ok"
+            for item in items:
+                incoming = offer_from(item, checked_at)
+                offer_id = incoming["id"]
+                if offer_id in offers:
+                    offers[offer_id] = merge_offer(offers[offer_id], incoming)
+                else:
+                    incoming["source_count"] = len(incoming["source_urls"])
+                    offers[offer_id] = incoming
+            print("[OK] " + source["name"])
         except Exception as exc:
             message = f"{source.get('name', source['url'])}: {type(exc).__name__}: {exc}"
             errors.append(message)
+            health["status"] = "error"
+            health["error"] = message
             print("[WARN] " + message, file=sys.stderr)
+        source_health.append(health)
 
     result = list(offers.values())
-    result.sort(key=lambda x: (x["category"][0], x["title"].lower()))
-    write_results(result, checked_at, errors)
-    print(f"Saved {len(result)} public offer records; {len(errors)} source errors.")
+    result.sort(key=lambda x: (x.get("category", [""])[0], x.get("title", "").lower()))
+    write_outputs(result, checked_at, source_health, errors, config)
+    print(
+        f"Saved {len(result)} deduplicated public records; "
+        f"{sum(x['status'] == 'error' for x in source_health)} source errors."
+    )
     return 0
 
 
