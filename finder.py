@@ -340,7 +340,7 @@ def status_for(
     if expiry:
         return "active_until_date" if expiry >= date.today() else "expired_or_ended"
     low = (value or "").lower()
-    if source_kind in {"community_rss", "official_youtube"} and any(
+    if source_kind in {"community_rss", "official_youtube", "x_api", "discord_api"} and any(
         marker in low for marker in EXPIRED_MARKERS
     ):
         return "expired_or_ended"
@@ -381,6 +381,197 @@ def is_relevant(source: dict, title: str, text: str) -> bool:
     return any(str(word).lower() in combined for word in custom)
 
 
+
+def parse_discord_channel_ids(value: str) -> list[str]:
+    """Parse only explicitly configured Discord guild channel IDs."""
+    raw_ids = re.split(r"[,;\s]+", value or "")
+    channel_ids = []
+    for channel_id in raw_ids:
+        channel_id = channel_id.strip()
+        if not channel_id:
+            continue
+        if not channel_id.isdigit():
+            raise ValueError("DISCORD_CHANNEL_IDS must contain numeric channel IDs separated by commas.")
+        if channel_id not in channel_ids:
+            channel_ids.append(channel_id)
+    return channel_ids[:20]
+
+
+def source_configuration_error(source: dict) -> str | None:
+    source_type = source.get("type")
+    if source_type == "x_api" and not os.environ.get("X_BEARER_TOKEN", "").strip():
+        return "برای پایش X، Secret با نام X_BEARER_TOKEN تنظیم نشده است."
+    if source_type == "discord_api":
+        if not os.environ.get("DISCORD_BOT_TOKEN", "").strip():
+            return "Secret با نام DISCORD_BOT_TOKEN تنظیم نشده است."
+        if not os.environ.get("DISCORD_CHANNEL_IDS", "").strip():
+            return "Secret با نام DISCORD_CHANNEL_IDS تنظیم نشده است."
+    return None
+
+
+def social_item(
+    source: dict,
+    title: str,
+    text: str,
+    url: str,
+    published: str | None,
+    source_url: str,
+    source_name: str | None = None,
+) -> dict | None:
+    safe_title = redact_personal_data(clean(title))
+    safe_text = redact_personal_data(clean(text))
+    combined = safe_title + " " + safe_text
+    if not combined.strip() or contains_credentials(combined):
+        return None
+    if not is_relevant(source, safe_title, safe_text):
+        return None
+    return {
+        "title": safe_title[:180],
+        "text": safe_text[:5000],
+        "url": normalize_url(url),
+        "published": published,
+        "source_url": source_url,
+        "source_name": source_name or source["name"],
+        "source_kind": source.get("source_kind", source.get("type", "community_social")),
+        "role": source.get("role", "offer"),
+        "trust_score": int(source.get("trust_score", 50)),
+    }
+
+
+def x_post_to_item(post: dict, users: dict[str, dict], source: dict) -> dict | None:
+    post_text = clean(post.get("text", ""))
+    post_id = str(post.get("id", "")).strip()
+    if not post_id or not post_text:
+        return None
+    author = users.get(str(post.get("author_id", "")), {})
+    username = str(author.get("username", "")).strip()
+    post_url = (
+        f"https://x.com/{username}/status/{post_id}"
+        if username
+        else f"https://x.com/i/web/status/{post_id}"
+    )
+    source_page = source.get("source_page", "https://x.com/search?q=Windscribe")
+    return social_item(
+        source=source,
+        title=post_text[:180],
+        text=post_text,
+        url=post_url,
+        published=post.get("created_at"),
+        source_url=source_page,
+        source_name=source.get("name", "X public search"),
+    )
+
+
+def discord_message_to_item(
+    message: dict,
+    channel: dict,
+    source: dict,
+) -> dict | None:
+    # Only public guild text/announcement channels and public threads are supported.
+    if not channel.get("guild_id") or int(channel.get("type", -1)) not in {0, 5, 10, 11}:
+        return None
+    message_id = str(message.get("id", "")).strip()
+    channel_id = str(channel.get("id", message.get("channel_id", ""))).strip()
+    if not message_id or not channel_id:
+        return None
+
+    text_parts = [clean(message.get("content", ""))]
+    for embed in message.get("embeds", []) or []:
+        if isinstance(embed, dict):
+            text_parts.extend([clean(embed.get("title", "")), clean(embed.get("description", ""))])
+    message_text = " ".join(part for part in text_parts if part)
+    if not message_text:
+        return None
+
+    guild_id = str(channel["guild_id"])
+    channel_name = clean(channel.get("name", "public-channel"))
+    message_url = f"https://discord.com/channels/{guild_id}/{channel_id}/{message_id}"
+    channel_url = f"https://discord.com/channels/{guild_id}/{channel_id}"
+    return social_item(
+        source=source,
+        title=message_text[:180],
+        text=message_text,
+        url=message_url,
+        published=message.get("timestamp"),
+        source_url=channel_url,
+        source_name=f"{source.get('name', 'Discord public channel')} · #{channel_name}",
+    )
+
+
+def fetch_x_posts(source: dict) -> list[dict]:
+    token = os.environ.get("X_BEARER_TOKEN", "").strip()
+    if not token:
+        return []
+    endpoint = source["url"]
+    if urlsplit(endpoint).netloc not in {"api.x.com", "api.twitter.com"}:
+        raise ValueError("X API source must use the official api.x.com or api.twitter.com host.")
+    response = requests.get(
+        endpoint,
+        headers={**HEADERS, "Authorization": f"Bearer {token}"},
+        params={
+            "query": source["query"],
+            "max_results": min(max(int(source.get("max_results", 50)), 10), 100),
+            "tweet.fields": "created_at,author_id",
+            "expansions": "author_id",
+            "user.fields": "username,name",
+        },
+        timeout=25,
+    )
+    response.raise_for_status()
+    payload = response.json()
+    users = {
+        str(user.get("id")): user
+        for user in (payload.get("includes", {}).get("users", []) or [])
+        if user.get("id")
+    }
+    results = []
+    for post in (payload.get("data", []) or [])[:MAX_ITEMS_PER_SOURCE]:
+        item = x_post_to_item(post, users, source)
+        if item:
+            results.append(item)
+    return results
+
+
+def fetch_discord_messages(source: dict) -> list[dict]:
+    token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
+    channel_ids = parse_discord_channel_ids(os.environ.get("DISCORD_CHANNEL_IDS", ""))
+    if not token or not channel_ids:
+        return []
+
+    api_base = "https://discord.com/api/v10"
+    headers = {**HEADERS, "Authorization": f"Bot {token}"}
+    results = []
+    for channel_id in channel_ids:
+        channel_response = requests.get(
+            f"{api_base}/channels/{channel_id}",
+            headers=headers,
+            timeout=20,
+        )
+        channel_response.raise_for_status()
+        channel = channel_response.json()
+        if not channel.get("guild_id") or int(channel.get("type", -1)) not in {0, 5, 10, 11}:
+            print(f"[SKIP] Discord channel {channel_id} is not a public guild text channel.")
+            continue
+
+        response = requests.get(
+            f"{api_base}/channels/{channel_id}/messages",
+            headers=headers,
+            params={"limit": 50},
+            timeout=25,
+        )
+        response.raise_for_status()
+        messages = response.json()
+        if messages and all(not clean(message.get("content", "")) and not message.get("embeds") for message in messages):
+            raise RuntimeError(
+                "Discord returned message objects without readable content. Check Message Content Intent and channel permissions."
+            )
+        for message in messages[:MAX_ITEMS_PER_SOURCE]:
+            item = discord_message_to_item(message, channel, source)
+            if item:
+                results.append(item)
+    return results
+
+
 def fetch_source(source: dict) -> list[dict]:
     url = source["url"]
     parsed = urlsplit(url)
@@ -390,8 +581,14 @@ def fetch_source(source: dict) -> list[dict]:
     source_type = source.get("type", "html")
     role = source.get("role", "offer")
     if source_type == "hub":
-        # Public directory/invite only; private Discord channel messages are not scraped.
+        # Public directory/invite only; no private messages are accessed.
         return []
+
+    if source_type == "x_api":
+        return fetch_x_posts(source)
+
+    if source_type == "discord_api":
+        return fetch_discord_messages(source)
 
     if source_type == "rss":
         feed = feedparser.parse(url, request_headers=HEADERS)
@@ -585,7 +782,7 @@ def write_outputs(
     DATA_DIR.mkdir(exist_ok=True)
     payload = {
         "project": "Windscribe Pro Finder",
-        "version": "3.0",
+        "version": "4.0",
         "last_scan_utc": checked_at,
         "scope": "Public promotions, giveaways, referral rewards, and free-plan information only. No account credentials.",
         "offers": offers,
@@ -638,7 +835,7 @@ def write_outputs(
 
     health_rows = []
     for item in source_health:
-        label = "موفق" if item["status"] in {"ok", "link_only"} else "خطا"
+        label = ("موفق" if item["status"] in {"ok", "link_only"} else "نیازمند تنظیم" if item["status"] == "not_configured" else "خطا")
         health_rows.append(
             f"| {item['name']} | {item['trust_score']}/100 | {label} | {item['items_found']} |"
         )
@@ -650,13 +847,13 @@ def write_outputs(
     hub_table = "\n".join(hub_rows) or "| — | — |"
 
     error_text = "\n".join(f"- {e}" for e in errors) or "- بدون خطا"
-    readme = f"""# Windscribe Pro Finder 3.0
+    readme = f"""# Windscribe Pro Finder 4.0
 
 پایش چندمنبعی پیشنهادهای عمومی Windscribe با اعلان تلگرام برای مسابقات جدید Lifetime Pro. سیستم بین Giveaway، Referral، طرح رایگان و کد تخفیف پولی تفاوت می‌گذارد.
 
 **آخرین اسکن UTC:** {checked_at}
 
-> این ابزار اطلاعات ورود، ایمیل، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. پیام‌های خصوصی Discord اسکن نمی‌شوند؛ فقط لینک عمومی انجمن برای مراجعه دستی ثبت شده است.
+> این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. X فقط از طریق API رسمی و Discord فقط در کانال‌های عمومی مشخص‌شده‌ای که بات مجوز خواندن دارد پایش می‌شود؛ DMها و کانال‌های خصوصی اسکن نمی‌شوند.
 
 ## پیشنهادها
 
@@ -701,16 +898,24 @@ def write_outputs(
 ## خطاهای اسکن
 {error_text}
 
-## Telegram alerts (optional)
-برای فعال‌کردن اعلان خودکار:
-1. در تلگرام با @BotFather یک Bot بساز و توکن آن را دریافت کن.
-2. وارد گفت‌وگوی Bot شو و /start را بفرست.
-3. شناسه گفت‌وگو (chat_id) را از خروجی getUpdates ربات بردار؛ توکن یا URL حاوی توکن را برای کسی ارسال نکن.
-4. در GitHub مخزن، مسیر Settings → Secrets and variables → Actions → New repository secret را باز کن.
-5. دو Secret با نام‌های دقیق TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID بساز.
-6. از Actions، گردش کار Scan Windscribe public offers را با Run workflow اجرا کن.
+## اتصال‌ها و اعلان‌ها
+### Telegram
+دو Secret با نام‌های TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID لازم است. اعلان‌ها فقط برای Giveawayهای Lifetime Pro با اعتبار منبع حداقل 70 و وضعیت غیرمنقضی ارسال می‌شوند. وضعیت اعلان‌های ارسال‌شده در data/alert_state.json نگهداری می‌شود.
 
-اعلان فقط برای رکورد جدید یا قبلاً اعلام‌نشده‌ای ارسال می‌شود که هم Giveaway مربوط به Lifetime Pro باشد، هم منبع حداقل امتیاز 70 داشته باشد و هم منقضی یا صفحه مرجع نباشد. کد تخفیف پولی و صفحه‌های راهنما اعلان Giveaway نمی‌سازند. شناسه اعلان‌های ارسال‌شده در data/alert_state.json ذخیره می‌شود تا پیام تکراری فرستاده نشود. توکن بات در کد، README یا فایل‌های داده ذخیره نمی‌شود.
+### X (اختیاری)
+1. در https://console.x.com یک Developer App بساز و Bearer Token را از بخش Keys and tokens بگیر.
+2. در GitHub → Settings → Secrets and variables → Actions یک Secret با نام X_BEARER_TOKEN بساز.
+3. این منبع از Recent Search رسمی X API v2 استفاده می‌کند و فقط پست‌های 7 روز اخیر را می‌بیند. دسترسی، سهمیه و هزینه تابع طرح حساب X Developer است؛ رایگان بودن آن تضمین‌شده نیست.
+
+### Discord (اختیاری)
+1. در https://discord.com/developers/applications یک Application و Bot بساز.
+2. Bot را فقط با اجازه مدیر سرور به سرور موردنظر اضافه کن و دسترسی حداقلی View Channel و Read Message History بده.
+3. در Developer Portal، Message Content Intent را فعال کن؛ Discord محتوای پیام را در APIها به این دسترسی وابسته می‌کند.
+4. در Discord Developer Mode را فعال کن و شناسه کانال‌های عمومی موردنظر را با Copy Channel ID بردار.
+5. در GitHub دو Secret با نام‌های DISCORD_BOT_TOKEN و DISCORD_CHANNEL_IDS بساز. شناسه چند کانال را با کاما جدا کن.
+6. فقط کانال‌هایی خوانده می‌شوند که بات عضو آن‌هاست و مجوز خواندن دارد؛ پیام خصوصی و کانال خصوصی اسکن نمی‌شود. اگر مدیر سرور اجازه افزودن بات ندهد، آن سرور قابل پایش نیست.
+
+توکن‌های X و Discord را در کد، README یا پیام‌های عمومی قرار نده؛ فقط در GitHub Secrets ذخیره کن.
 
 ## اجرای محلی
 1. نصب وابستگی‌ها: python -m pip install -r requirements.txt
@@ -747,6 +952,14 @@ def main() -> int:
             "last_checked_utc": checked_at,
             "error": None,
         }
+        missing_config = source_configuration_error(source)
+        if missing_config:
+            health["status"] = "not_configured"
+            health["error"] = missing_config
+            source_health.append(health)
+            print("[SKIP] " + source["name"] + ": " + missing_config)
+            continue
+
         try:
             items = fetch_source(source)
             health["items_found"] = len(items)
