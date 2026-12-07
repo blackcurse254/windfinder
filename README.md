@@ -1,8 +1,8 @@
-# Windscribe Pro Finder 4.0
+# Windscribe Pro Finder 5.0
 
-پایش چندمنبعی پیشنهادهای عمومی Windscribe با اعلان تلگرام برای مسابقات جدید Lifetime Pro. سیستم بین Giveaway، Referral، طرح رایگان و کد تخفیف پولی تفاوت می‌گذارد.
+پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به Windscribe Pro؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
-**آخرین اسکن UTC:** 2026-12-07T03:21:22+00:00
+**آخرین اسکن UTC:** 2026-12-07T03:27:12+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، انجمن‌های عمومی و کانال رسمی YouTube را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
 
@@ -10,14 +10,14 @@
 
 | پیشنهاد / منبع | نوع فرصت | دسته‌بندی | وضعیت | کد عمومی | اعتبار منبع | تعداد منابع |
 |---|---|---|---|---|---|
-| [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes) | paid_discount_code | paid_discount, promo_code | needs_manual_verification | BEEPBOOP | 100/100 | 1 |
+| [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes) | paid_discount_code | free_pro_access, paid_discount, promo_code | needs_manual_verification | BEEPBOOP | 100/100 | 1 |
 | [Sick of VPN Renewal Price Hikes? Windscribe’s $29 Black Friday Deal Locks Your Price Forever - TechRadar](https://news.google.com/rss/articles/CBMi0AFBVV95cUxOWll3SGJ5Y0dES1BMZ0VnQUZZSzAwWEU4anpuYkN6RjFyLWZnMm83UkUtTjRWLS1Ec1puRGJkSi0yZ3V2T21mOEV4OHQ0cml1YTIySzI4bWZkMm1YQ3Z1WlRZMWFWYnQyN2tnM0xqWGJZRWxzb0FzQTdMR3VTb3QzeWJFMEtZZmdiX0JiX0JubmNnRVE2QnU4LWdZWlBjRmpYQWltbEFBc3Jab3EzRGVKcjcyMUZJTTAyTHV3N3JiRnhEcWZtbC1iU3lUUWNjcXdu?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | [Twice the privacy, half the roadblocks: Windscribe launches a new open-source tool to bypass VPN blocks - TechRadar](https://news.google.com/rss/articles/CBMi5wFBVV95cUxQM3U3RFBJVUVFNjlPaGF4ZHNaWTlYNmdHRl9YQzdpdzJwS2ZBMXNreEhaYmhzRXVjTkt3bG5MT0V2TElCNGYxV3V0UUtWRGFub0pxaGZwaGFqd2lubUhBc1dHWHZaUGRfRnI1VGZ6M2t4VjlXS2lFcnZ4WTAxVkxaSHlzTnNsbU9RaUNpNmctb1dVdUVqVE9LV3dCYmRxeFkycXlVOXBuUHJjNUdWMjRXcFgyOUM0eDJMZ1ZqZThRU1RqQUkyVTRITUhzMnVKaXB3UEliQmlYcU56Uk9nbEVvMzE2aDRBZ1E?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | [Windscribe's latest deal makes it less than half price — get this price-hike free, lifetime rate of $29 for safe streaming on your iPhone and unlimited other devices - TechRadar](https://news.google.com/rss/articles/CBMiuwJBVV95cUxNbG9BcGhUSVZjby1ZZVlMT0hiNllIOWdleURBa1Z0S0s4SGs1VnN0d1BiNXZMNTUxaHJJZjBvdXd3bE05YTNVeEFud2N0NkpNNXJUOUNsaGZlYU9UWW15WjlETUh6WEdaOUpSSTM0Zy1aaTFPZ2s4VUJqSWRMRmxLbm5vRXFRN09NTDFYT0pYQlNONmhpZTBjaE5DZ2FfdDI2VEhMOGwzeTVkRlZGQUF6R3M1Nm5vRUNWSkJGUGVqSnBqT194WW0wTVRHSGdLdXNkWFQxSm5LTmxXcGEwR3pMby1MRWNOTDJxbnpWeEIxaW9VSHBVc29UOVFEdTE3R0w3VTR3VTd6VVRYaXRrMWFkRlc0aG9TQnFyTFZkVU9ISUYxTzVvYkdyTllxSXI4dUFsYnZnNlY1b250OEk?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 
 ## خلاصه پایگاه داده
-- فرصت‌های رایگان Pro در اسکن اخیر: 0
-- صفحات رسمی توضیح‌دهنده Referral: 3
+- فرصت‌های عمومی دسترسی رایگان Pro در اسکن اخیر: 0
+- صفحات رسمی توضیح‌دهنده Referral: 4
 - کدهای تخفیف پولی در اسکن اخیر: 1
 - موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 20
 - صفحات مرجع رسمی: 6
@@ -73,7 +73,7 @@
 
 ## اتصال‌ها و اعلان‌ها
 ### Telegram
-دو Secret با نام‌های TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID لازم است. اعلان‌ها فقط برای Giveawayهای Lifetime Pro با اعتبار منبع حداقل 70 و وضعیت غیرمنقضی ارسال می‌شوند. وضعیت اعلان‌های ارسال‌شده در data/alert_state.json نگهداری می‌شود.
+دو Secret با نام‌های TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID لازم است. اعلان‌ها برای هر فرصت عمومی دسترسی رایگان به Pro (Giveaway، Voucher، Trial، Referral یا ارتقای رایگان) با اعتبار منبع حداقل 70 و وضعیت غیرمنقضی ارسال می‌شوند. اطلاعات ورود و حساب‌های اشتراکی حذف می‌شوند و هیچ ورود یا Redeem خودکاری انجام نمی‌شود. وضعیت اعلان‌های ارسال‌شده در data/alert_state.json نگهداری می‌شود.
 
 ### X (بدون هزینه)
 برای جلوگیری از هرگونه هزینه API، جست‌وجوی خودکار X غیرفعال است. لینک حساب رسمی Windscribe و جست‌وجوی عمومی X در فهرست منابع باقی می‌ماند تا در صورت نیاز دستی بررسی شود. هیچ Bearer Token یا اعتبار X لازم نیست و پروژه هیچ درخواست API به X ارسال نمی‌کند.
