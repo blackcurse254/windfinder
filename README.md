@@ -2,7 +2,7 @@
 
 پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me، TunnelBear، NordVPN، Surfshark، CyberGhost و ExpressVPN؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
-**آخرین اسکن UTC:** 2026-12-07T04:23:18+00:00
+**آخرین اسکن UTC:** 2026-12-07T19:54:37+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، پیش‌نمایش عمومی کانال‌های Telegram و انجمن‌های عمومی را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
 
@@ -19,7 +19,7 @@
 | Windscribe | [Best VPN Chrome Extensions: Free & Free Trial Options - Top10VPN](https://news.google.com/rss/articles/CBMiYkFVX3lxTE1NQWtsWTNvYklObGU2cG1TdWYwU2Rtd2dqbXZ4N3ExYUc0R0hWbF9PaXFmQWtHQXhYNFp2RGFldzdOZk42QThLVHRkbjlWSDN1X3N5cmlsSXFoMy1oZW11dVdB?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | NordVPN | [NordVPN Free Trial 2026: Is NordVPN Free? Every Option - Gizmodo](https://news.google.com/rss/articles/CBMiW0FVX3lxTE51eUhsWi1UZS14c2tvTG5tQUc0UHBhRFNzYW9mREoxZTgycF91ZVZ5OGc1U3R5S3ZMSFJOclB5dU5xUXd6ZzVLdlNsdDBFNHJQOTJha2ZqU29TeXM?oc=5) | free_premium_opportunity | free_premium_access | needs_manual_verification | — | 70/100 | 1 |
 | Proton VPN | [Proton VPN Black Friday deal 2026 goes live in the UK with 75% off VPN Plus - Cybernews](https://news.google.com/rss/articles/CBMilwFBVV95cUxQWWxLV3BVb1ZTdDd0aWVzMDRwRlhNVGdVQ1BOb3ZIMV9ad0lPbUkzd3k3Mmo2blVsbW1VUjRXaDY4YkRVOGZobmpOUmctTE42RW1ZMDIwQVlzZjFSaW9rRjVDNWI1ZUl3UGJ1emh3end4QTh2MU10LUQ2QUhIOTlydFc1Q1FhRnpCTm1PeUlyY05Sai1GM1Nj?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
-| Proton VPN | [Proton VPN Trial 2026: How to Use Plus Free for 30 Days - Gizmodo](https://news.google.com/rss/articles/CBMiX0FVX3lxTE92YldFQXZpMU5lMjZRVzRIY1Bfa1hMdkl3Sy1Fb1RsQ3dQNUN5RmRTZlBuelN3Q25NSndaYWRGWGJxMHhrMjQ3US1sQkNnam1pOHV2ZzJZWTEyTjNSSFpR?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
+| Proton VPN | [Save 70% on Proton VPN Plus and Browse Without Fear - PCMag](https://news.google.com/rss/articles/CBMihAFBVV95cUxOcWQ1cTdCSDgyeEFmRjRkV2RTV1M0TzU4SnI5VXVZaFFhTktCUjZlblBLVFVaYUVqQlJFbjdrX01kUGJBUVJ0dXUwX1dHdUt6YU1RVlRxNGFuMm9FSWp5X0UwdG83clB4NUJyYkYyMkJET3A4NnNxSXVURmNkMVpQTXdqSEM?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [Save up to 55% with Windscribe Black Friday Deals in 2026 - Cybernews](https://news.google.com/rss/articles/CBMifEFVX3lxTE5hVTNvcGtNVEg5Q2hfMWVOWENGQ2JrSUJTN3JZQnJpbXZXNlFBN0xySlptQVRGRE5FbWpKTlZ0cFJzOHE1T0lGVDd1UDhsT1A1dGhIQm9lWi1TaGlxNk1veUNXQU1INEU3VzVmbzJGYmpLaVVHX1I1NG40MHY?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [Twice the privacy, half the roadblocks: Windscribe launches a new open-source tool to bypass VPN blocks - TechRadar](https://news.google.com/rss/articles/CBMi5wFBVV95cUxQM3U3RFBJVUVFNjlPaGF4ZHNaWTlYNmdHRl9YQzdpdzJwS2ZBMXNreEhaYmhzRXVjTkt3bG5MT0V2TElCNGYxV3V0UUtWRGFub0pxaGZwaGFqd2lubUhBc1dHWHZaUGRfRnI1VGZ6M2t4VjlXS2lFcnZ4WTAxVkxaSHlzTnNsbU9RaUNpNmctb1dVdUVqVE9LV3dCYmRxeFkycXlVOXBuUHJjNUdWMjRXcFgyOUM0eDJMZ1ZqZThRU1RqQUkyVTRITUhzMnVKaXB3UEliQmlYcU56Uk9nbEVvMzE2aDRBZ1E?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 2 |
 | Surfshark | [Use coupon code BLACKFRIDAYCN to get 89% off – latest Surfshark Black Friday discount code - Cybernews](https://news.google.com/rss/articles/CBMilAFBVV95cUxOb2tPRURnU01xbkNqaEQxck14X2JoTExpSjNxYjZsb1dmaUJydzl4QUpfckRtS3NDaXEwUUsxZ0RoVnNBb0tmbDN2SVZtZ2x6WnUwa0xnTlBEalpLU3FkSWo5bXBxdFMyVzBmSHhwaXR6VlJmN09GMk5CaGpIb0JNUzJIUXlWdVVuR25NenNRdVAtenJs?oc=5) | paid_discount_code | paid_discount, promo_code | needs_manual_verification | BLACKFRIDAYCN | 70/100 | 1 |
@@ -33,7 +33,7 @@
 - فرصت‌های عمومی دسترسی رایگان Pro/Premium در اسکن اخیر: 5
 - صفحات رسمی توضیح‌دهنده Referral: 3
 - کدهای تخفیف پولی در اسکن اخیر: 2
-- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 51
+- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 52
 - صفحات مرجع رسمی: 12
 
 ## معنی وضعیت‌ها
