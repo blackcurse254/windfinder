@@ -2,7 +2,7 @@
 
 پایش چندمنبعی پیشنهادهای عمومی Windscribe: Giveaway، مسابقه، کد تخفیف، پاداش Referral و طرح رایگان.
 
-**آخرین اسکن UTC:** 2026-12-07T01:28:00+00:00
+**آخرین اسکن UTC:** 2026-12-07T01:29:09+00:00
 
 > این ابزار اطلاعات ورود، ایمیل، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. پیام‌های خصوصی Discord اسکن نمی‌شوند؛ فقط لینک عمومی انجمن برای مراجعه دستی ثبت شده است.
 
@@ -11,13 +11,11 @@
 | پیشنهاد / منبع | دسته‌بندی | وضعیت | کد عمومی | اعتبار منبع | تعداد منابع |
 |---|---|---|---|---|---|
 | [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes) | free_plan, promo_code | needs_manual_verification | BEEPBOOP | 100/100 | 1 |
-| [Compy Confidential Part 2: The Shill List](https://www.youtube.com/shorts/LlFJ5iTBopk) | windscribe_related | needs_manual_verification | — | 90/100 | 1 |
-| [Referral account linking instructions / Windscribe](https://windscribe.com/knowledge-base/articles/referral-and-affiliate-account-linking-instructions) | referral_reward | needs_manual_verification | — | 90/100 | 1 |
 
 ## خلاصه پایگاه داده
-- پیشنهادهای قابل نمایش: 3
-- موارد قدیمی/منقضی در آرشیو: 8
-- صفحات مرجع رسمی: 5
+- پیشنهادهای قابل نمایش: 1
+- موارد قدیمی/منقضی در آرشیو: 9
+- صفحات مرجع رسمی: 6
 
 ## معنی وضعیت‌ها
 - active_until_date: تاریخ انقضای صریح و آینده در منبع پیدا شده؛ شرایط را در صفحه منبع تأیید کن.
@@ -42,6 +40,7 @@
 | Windscribe official referral program | 100/100 | موفق | 1 |
 | Windscribe official promo-code page | 100/100 | موفق | 1 |
 | Windscribe referral program FAQ | 100/100 | موفق | 1 |
+| Windscribe referral account-linking instructions | 100/100 | موفق | 1 |
 | Windscribe Lifetime Pro and contests FAQ | 100/100 | موفق | 1 |
 | Windscribe promotions FAQ | 100/100 | موفق | 1 |
 | Windscribe subreddit offer search | 75/100 | موفق | 0 |
