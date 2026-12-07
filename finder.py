@@ -920,7 +920,7 @@ def parse_trial_hours(value: str) -> int | None:
 
 
 def parse_trial_duration_summary(value: str) -> list[str]:
-    """Collect distinct platform-specific trial durations without refund-period false positives."""
+    """Collect distinct trial durations and associate each with its nearest platform."""
     found: dict[tuple[str, str], str] = {}
     text = value or ""
     for unit, pattern in (
@@ -928,18 +928,37 @@ def parse_trial_duration_summary(value: str) -> list[str]:
         ("days", re.compile(r"(?i)\b(\d+)[ -]?days?\b")),
     ):
         for match in pattern.finditer(text):
-            context = text[max(0, match.start() - 24):min(len(text), match.end() + 32)]
-            if not re.search(r"(?i)\btrial\b", context):
+            left = max(
+                text.rfind(".", 0, match.start()),
+                text.rfind(";", 0, match.start()),
+                text.rfind("!", 0, match.start()),
+                text.rfind("?", 0, match.start()),
+                text.rfind("\n", 0, match.start()),
+            ) + 1
+            right_candidates = [
+                position for position in (
+                    text.find(".", match.end()),
+                    text.find(";", match.end()),
+                    text.find("!", match.end()),
+                    text.find("?", match.end()),
+                    text.find("\n", match.end()),
+                )
+                if position >= 0
+            ]
+            right = min(right_candidates) if right_candidates else len(text)
+            sentence = text[left:right]
+            if not re.search(r"(?i)\btrial\b", sentence):
                 continue
-            if re.search(r"(?i)\b(?:money[- ]back|refund|guarantee)\b", context):
+            if re.search(r"(?i)\b(?:money[- ]back|refund|guarantee)\b", sentence):
                 continue
-            platform = next(
-                (
-                    name for name in ("desktop", "windows", "macos", "android", "ios", "mobile")
-                    if re.search(rf"(?i)\b{re.escape(name)}\b", context)
-                ),
-                None,
-            )
+            platform_matches = [
+                (abs(platform_match.start() - match.start()), platform_match.group(1).lower())
+                for platform_match in re.finditer(
+                    r"(?i)\b(desktop|windows|macos|android|ios|mobile)\b",
+                    sentence,
+                )
+            ]
+            platform = min(platform_matches)[1] if platform_matches else None
             key = (match.group(1), unit)
             label = f"{match.group(1)} {unit}"
             if platform:
