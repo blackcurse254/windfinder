@@ -38,12 +38,12 @@ CREDENTIAL_RE = re.compile(
     r"\b(username|login|email)\s*[:=]\s*\S+@\S+"
 )
 CODE_RE = re.compile(
-    r"(?i)\\b(?:promo(?:tion)?|voucher|coupon)\\s+codes?\\s*"
-    r"(?:[:：\\-–—]\\s*|👉\\s*)?([A-Z0-9][A-Z0-9_-]{3,24})\\b"
+    r"(?i)\b(?:promo(?:tion)?|voucher|coupon)\s+codes?\s*"
+    r"(?:[:：\-–—]\s*|👉\s*)?([A-Z0-9][A-Z0-9_-]{3,24})\b"
 )
 USE_CODE_RE = re.compile(
-    r"(?i)\\buse\\s+(?:the\\s+)?(?:promo\\s+)?code\\s*[:：-]?\\s*"
-    r"([A-Z0-9][A-Z0-9_-]{3,24})\\b"
+    r"(?i)\buse\s+(?:the\s+)?(?:promo\s+)?code\s*[:：-]?\s*"
+    r"([A-Z0-9][A-Z0-9_-]{3,24})\b"
 )
 EXPIRY_RE = re.compile(
     r"(?i)(?:expires?|valid\s+until|ends?\s+on|until)\s*[:：-]?\s*"
@@ -160,7 +160,7 @@ def fetch_source(source: dict) -> list[dict]:
         node.decompose()
     title = clean(soup.title.get_text(" ", strip=True) if soup.title else url)
     main = soup.find("main") or soup.find("article") or soup.body or soup
-    body = "\\n".join(line.strip() for line in main.get_text("\\n", strip=True).splitlines() if line.strip())
+    body = "\n".join(line.strip() for line in main.get_text("\n", strip=True).splitlines() if line.strip())
     combined = title + " " + body
     if contains_credentials(combined):
         return []
