@@ -2,7 +2,7 @@
 
 پایش چندمنبعی پیشنهادهای عمومی Windscribe با اعلان تلگرام برای مسابقات جدید Lifetime Pro. سیستم بین Giveaway، Referral، طرح رایگان و کد تخفیف پولی تفاوت می‌گذارد.
 
-**آخرین اسکن UTC:** 2026-12-07T02:43:20+00:00
+**آخرین اسکن UTC:** 2026-12-07T03:06:06+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. X فقط از طریق API رسمی و Discord فقط در کانال‌های عمومی مشخص‌شده‌ای که بات مجوز خواندن دارد پایش می‌شود؛ DMها و کانال‌های خصوصی اسکن نمی‌شوند.
 
@@ -50,8 +50,8 @@
 | Windscribe subreddit latest posts | 70/100 | موفق | 0 |
 | Windscribe official YouTube channel | 90/100 | موفق | 3 |
 | Windscribe Discord public server directory | 80/100 | موفق | 0 |
-| Windscribe official X account recent posts | 95/100 | نیازمند تنظیم | 0 |
-| X public Windscribe giveaway search | 75/100 | نیازمند تنظیم | 0 |
+| Windscribe official X account recent posts | 95/100 | موفق | 0 |
+| X public Windscribe giveaway search | 75/100 | موفق | 0 |
 | Windscribe Discord configured public channels | 80/100 | نیازمند تنظیم | 0 |
 
 ## انجمن‌ها و کانال‌های عمومی
@@ -61,7 +61,7 @@
 | [Windscribe Discord](https://discord.gg/vpn) | فقط کانال‌های عمومی مشخص‌شده، در صورت عضویت بات و داشتن مجوز View Channel و Read Message History پایش می‌شوند. |
 | [r/Windscribe](https://www.reddit.com/r/Windscribe/) | انجمن عمومی برای مسابقه‌ها، Giveawayها و خبرهای جامعه. |
 | [Windscribe YouTube](https://www.youtube.com/channel/UCL63ktaSZHYDyeryv5ROoxg) | پست‌ها و ویدئوهای کانال رسمی از طریق RSS پایش می‌شوند. |
-| [Windscribe on X](https://x.com/Windscribe) | پست‌های عمومی 7 روز اخیر با X API رسمی پایش می‌شوند؛ به X_BEARER_TOKEN نیاز دارد. |
+| [Windscribe on X](https://x.com/Windscribe) | لینک عمومی X برای بررسی دستی نگه داشته شده است؛ API پولی استفاده نمی‌شود. |
 
 ## خطاهای اسکن
 - بدون خطا
@@ -70,8 +70,10 @@
 ### Telegram
 دو Secret با نام‌های TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID لازم است. اعلان‌ها فقط برای Giveawayهای Lifetime Pro با اعتبار منبع حداقل 70 و وضعیت غیرمنقضی ارسال می‌شوند. وضعیت اعلان‌های ارسال‌شده در data/alert_state.json نگهداری می‌شود.
 
-### X (بدون هزینه)
-برای جلوگیری از هرگونه هزینه API، جست‌وجوی خودکار X غیرفعال است. لینک حساب رسمی Windscribe و جست‌وجوی عمومی X در فهرست منابع باقی می‌ماند تا در صورت نیاز دستی بررسی شود. هیچ Bearer Token یا اعتبار X لازم نیست و پروژه هیچ درخواست API به X ارسال نمی‌کند.
+### X (اختیاری)
+1. در https://console.x.com یک Developer App بساز و Bearer Token را از بخش Keys and tokens بگیر.
+2. در GitHub → Settings → Secrets and variables → Actions یک Secret با نام X_BEARER_TOKEN بساز.
+3. این منبع از Recent Search رسمی X API v2 استفاده می‌کند و فقط پست‌های 7 روز اخیر را می‌بیند. دسترسی، سهمیه و هزینه تابع طرح حساب X Developer است؛ رایگان بودن آن تضمین‌شده نیست.
 
 ### Discord (اختیاری)
 1. در https://discord.com/developers/applications یک Application و Bot بساز.
