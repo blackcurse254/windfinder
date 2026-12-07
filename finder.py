@@ -45,7 +45,7 @@ PROVIDER_ALIASES = {
     "TunnelBear": ("tunnelbear", "tunnel bear"),
 }
 PROVIDER_PREMIUM_TERMS = {
-    "Windscribe": ("windscribe pro", "lifetime pro", "pro voucher", "free pro", "pro account", "pro subscription", "pro upgrade", "upgrade to pro", "pro access", "pro membership", "pro credit", "premium windscribe"),
+    "Windscribe": ("windscribe pro", "lifetime pro", "pro voucher", "free pro", "pro account", "pro subscription", "pro upgrade", "upgrade to pro", "pro access", "pro membership", "pro credit", "premium windscribe", "pro for free", "get pro for free"),
     "Proton VPN": ("proton vpn plus", "proton plus", "proton unlimited", "vpn plus", "proton vpn premium"),
     "PrivadoVPN": ("privadovpn premium", "privado vpn premium", "privado premium", "premium plan", "premium subscription"),
     "hide.me": ("hide.me premium", "hideme premium", "premium plan", "premium subscription"),
@@ -283,7 +283,7 @@ def is_alert_candidate(offer: dict) -> bool:
         offer.get("offer_type") in eligible_types
         and bool(categories & eligible_categories)
         and "paid_discount" not in categories
-        and offer.get("provider", "Unknown VPN") != "Unknown VPN"
+        and detect_provider(offer.get("title", ""), offer.get("provider")) != "Unknown VPN"
         and offer.get("role", "offer") not in {"reference", "hub"}
         and offer.get("status") in {"active_until_date", "needs_manual_verification"}
         and int(offer.get("source_trust_score", 0)) >= 70
@@ -321,10 +321,10 @@ def build_telegram_message(offer: dict) -> str:
         "free_premium_referral": "پاداش Referral منتهی به Premium",
     }
     codes = ", ".join(offer.get("codes") or [])
-    provider = offer.get("provider", "VPN provider")
+    provider = offer.get("provider") or detect_provider(title)
     lines = [
         "🎉 VPN PREMIUM ACCESS OPPORTUNITY",
-        f"سرویس: {provider}",
+        f"سرویس: {provider if provider != 'Unknown VPN' else 'VPN provider'}",
         title,
         "",
         f"نوع فرصت: {type_labels.get(offer_type, 'پیشنهاد Premium')}",
