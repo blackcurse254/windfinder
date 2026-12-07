@@ -2,7 +2,7 @@
 
 پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me، TunnelBear، NordVPN و Surfshark؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
-**آخرین اسکن UTC:** 2026-12-07T03:59:06+00:00
+**آخرین اسکن UTC:** 2026-12-07T04:00:19+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، انجمن‌های عمومی و کانال رسمی YouTube را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
 
@@ -11,8 +11,8 @@
 | سرویس | پیشنهاد / منبع | نوع فرصت | دسته‌بندی | وضعیت | کد عمومی | اعتبار منبع | تعداد منابع |
 |---|---|---|---|---|---|---:|---:|
 | NordVPN | [Does NordVPN have a free trial? – Live Chat, VPN Setup, Troubleshooting / NordVPN Customer Support](https://support.nordvpn.com/hc/en-us/articles/19744837091217-Does-NordVPN-have-a-free-trial) | free_premium_opportunity | free_premium_access | needs_manual_verification | — | 100/100 | 1 |
-| Surfshark | [Does Surfshark offer a free trial? – Surfshark Customer Support](https://support.surfshark.com/hc/en-us/articles/360026123554-Does-Surfshark-offer-a-free-trial) | free_premium_referral | premium_referral_reward, free_premium_access | needs_manual_verification | — | 100/100 | 1 |
-| Windscribe | [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes) | paid_discount_code | pro_giveaway, referral_reward, pro_referral_reward, free_pro_access, promo_code, paid_discount | needs_manual_verification | BEEPBOOP | 100/100 | 1 |
+| Surfshark | [Does Surfshark offer a free trial? – Surfshark Customer Support](https://support.surfshark.com/hc/en-us/articles/360026123554-Does-Surfshark-offer-a-free-trial) | free_premium_opportunity | free_premium_access | needs_manual_verification | — | 100/100 | 1 |
+| Windscribe | [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes) | paid_discount_code | pro_giveaway, free_pro_access, promo_code, paid_discount | needs_manual_verification | BEEPBOOP | 100/100 | 1 |
 | Windscribe | [Best VPN Chrome Extensions: Free & Free Trial Options - Top10VPN](https://news.google.com/rss/articles/CBMiYkFVX3lxTE1NQWtsWTNvYklObGU2cG1TdWYwU2Rtd2dqbXZ4N3ExYUc0R0hWbF9PaXFmQWtHQXhYNFp2RGFldzdOZk42QThLVHRkbjlWSDN1X3N5cmlsSXFoMy1oZW11dVdB?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | NordVPN | [NordVPN Free Trial 2026: Is NordVPN Free? Every Option - Gizmodo](https://news.google.com/rss/articles/CBMiW0FVX3lxTE51eUhsWi1UZS14c2tvTG5tQUc0UHBhRFNzYW9mREoxZTgycF91ZVZ5OGc1U3R5S3ZMSFJOclB5dU5xUXd6ZzVLdlNsdDBFNHJQOTJha2ZqU29TeXM?oc=5) | free_premium_opportunity | free_premium_access | needs_manual_verification | — | 70/100 | 1 |
 | Proton VPN | [Proton VPN Black Friday deal 2026 goes live in the UK with 75% off VPN Plus - Cybernews](https://news.google.com/rss/articles/CBMilwFBVV95cUxQWWxLV3BVb1ZTdDd0aWVzMDRwRlhNVGdVQ1BOb3ZIMV9ad0lPbUkzd3k3Mmo2blVsbW1VUjRXaDY4YkRVOGZobmpOUmctTE42RW1ZMDIwQVlzZjFSaW9rRjVDNWI1ZUl3UGJ1emh3end4QTh2MU10LUQ2QUhIOTlydFc1Q1FhRnpCTm1PeUlyY05Sai1GM1Nj?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
@@ -28,7 +28,7 @@
 
 ## خلاصه پایگاه داده
 - فرصت‌های عمومی دسترسی رایگان Pro/Premium در اسکن اخیر: 3
-- صفحات رسمی توضیح‌دهنده Referral: 4
+- صفحات رسمی توضیح‌دهنده Referral: 3
 - کدهای تخفیف پولی در اسکن اخیر: 2
 - موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 93
 - صفحات مرجع رسمی: 20
