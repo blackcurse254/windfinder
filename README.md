@@ -1,37 +1,38 @@
-# Windscribe Pro Finder
+# Windscribe Pro Finder 2.0
 
-پایش پیشنهادهای عمومی Windscribe؛ شامل Giveaway، مسابقه، کد تخفیف، Referral و طرح رایگان.
+پایش چندمنبعی پیشنهادهای عمومی Windscribe: Giveaway، مسابقه، کد تخفیف، پاداش Referral و طرح رایگان.
 
-**آخرین اسکن UTC:** 2026-12-07T01:05:19+00:00
+## امکانات نسخه ۲
+- پایش صفحات رسمی Windscribe، انجمن Reddit و RSS کانال رسمی YouTube
+- فهرست دسترسی عمومی به Discord و کانال‌های اجتماعی
+- تشخیص تاریخ انقضا با فرمت ISO و تاریخ‌های انگلیسی
+- حذف موارد تکراری با کلید مشترک کد یا عنوان نرمال‌شده
+- امتیاز اعتبار منبع از ۰ تا ۱۰۰
+- گزارش سلامت هر منبع در data/source_health.json
+- آزمون‌های خودکار پیش از هر اسکن
 
-> این ابزار اطلاعات ورود، ایمیل، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری و منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و فرمی ارسال نمی‌کند. پست‌های انجمن صرفاً سرنخ هستند.
-
-## نتایج
-
-| پیشنهاد / منبع | دسته‌بندی | وضعیت | کد عمومی | نوع منبع |
-|---|---|---|---|---|
-| [Free VPN: Get Pro Features for $0 / Windscribe](https://windscribe.com/features/use-for-free) | free_plan | needs_manual_verification | — | رسمی |
-| [Referral account linking instructions / Windscribe](https://windscribe.com/knowledge-base/articles/referral-and-affiliate-account-linking-instructions) | referral_reward | needs_manual_verification | — | رسمی |
-| [Turn your friend into a best friend / Windscribe](https://windscribe.com/referafriend) | referral_reward | needs_manual_verification | — | رسمی |
-| [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes/) | promo_code | needs_manual_verification | BEEPBOOP | رسمی |
-
-## معنی وضعیت‌ها
-- active_until_date: تاریخ انقضای صریح و آینده پیدا شده؛ شرایط را در منبع تأیید کن.
-- needs_manual_verification: مرتبط است اما فعال بودن پیشنهاد قطعی نیست.
-- stale_needs_review: پست عمومی بیش از ۹۰ روز قدمت دارد.
-- expired_or_ended: پیشنهاد پایان یافته یا تاریخ انقضایش گذشته است.
-
-## منابع رسمی
-- [طرح رایگان Windscribe](https://windscribe.com/features/use-for-free)
-- [برنامه Referral](https://windscribe.com/referafriend)
-- [کدهای تخفیف](https://windscribe.com/blog/windscribe-promo-codes/)
-- [انجمن Windscribe](https://www.reddit.com/r/Windscribe/)
-
-## خطاهای اسکن
-- بدون خطا
+## حریم خصوصی
+این ابزار اطلاعات ورود، ایمیل، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. پیام‌های خصوصی Discord اسکن نمی‌شوند؛ فقط لینک عمومی آن برای مراجعه دستی ثبت شده است.
 
 ## اجرا
-python -m pip install -r requirements.txt
-python finder.py
+1. نصب: python -m pip install -r requirements.txt
+2. آزمون: python -m unittest discover -s tests -v
+3. اسکن: python finder.py
 
-برای افزودن منابع عمومی HTTPS یا RSS، فایل sources.json را ویرایش کن.
+## اجرای خودکار
+GitHub Actions هر روز ساعت 07:17 UTC اجرا می‌شود و با هر تغییر در کد یا منابع نیز آزمون و اسکن را اجرا می‌کند. در تنظیمات مخزن، Settings → Actions → General → Workflow permissions را روی Read and write permissions بگذار.
+
+## وضعیت‌ها
+- active_until_date: تاریخ انقضای صریح و آینده پیدا شده؛ شرایط را در منبع تأیید کن.
+- needs_manual_verification: پیشنهاد مرتبط است اما فعال بودن آن قطعی نیست.
+- stale_needs_review: پست بیش از ۹۰ روز قدمت دارد.
+- expired_or_ended: منبع می‌گوید پیشنهاد پایان یافته یا تاریخ آن گذشته است.
+- reference_only: صفحه مرجع دائمی است، نه یک جایزه فعال.
+
+## امتیاز اعتبار منبع
+- 90 تا 100: وب‌سایت یا کانال رسمی Windscribe.
+- 80 تا 89: صفحه معرفی یا جامعه‌ای که به منبع رسمی متصل است.
+- 65 تا 79: انجمن عمومی مرتبط؛ محتوا باید دستی بررسی شود.
+- کمتر از 65: منبع کم‌اعتبار و صرفاً سرنخ.
+
+امتیاز اعتبار، اعتبار ناشر را نشان می‌دهد؛ فعال بودن پیشنهاد را تضمین نمی‌کند.
