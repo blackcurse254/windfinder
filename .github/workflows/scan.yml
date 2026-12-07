@@ -1,4 +1,4 @@
-name: Scan Windscribe public offers
+name: Scan Multi-VPN premium offers
 
 on:
   workflow_dispatch:
