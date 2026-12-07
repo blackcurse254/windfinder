@@ -287,6 +287,57 @@
         "contest"
       ],
       "url": "https://news.google.com/rss/search?q=Windscribe%20(%22Pro%20account%22%20OR%20%22free%20Pro%22%20OR%20%22Pro%20upgrade%22%20OR%20%22free%20trial%22%20OR%20voucher%20OR%20credit%20OR%20referral%20OR%20giveaway)&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "name": "Reddit recent-month Windscribe Pro access search",
+      "type": "rss",
+      "role": "offer",
+      "source_kind": "community_rss",
+      "trust_score": 75,
+      "match_any": [
+        "windscribe",
+        "pro account",
+        "free pro",
+        "pro subscription",
+        "free upgrade",
+        "pro trial",
+        "free trial",
+        "voucher",
+        "coupon",
+        "credit",
+        "referral",
+        "giveaway",
+        "contest",
+        "gift",
+        "complimentary"
+      ],
+      "url": "https://www.reddit.com/search.rss?q=%22Windscribe%22%20(%22Pro%22%20AND%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20credit%20OR%20referral%20OR%20giveaway%20OR%20contest))&sort=new&t=month"
+    },
+    {
+      "name": "Google News recent-week Windscribe Pro access search",
+      "type": "rss",
+      "role": "offer",
+      "source_kind": "public_search_rss",
+      "trust_score": 70,
+      "match_any": [
+        "windscribe",
+        "pro account",
+        "free pro",
+        "pro subscription",
+        "pro upgrade",
+        "free upgrade",
+        "pro trial",
+        "free trial",
+        "voucher",
+        "coupon",
+        "credit",
+        "referral",
+        "giveaway",
+        "contest",
+        "gift",
+        "complimentary"
+      ],
+      "url": "https://news.google.com/rss/search?q=Windscribe%20Pro%20(free%20OR%20voucher%20OR%20trial%20OR%20gift%20OR%20upgrade%20OR%20credit%20OR%20referral%20OR%20giveaway%20OR%20contest)%20when%3A7d&hl=en-US&gl=US&ceid=US:en"
     }
   ],
   "community_hubs": [
