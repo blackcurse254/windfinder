@@ -109,6 +109,12 @@ class FinderTests(unittest.TestCase):
         self.assertIn("lifetime_pro", categories)
         self.assertEqual(finder.classify_offer_type(categories), "free_pro_giveaway")
 
+    def test_lifetime_reference_is_not_a_giveaway(self):
+        self.assertEqual(
+            finder.classify_offer_type(["lifetime_pro"], "reference"),
+            "lifetime_pro_reference",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
