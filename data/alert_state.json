@@ -1,3 +1,34 @@
 {
-  "sent": {}
+  "sent": {
+    "fd35b6d368d5e6af891c447249d6335e9bd50b86e4b58a82e3af29f0dbaf78cf": {
+      "sent_at_utc": "2026-12-07T03:58:05+00:00",
+      "offer_id": "a33dcab31a7f7c",
+      "url": "https://support.nordvpn.com/hc/en-us/articles/19744837091217-Does-NordVPN-have-a-free-trial"
+    },
+    "817482050d92a0f56299beedae31ffc5a31b7a887568204485c15d546e350f32": {
+      "sent_at_utc": "2026-12-07T03:58:05+00:00",
+      "offer_id": "e6557d7bac49ff",
+      "url": "https://support.nordvpn.com/hc/en-us/articles/19744837091217-Does-NordVPN-have-a-free-trial"
+    },
+    "5a06c27e2e538d08634ac7c3750cae25f7359a9c774599004699f6083f0b60fe": {
+      "sent_at_utc": "2026-12-07T03:58:05+00:00",
+      "offer_id": "e37dc101285642",
+      "url": "https://support.surfshark.com/hc/en-us/articles/360026123554-Does-Surfshark-offer-a-free-trial"
+    },
+    "88f52e0f91715337f6c76c569825402ad0a60f879346fbe58429b85a87780515": {
+      "sent_at_utc": "2026-12-07T03:58:05+00:00",
+      "offer_id": "c0e3072cec0f31",
+      "url": "https://support.surfshark.com/hc/en-us/articles/360026123554-Does-Surfshark-offer-a-free-trial"
+    },
+    "0ba8b85023416a13bb0d0eae9651f2e9820a1a73fc6d7cb60f5439f28d459436": {
+      "sent_at_utc": "2026-12-07T03:58:05+00:00",
+      "offer_id": "cd75b8a7f20288",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE51eUhsWi1UZS14c2tvTG5tQUc0UHBhRFNzYW9mREoxZTgycF91ZVZ5OGc1U3R5S3ZMSFJOclB5dU5xUXd6ZzVLdlNsdDBFNHJQOTJha2ZqU29TeXM?oc=5"
+    },
+    "a3c9be35070130904aa2a05bdfd208f4c4837c2986ca099133611ede449ae98b": {
+      "sent_at_utc": "2026-12-07T03:58:05+00:00",
+      "offer_id": "094b11abf025a2",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE51eUhsWi1UZS14c2tvTG5tQUc0UHBhRFNzYW9mREoxZTgycF91ZVZ5OGc1U3R5S3ZMSFJOclB5dU5xUXd6ZzVLdlNsdDBFNHJQOTJha2ZqU29TeXM?oc=5"
+    }
+  }
 }
