@@ -73,6 +73,20 @@ class FinderTests(unittest.TestCase):
             "reference_only",
         )
 
+    def test_code_dedupe_ignores_category_variation(self):
+        a = finder.dedupe_key("Official Windscribe promo", ["BEEPBOOP"], ["promo_code"])
+        b = finder.dedupe_key("Windscribe free plan", ["BEEPBOOP"], ["free_plan", "promo_code"])
+        self.assertEqual(a, b)
+
+    def test_youtube_title_filter_ignores_generic_channel_video(self):
+        source = {
+            "source_kind": "official_youtube",
+            "match_title_only": True,
+            "match_any": ["giveaway", "contest", "promo", "free pro", "lifetime", "voucher"],
+        }
+        self.assertFalse(finder.is_relevant(source, "Bussy the Cool Bus", "Windscribe giveaway and contests are fun"))
+        self.assertTrue(finder.is_relevant(source, "Windscribe Lifetime Pro Contest", "A new video"))
+
 
 if __name__ == "__main__":
     unittest.main()
