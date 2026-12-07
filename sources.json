@@ -53,6 +53,19 @@
       "url": "https://windscribe.com/knowledge-base/articles/does-windscribe-have-a-referral-or-affiliate-program"
     },
     {
+      "name": "Windscribe referral account-linking instructions",
+      "type": "html",
+      "role": "reference",
+      "source_kind": "official_page",
+      "trust_score": 100,
+      "match_any": [
+        "referral",
+        "account linking",
+        "bonus"
+      ],
+      "url": "https://windscribe.com/knowledge-base/articles/referral-and-affiliate-account-linking-instructions"
+    },
+    {
       "name": "Windscribe Lifetime Pro and contests FAQ",
       "type": "html",
       "role": "reference",
