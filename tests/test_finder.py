@@ -49,6 +49,30 @@ class FinderTests(unittest.TestCase):
         self.assertNotIn("person@example.com", safe)
         self.assertIn("[email redacted]", safe)
 
+    def test_expired_explicit_date(self):
+        self.assertEqual(
+            finder.status_for(
+                "Offer expires 2026-01-04",
+                date(2026, 1, 4),
+                None,
+                "community_rss",
+                "offer",
+            ),
+            "expired_or_ended",
+        )
+
+    def test_reference_score_does_not_claim_active_promotion(self):
+        self.assertEqual(
+            finder.status_for(
+                "Lifetime Pro contests",
+                None,
+                None,
+                "official_page",
+                "reference",
+            ),
+            "reference_only",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
