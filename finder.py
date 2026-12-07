@@ -25,7 +25,7 @@ HEALTH_PATH = DATA_DIR / "source_health.json"
 ALERT_STATE_PATH = DATA_DIR / "alert_state.json"
 README_PATH = ROOT / "README.md"
 
-HEADERS = {"User-Agent": "WindscribeProFinder/3.0 (public-offer-monitor; no-login)"}
+HEADERS = {"User-Agent": "WindscribeProFinder/4.0 (public-offer-monitor; no-login)"}
 MAX_ITEMS_PER_SOURCE = 50
 STALE_AFTER_DAYS = 90
 
