@@ -115,6 +115,74 @@ class FinderTests(unittest.TestCase):
             "lifetime_pro_reference",
         )
 
+    def test_only_lifetime_pro_giveaways_are_alertable(self):
+        offer = {
+            "offer_type": "free_pro_giveaway",
+            "category": ["pro_giveaway", "lifetime_pro"],
+            "role": "offer",
+            "status": "needs_manual_verification",
+            "source_trust_score": 75,
+        }
+        self.assertTrue(finder.is_alert_candidate(offer))
+
+    def test_reference_page_is_not_alertable(self):
+        offer = {
+            "offer_type": "lifetime_pro_reference",
+            "category": ["lifetime_pro"],
+            "role": "reference",
+            "status": "reference_only",
+            "source_trust_score": 100,
+        }
+        self.assertFalse(finder.is_alert_candidate(offer))
+
+    def test_paid_discount_is_not_alertable(self):
+        offer = {
+            "offer_type": "paid_discount_code",
+            "category": ["paid_discount", "promo_code"],
+            "role": "offer",
+            "status": "needs_manual_verification",
+            "source_trust_score": 100,
+        }
+        self.assertFalse(finder.is_alert_candidate(offer))
+
+    def test_expired_lifetime_giveaway_is_not_alertable(self):
+        offer = {
+            "offer_type": "free_pro_giveaway",
+            "category": ["pro_giveaway", "lifetime_pro"],
+            "role": "offer",
+            "status": "expired_or_ended",
+            "source_trust_score": 90,
+        }
+        self.assertFalse(finder.is_alert_candidate(offer))
+
+    def test_low_trust_lifetime_giveaway_is_not_alertable(self):
+        offer = {
+            "offer_type": "free_pro_giveaway",
+            "category": ["pro_giveaway", "lifetime_pro"],
+            "role": "offer",
+            "status": "needs_manual_verification",
+            "source_trust_score": 50,
+        }
+        self.assertFalse(finder.is_alert_candidate(offer))
+
+    def test_alert_fingerprint_is_stable(self):
+        offer = {"id": "abc", "url": "https://example.com/giveaway", "published": "2026-12-01", "expiry_date": "2026-12-31"}
+        self.assertEqual(finder.alert_fingerprint(offer), finder.alert_fingerprint(dict(offer)))
+
+    def test_telegram_message_includes_source_and_url(self):
+        offer = {
+            "title": "Windscribe Lifetime Pro Giveaway",
+            "source_trust_score": 75,
+            "status": "needs_manual_verification",
+            "source_names": ["r/Windscribe"],
+            "summary": "Win a Lifetime Pro voucher.",
+            "url": "https://reddit.com/r/Windscribe/example",
+        }
+        message = finder.build_telegram_message(offer)
+        self.assertIn("r/Windscribe", message)
+        self.assertIn("https://reddit.com/r/Windscribe/example", message)
+        self.assertIn("75/100", message)
+
 
 if __name__ == "__main__":
     unittest.main()
