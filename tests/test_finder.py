@@ -282,9 +282,98 @@ class FinderTests(unittest.TestCase):
         self.assertNotIn("x_api", source_types)
         self.assertNotIn("discord_api", source_types)
         names = {source["name"] for source in config["sources"]}
-        self.assertIn("Reddit global Windscribe Lifetime Pro search", names)
-        self.assertIn("r/VPN Windscribe giveaway search", names)
-        self.assertIn("Google News Windscribe giveaway search", names)
+        self.assertIn("Reddit global Windscribe Pro access search", names)
+        self.assertIn("r/VPN Windscribe Pro access search", names)
+        self.assertIn("Google News Windscribe Pro access search", names)
+
+    def test_free_pro_trial_is_classified_as_public_pro_opportunity(self):
+        categories = finder.classify(
+            "Windscribe Pro account: free 7-day trial",
+            "https://example.com/windscribe-pro-trial",
+            "Get a free trial of a Windscribe Pro subscription.",
+        )
+        self.assertIn("free_pro_access", categories)
+        self.assertEqual(
+            finder.classify_offer_type(categories, "offer"),
+            "free_pro_opportunity",
+        )
+
+    def test_free_pro_voucher_is_classified_as_public_pro_opportunity(self):
+        categories = finder.classify(
+            "Windscribe Pro voucher and free upgrade",
+            "https://example.com/windscribe-pro-voucher",
+            "Redeem this free Pro voucher for a Windscribe Pro upgrade.",
+        )
+        self.assertIn("free_pro_access", categories)
+        self.assertEqual(
+            finder.classify_offer_type(categories, "offer"),
+            "free_pro_opportunity",
+        )
+
+    def test_referral_that_rewards_pro_is_classified_separately(self):
+        categories = finder.classify(
+            "Windscribe Refer a Friend",
+            "https://windscribe.com/referafriend",
+            "If your friend upgrades to Pro, you get Pro for free.",
+        )
+        self.assertIn("referral_reward", categories)
+        self.assertIn("pro_referral_reward", categories)
+        self.assertEqual(
+            finder.classify_offer_type(categories, "offer"),
+            "free_pro_referral",
+        )
+
+    def test_any_credible_free_pro_opportunity_is_alertable(self):
+        offer = {
+            "offer_type": "free_pro_opportunity",
+            "category": ["free_pro_access"],
+            "role": "offer",
+            "status": "needs_manual_verification",
+            "source_trust_score": 75,
+        }
+        self.assertTrue(finder.is_alert_candidate(offer))
+
+    def test_pro_referral_reward_is_alertable(self):
+        offer = {
+            "offer_type": "free_pro_referral",
+            "category": ["referral_reward", "pro_referral_reward"],
+            "role": "offer",
+            "status": "needs_manual_verification",
+            "source_trust_score": 90,
+        }
+        self.assertTrue(finder.is_alert_candidate(offer))
+
+    def test_shared_or_leaked_account_posts_are_rejected(self):
+        self.assertTrue(
+            finder.contains_credentials(
+                "Windscribe Pro shared account login details available"
+            )
+        )
+        self.assertTrue(
+            finder.contains_credentials(
+                "Leaked Windscribe Pro accounts posted here"
+            )
+        )
+
+    def test_explicit_username_and_password_are_rejected(self):
+        self.assertTrue(
+            finder.contains_credentials(
+                "Windscribe Pro username: test@example.com password: example123"
+            )
+        )
+
+    def test_telegram_alert_is_not_giveaway_only(self):
+        message = finder.build_telegram_message({
+            "offer_type": "free_pro_opportunity",
+            "title": "Windscribe Pro free trial",
+            "source_trust_score": 90,
+            "status": "needs_manual_verification",
+            "source_name": "Public source",
+            "url": "https://example.com/pro-trial",
+        })
+        self.assertIn("WINDSCRIBE PRO ACCESS OPPORTUNITY", message)
+        self.assertIn("free trial", message)
+        self.assertIn("Redeem خودکار انجام نمی‌شود", message)
 
 
 if __name__ == "__main__":
