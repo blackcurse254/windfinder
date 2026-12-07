@@ -158,6 +158,14 @@ def classify(title: str, url: str, text: str) -> list[str]:
 
 
 def classify_offer_type(categories: list[str], role: str = "offer") -> str:
+    if role == "reference":
+        if "referral_reward" in categories:
+            return "referral_reference"
+        if "lifetime_pro" in categories:
+            return "lifetime_pro_reference"
+        if "free_plan" in categories:
+            return "free_plan_reference"
+        return "reference"
     if "paid_discount" in categories:
         return "paid_discount_code"
     if "pro_giveaway" in categories or "lifetime_pro" in categories:
@@ -495,7 +503,7 @@ def write_outputs(
     table = "\n".join(rows) or "| در اسکن فعلی پیشنهاد قابل نمایش پیدا نشد | — | — | — | — | — | — |"
     free_pro_count = sum(x.get("offer_type") == "free_pro_giveaway" for x in visible_offers)
     discount_count = sum(x.get("offer_type") == "paid_discount_code" for x in visible_offers)
-    referral_count = sum(x.get("offer_type") == "referral_reward" and x.get("last_seen_utc") == checked_at for x in offers)
+    referral_count = sum("referral_reward" in x.get("category", []) and x.get("last_seen_utc") == checked_at for x in offers)
     archived_count = sum(
         x.get("last_seen_utc") != checked_at
         or x.get("status") in {"stale_needs_review", "expired_or_ended"}
@@ -533,7 +541,7 @@ def write_outputs(
 
 ## خلاصه پایگاه داده
 - فرصت‌های رایگان Pro در اسکن اخیر: {free_pro_count}
-- مسیرهای Referral شناسایی‌شده: {referral_count}
+- صفحات رسمی توضیح‌دهنده Referral: {referral_count}
 - کدهای تخفیف پولی در اسکن اخیر: {discount_count}
 - موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: {archived_count}
 - صفحات مرجع رسمی: {reference_count}
