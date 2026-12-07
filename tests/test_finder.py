@@ -375,6 +375,12 @@ class FinderTests(unittest.TestCase):
         self.assertIn("free trial", message)
         self.assertIn("Redeem خودکار انجام نمی‌شود", message)
 
+    def test_recent_public_pro_offer_sources_are_configured(self):
+        config = json.loads(Path("sources.json").read_text(encoding="utf-8"))
+        names = {source["name"] for source in config["sources"]}
+        self.assertIn("Reddit recent-month Windscribe Pro access search", names)
+        self.assertIn("Google News recent-week Windscribe Pro access search", names)
+
 
 if __name__ == "__main__":
     unittest.main()
