@@ -139,11 +139,11 @@ def classify(title: str, url: str, text: str) -> list[str]:
     url_low = url.lower()
     focus = (title + " " + url + " " + (text or "")[:1800]).lower()
     labels = []
-    event_in_title = any(
-        word in title_low for word in ("giveaway", "give away", "contest", "sweepstakes")
+    event_signal = any(
+        word in focus for word in ("giveaway", "give away", "contest", "sweepstakes")
     )
     pro_signal = any(word in focus for word in ("windscribe pro", "lifetime pro", "pro voucher", "free pro"))
-    if event_in_title and pro_signal:
+    if event_signal and pro_signal:
         labels.append("pro_giveaway")
     if "referafriend" in url_low or "referral" in title_low or "refer a friend" in title_low:
         labels.append("referral_reward")
