@@ -43,6 +43,8 @@ PROVIDER_ALIASES = {
     "PrivadoVPN": ("privadovpn", "privado vpn"),
     "hide.me": ("hide.me", "hideme"),
     "TunnelBear": ("tunnelbear", "tunnel bear"),
+    "NordVPN": ("nordvpn", "nord vpn"),
+    "Surfshark": ("surfshark",),
 }
 PROVIDER_PREMIUM_TERMS = {
     "Windscribe": ("windscribe pro", "lifetime pro", "pro voucher", "free pro", "pro account", "pro subscription", "pro upgrade", "upgrade to pro", "pro access", "pro membership", "pro credit", "premium windscribe", "pro for free", "get pro for free"),
@@ -50,6 +52,8 @@ PROVIDER_PREMIUM_TERMS = {
     "PrivadoVPN": ("privadovpn premium", "privado vpn premium", "privado premium", "premium plan", "premium subscription"),
     "hide.me": ("hide.me premium", "hideme premium", "premium plan", "premium subscription"),
     "TunnelBear": ("tunnelbear unlimited", "unlimited plan", "paid tunnelbear", "tunnelbear paid"),
+    "NordVPN": ("nordvpn prime", "nordvpn ultimate", "nordvpn complete", "nordvpn plus", "nordvpn premium", "premium plan"),
+    "Surfshark": ("surfshark one", "surfshark starter", "surfshark one+", "surfshark premium", "premium plan"),
 }
 GENERIC_PREMIUM_TERMS = (
     "premium account", "premium subscription", "premium plan", "paid plan",
@@ -339,6 +343,12 @@ def build_telegram_message(offer: dict) -> str:
         lines.append(f"تاریخ انتشار: {offer['published']}")
     if offer.get("expiry_date"):
         lines.append(f"تاریخ پایان: {offer['expiry_date']}")
+    if offer.get("trial_days"):
+        lines.append(f"مدت دوره آزمایشی: {offer['trial_days']} روز")
+    if offer.get("trial_requires_payment_method"):
+        lines.append("⚠️ شروع دوره به کارت بانکی یا PayPal نیاز دارد.")
+    if offer.get("trial_auto_renews"):
+        lines.append("⚠️ پس از پایان دوره، اگر لغو نشود، اشتراک به‌صورت خودکار پولی می‌شود.")
     if summary:
         lines.extend(["", summary])
     lines.extend([
@@ -815,6 +825,19 @@ def offer_from(item: dict, checked_at: str) -> dict:
         "first_seen_utc": checked_at,
         "last_checked_utc": checked_at,
         "last_seen_utc": checked_at,
+        "trial_days": (
+            int((trial_match.group(1) or trial_match.group(2)))
+            if (trial_match := re.search(r"(?i)\\b(\\d+)[ -]?day(?:s)?\\s+(?:free\\s+)?trial\\b|\\bfree trial for (\\d+) days\\b", full_text))
+            else None
+        ),
+        "trial_requires_payment_method": any(
+            term in full_text.lower()
+            for term in ("payment method", "credit card", "paypal", "payment details", "card details")
+        ),
+        "trial_auto_renews": any(
+            term in full_text.lower()
+            for term in ("automatically renew", "auto-renew", "automatically charged", "charged after the trial", "charged when the trial ends")
+        ),
         "verification_note": (
             "منبع رسمی؛ شرایط، محدودیت‌ها و اعتبار پیشنهاد را در صفحه اصلی بررسی کن."
             if trust >= 90
@@ -988,7 +1011,7 @@ def write_outputs(
     error_text = "\n".join(f"- {e}" for e in errors) or "- بدون خطا"
     readme = f"""# Multi-VPN Premium Finder 6.0
 
-پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me و TunnelBear؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
+پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me، TunnelBear، NordVPN و Surfshark؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
 **آخرین اسکن UTC:** {checked_at}
 
@@ -1053,6 +1076,8 @@ def write_outputs(
 - PrivadoVPN
 - hide.me
 - TunnelBear
+- NordVPN
+- Surfshark
 
 ### منابع عمومی
 - جست‌وجوی عمومی Reddit و انجمن‌های VPN
