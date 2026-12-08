@@ -2,7 +2,7 @@
 
 پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me، TunnelBear، NordVPN، Surfshark، CyberGhost و ExpressVPN؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
-**آخرین اسکن UTC:** 2026-12-08T11:00:14+00:00
+**آخرین اسکن UTC:** 2026-12-08T23:37:36+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، پیش‌نمایش عمومی کانال‌های Telegram و انجمن‌های عمومی را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
 
@@ -18,7 +18,7 @@
 | RobinGood VPN | [📞 Introducing secure video calls in RobinGood VPN! Recently, popular calling services have increasingly faced disruptions, slowdowns, and even blocks. To help you stay connected, w](https://t.me/robingoodvpn/53) | reference_or_other | vpn_related | needs_manual_verification | — | 82/100 | 1 |
 | Windscribe | [Best VPN Chrome Extensions: Free & Free Trial Options - Top10VPN](https://news.google.com/rss/articles/CBMiYkFVX3lxTE1NQWtsWTNvYklObGU2cG1TdWYwU2Rtd2dqbXZ4N3ExYUc0R0hWbF9PaXFmQWtHQXhYNFp2RGFldzdOZk42QThLVHRkbjlWSDN1X3N5cmlsSXFoMy1oZW11dVdB?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | NordVPN | [NordVPN Free Trial 2026: Is NordVPN Free? Every Option - Gizmodo](https://news.google.com/rss/articles/CBMiW0FVX3lxTE51eUhsWi1UZS14c2tvTG5tQUc0UHBhRFNzYW9mREoxZTgycF91ZVZ5OGc1U3R5S3ZMSFJOclB5dU5xUXd6ZzVLdlNsdDBFNHJQOTJha2ZqU29TeXM?oc=5) | free_premium_opportunity | free_premium_access | needs_manual_verification | — | 70/100 | 1 |
-| Proton VPN | [Proton VPN Black Friday deal 2026 goes live in the UK with 75% off VPN Plus - Cybernews](https://news.google.com/rss/articles/CBMilwFBVV95cUxQWWxLV3BVb1ZTdDd0aWVzMDRwRlhNVGdVQ1BOb3ZIMV9ad0lPbUkzd3k3Mmo2blVsbW1VUjRXaDY4YkRVOGZobmpOUmctTE42RW1ZMDIwQVlzZjFSaW9rRjVDNWI1ZUl3UGJ1emh3end4QTh2MU10LUQ2QUhIOTlydFc1Q1FhRnpCTm1PeUlyY05Sai1GM1Nj?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
+| Proton VPN | [Proton VPN Plus Is Still 70% Off: One Plan, $2.99, No Guesswork - Gizmodo](https://news.google.com/rss/articles/CBMikwFBVV95cUxOMzdzclc0S3FJekR0eEp0bnE5VVZBYnEwZldSQi1tTVFaZmRrZHBwei1sWkR0bHVNa0lTbUkzdEtfNWxwWFVLb1JQdFVBY2FwTkVJM2xFUEdfeVpFOC1KV09VQWNxWGxScDdOeXF0bENuQ09VY2wyTERSQXFRYjJCQkZkWVFMVjJVZmg4aUItZndTZ3c?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
 | Proton VPN | [Save 70% on Proton VPN Plus and Browse Without Fear - PCMag](https://news.google.com/rss/articles/CBMihAFBVV95cUxOcWQ1cTdCSDgyeEFmRjRkV2RTV1M0TzU4SnI5VXVZaFFhTktCUjZlblBLVFVaYUVqQlJFbjdrX01kUGJBUVJ0dXUwX1dHdUt6YU1RVlRxNGFuMm9FSWp5X0UwdG83clB4NUJyYkYyMkJET3A4NnNxSXVURmNkMVpQTXdqSEM?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [Save up to 55% with Windscribe Black Friday Deals in 2026 - Cybernews](https://news.google.com/rss/articles/CBMifEFVX3lxTE5hVTNvcGtNVEg5Q2hfMWVOWENGQ2JrSUJTN3JZQnJpbXZXNlFBN0xySlptQVRGRE5FbWpKTlZ0cFJzOHE1T0lGVDd1UDhsT1A1dGhIQm9lWi1TaGlxNk1veUNXQU1INEU3VzVmbzJGYmpLaVVHX1I1NG40MHY?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | Surfshark | [Surfshark Coupon Code 2026: Up to 89% Off and a 7-Day Free Trial - Gizmodo](https://news.google.com/rss/articles/CBMiWEFVX3lxTE5JVTRIUWhfa0wzZUZBaDFBQUlqWDl2a1BSRER5MXJUeWtEVUxOQ3Y2eUJzRXE1d21Zenlxcm9aY1NzbDdZY2tNOUk4WWhuYUhkZFJNZ0tOSEQ?oc=5) | free_premium_opportunity | free_premium_access, promo_code | needs_manual_verification | — | 70/100 | 1 |
@@ -34,7 +34,7 @@
 - فرصت‌های عمومی دسترسی رایگان Pro/Premium در اسکن اخیر: 6
 - صفحات رسمی توضیح‌دهنده Referral: 3
 - کدهای تخفیف پولی در اسکن اخیر: 2
-- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 51
+- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 53
 - صفحات مرجع رسمی: 12
 
 ## معنی وضعیت‌ها
@@ -72,7 +72,7 @@
 | X public Windscribe giveaway search | 75/100 | موفق | 0 |
 | Reddit global Windscribe Pro access search | 75/100 | موفق | 0 |
 | r/VPN Windscribe Pro access search | 75/100 | موفق | 0 |
-| Google News Windscribe Pro access search | 70/100 | موفق | 27 |
+| Google News Windscribe Pro access search | 70/100 | موفق | 28 |
 | Reddit recent-month Windscribe Pro access search | 75/100 | موفق | 0 |
 | Google News recent-week Windscribe Pro access search | 70/100 | موفق | 4 |
 | Proton VPN official plan comparison | 100/100 | موفق | 1 |
