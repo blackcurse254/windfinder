@@ -1,5 +1,5 @@
 {
-  "last_scan_utc": "2026-12-09T11:41:26+00:00",
+  "last_scan_utc": "2026-12-10T03:19:22+00:00",
   "sources": [
     {
       "name": "Windscribe official free plan",
@@ -7,7 +7,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -16,7 +16,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -25,7 +25,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -34,7 +34,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -43,7 +43,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -52,7 +52,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -61,7 +61,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -70,7 +70,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -79,7 +79,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -88,7 +88,7 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -97,7 +97,7 @@
       "trust_score": 90,
       "status": "ok",
       "items_found": 3,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -106,7 +106,7 @@
       "trust_score": 80,
       "status": "link_only",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -115,7 +115,7 @@
       "trust_score": 95,
       "status": "link_only",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -124,7 +124,7 @@
       "trust_score": 75,
       "status": "link_only",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -133,7 +133,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -142,7 +142,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -151,7 +151,7 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 29,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -160,7 +160,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -169,7 +169,7 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 3,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -178,7 +178,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -187,7 +187,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -196,7 +196,7 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 2,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -205,7 +205,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -214,7 +214,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -223,7 +223,7 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -232,7 +232,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -241,7 +241,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -250,7 +250,7 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -259,7 +259,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -268,7 +268,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -277,7 +277,7 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -286,7 +286,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -295,7 +295,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -304,7 +304,7 @@
       "trust_score": 70,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -313,7 +313,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -322,7 +322,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -330,8 +330,8 @@
       "url": "https://news.google.com/rss/search?q=Surfshark%20(free%20trial%20OR%20premium%20OR%20voucher%20OR%20coupon%20OR%20giveaway%20OR%20referral)%20when%3A7d&hl=en-US&gl=US&ceid=US:en",
       "trust_score": 70,
       "status": "ok",
-      "items_found": 2,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "items_found": 3,
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -340,7 +340,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -349,7 +349,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -358,7 +358,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -367,7 +367,7 @@
       "trust_score": 100,
       "status": "ok",
       "items_found": 1,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -376,7 +376,7 @@
       "trust_score": 75,
       "status": "ok",
       "items_found": 0,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -385,7 +385,7 @@
       "trust_score": 82,
       "status": "ok",
       "items_found": 4,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     },
     {
@@ -394,7 +394,7 @@
       "trust_score": 60,
       "status": "ok",
       "items_found": 5,
-      "last_checked_utc": "2026-12-09T11:41:26+00:00",
+      "last_checked_utc": "2026-12-10T03:19:22+00:00",
       "error": null
     }
   ]
