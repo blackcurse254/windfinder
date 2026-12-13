@@ -2,7 +2,7 @@
 
 پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me، TunnelBear، NordVPN، Surfshark، CyberGhost و ExpressVPN؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
-**آخرین اسکن UTC:** 2026-12-12T09:44:49+00:00
+**آخرین اسکن UTC:** 2026-12-13T04:40:31+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، پیش‌نمایش عمومی کانال‌های Telegram و انجمن‌های عمومی را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
 
@@ -17,6 +17,7 @@
 | Windscribe | [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes) | paid_discount_code | free_pro_access, paid_discount, pro_giveaway, promo_code | needs_manual_verification | BEEPBOOP | 100/100 | 1 |
 | RobinGood VPN | [📞 Introducing secure video calls in RobinGood VPN! Recently, popular calling services have increasingly faced disruptions, slowdowns, and even blocks. To help you stay connected, w](https://t.me/robingoodvpn/53) | reference_or_other | vpn_related | needs_manual_verification | — | 82/100 | 1 |
 | Windscribe | [Best VPN Chrome Extensions: Free & Free Trial Options - Top10VPN](https://news.google.com/rss/articles/CBMiYkFVX3lxTE1NQWtsWTNvYklObGU2cG1TdWYwU2Rtd2dqbXZ4N3ExYUc0R0hWbF9PaXFmQWtHQXhYNFp2RGFldzdOZk42QThLVHRkbjlWSDN1X3N5cmlsSXFoMy1oZW11dVdB?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
+| NordVPN | [Best VPN deal: Free $20 Amazon gift card with NordVPN - Mashable](https://news.google.com/rss/articles/CBMidEFVX3lxTFBzaWtDbGpwTkpXb0pqY2toamkzNDZNVGVDNUVYZ2hoUG9SaWxXOWR3RW9tQXZ4V0pDVlNIblRPR1BJeG45dGlBMlMxaktUMXpiUGZLWTE3Q0N6N0xMNzV3WWJpUXNHT0M3dmVUeERPRVF1cTI3?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [FastestVPN vs PrivadoVPN vs Windscribe: which cheap VPN should you buy this Black Friday? - TechRadar](https://news.google.com/rss/articles/CBMisgFBVV95cUxOMW94N2doUkZXZTNUS0FyMFhfSFRnTkF6bERTdWNIVDBzMHhLaGxuM29ld0pyUlRRQlF3WWJCczFZNjgxbXZNcndVU1pxMWFVRmt5cnVvV0REOGltdUdTRXhkcWxyR0pZWHJJR0F0NUJrYkJjeGhLUU11Sy11RW9Ya1ZVWHZvdXJUMFFNMXJJdEkxSThCR3Ztb3VBR2M4RkRZbjZtY2VHZjZ1Mkd3Q1FMR1F3?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | NordVPN | [NordVPN vs Surfshark: Premium VPN comparison for 2026 - Cybernews](https://news.google.com/rss/articles/CBMiYkFVX3lxTE12X0ZteXh6ME5CTUJKdHR6OWdiMTFKYTJCa0dsc2NhbVIxcFNLVlU5RHdJNVVFbmk5RS13cDFvRUltTlhOanpBYmZBd0hvRm5FTzdyZWtHMFg3MzhGSks5MXRR?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
 | Surfshark | [NordVPN vs Surfshark: Premium VPN comparison for 2026 - Cybernews](https://news.google.com/rss/articles/CBMiYkFVX3lxTE12X0ZteXh6ME5CTUJKdHR6OWdiMTFKYTJCa0dsc2NhbVIxcFNLVlU5RHdJNVVFbmk5RS13cDFvRUltTlhOanpBYmZBd0hvRm5FTzdyZWtHMFg3MzhGSks5MXRR?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
@@ -86,7 +87,7 @@
 | Google News TunnelBear premium offer search | 70/100 | موفق | 0 |
 | NordVPN official 7-day free trial terms | 100/100 | موفق | 1 |
 | Reddit NordVPN free premium trial and promo search | 75/100 | موفق | 0 |
-| Google News NordVPN free premium trial and promo search | 70/100 | موفق | 1 |
+| Google News NordVPN free premium trial and promo search | 70/100 | موفق | 2 |
 | Surfshark official 7-day free trial terms | 100/100 | موفق | 1 |
 | Reddit Surfshark free premium trial and promo search | 75/100 | موفق | 0 |
 | Google News Surfshark free premium trial and promo search | 70/100 | موفق | 1 |
