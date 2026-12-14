@@ -2,7 +2,7 @@
 
 پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me، TunnelBear، NordVPN، Surfshark، CyberGhost و ExpressVPN؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
-**آخرین اسکن UTC:** 2026-12-13T21:55:59+00:00
+**آخرین اسکن UTC:** 2026-12-14T14:29:35+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، پیش‌نمایش عمومی کانال‌های Telegram و انجمن‌های عمومی را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
 
@@ -21,7 +21,6 @@
 | NordVPN | [NordVPN vs Surfshark: Premium VPN comparison for 2026 - Cybernews](https://news.google.com/rss/articles/CBMiYkFVX3lxTE12X0ZteXh6ME5CTUJKdHR6OWdiMTFKYTJCa0dsc2NhbVIxcFNLVlU5RHdJNVVFbmk5RS13cDFvRUltTlhOanpBYmZBd0hvRm5FTzdyZWtHMFg3MzhGSks5MXRR?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
 | Surfshark | [NordVPN vs Surfshark: Premium VPN comparison for 2026 - Cybernews](https://news.google.com/rss/articles/CBMiYkFVX3lxTE12X0ZteXh6ME5CTUJKdHR6OWdiMTFKYTJCa0dsc2NhbVIxcFNLVlU5RHdJNVVFbmk5RS13cDFvRUltTlhOanpBYmZBd0hvRm5FTzdyZWtHMFg3MzhGSks5MXRR?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
 | Proton VPN | [Proton VPN Plus Is Still 70% Off: One Plan, $2.99, No Guesswork - Gizmodo](https://news.google.com/rss/articles/CBMikwFBVV95cUxOMzdzclc0S3FJekR0eEp0bnE5VVZBYnEwZldSQi1tTVFaZmRrZHBwei1sWkR0bHVNa0lTbUkzdEtfNWxwWFVLb1JQdFVBY2FwTkVJM2xFUEdfeVpFOC1KV09VQWNxWGxScDdOeXF0bENuQ09VY2wyTERSQXFRYjJCQkZkWVFMVjJVZmg4aUItZndTZ3c?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
-| Proton VPN | [Save 70% on Proton VPN Plus and Browse Without Fear - PCMag](https://news.google.com/rss/articles/CBMihAFBVV95cUxOcWQ1cTdCSDgyeEFmRjRkV2RTV1M0TzU4SnI5VXVZaFFhTktCUjZlblBLVFVaYUVqQlJFbjdrX01kUGJBUVJ0dXUwX1dHdUt6YU1RVlRxNGFuMm9FSWp5X0UwdG83clB4NUJyYkYyMkJET3A4NnNxSXVURmNkMVpQTXdqSEM?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [Save up to 55% with Windscribe Black Friday Deals in 2026 - Cybernews](https://news.google.com/rss/articles/CBMifEFVX3lxTE5hVTNvcGtNVEg5Q2hfMWVOWENGQ2JrSUJTN3JZQnJpbXZXNlFBN0xySlptQVRGRE5FbWpKTlZ0cFJzOHE1T0lGVDd1UDhsT1A1dGhIQm9lWi1TaGlxNk1veUNXQU1INEU3VzVmbzJGYmpLaVVHX1I1NG40MHY?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [Windscribe CEO tells Canadian Senate he will move the VPN abroad unless Bill C-22 changes - Yahoo](https://news.google.com/rss/articles/CBMinAFBVV95cUxNdnVJdTdoc0MyYzJLNFBVY3NTemR3ZE9PYzhsUEFyNVR1NFJvWWllSDFhWVd0a2FwdTdtUU5rZHRnU25Id1h4bXNMS1FvMVFkeWNoNV9SRmlKZGZiZmZmdjFfWV92MEMtTGNRWmc1X1BQMmx1TnZ2Y0FLc1VENkZDOUxzZ3Z2N2FnMlEyakZFR1p5RmJIbmU0UDQzWnA?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [Windscribe VPN Review 2026: Testing Results - Security.org](https://news.google.com/rss/articles/CBMiW0FVX3lxTE1nSzV4UE9vMG9PVjYzcFF2YVJZb3BDT0IyeHhpLTZGZnZOalBWRXV6YlNxSDVoTHVpaVRwNFY3c1hrUVhfd2g2dDFiMU10YmNRSkt1STF3X29kdWs?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 2 |
@@ -31,7 +30,7 @@
 - فرصت‌های عمومی دسترسی رایگان Pro/Premium در اسکن اخیر: 4
 - صفحات رسمی توضیح‌دهنده Referral: 3
 - کدهای تخفیف پولی در اسکن اخیر: 1
-- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 65
+- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 67
 - صفحات مرجع رسمی: 12
 
 ## معنی وضعیت‌ها
@@ -74,7 +73,7 @@
 | Google News recent-week Windscribe Pro access search | 70/100 | موفق | 0 |
 | Proton VPN official plan comparison | 100/100 | موفق | 1 |
 | Reddit Proton VPN premium offer search | 75/100 | موفق | 0 |
-| Google News Proton VPN premium offer search | 70/100 | موفق | 2 |
+| Google News Proton VPN premium offer search | 70/100 | موفق | 1 |
 | PrivadoVPN official plan comparison | 100/100 | موفق | 1 |
 | Reddit PrivadoVPN premium offer search | 75/100 | موفق | 0 |
 | Google News PrivadoVPN premium offer search | 70/100 | موفق | 0 |
