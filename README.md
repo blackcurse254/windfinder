@@ -2,7 +2,7 @@
 
 پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me، TunnelBear، NordVPN، Surfshark، CyberGhost و ExpressVPN؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
-**آخرین اسکن UTC:** 2026-12-14T14:29:35+00:00
+**آخرین اسکن UTC:** 2026-12-15T14:09:20+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، پیش‌نمایش عمومی کانال‌های Telegram و انجمن‌های عمومی را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
 
@@ -14,13 +14,13 @@
 | Surfshark | [Does Surfshark offer a free trial? – Surfshark Customer Support](https://support.surfshark.com/hc/en-us/articles/360026123554-Does-Surfshark-offer-a-free-trial) | free_premium_opportunity | free_premium_access | needs_manual_verification | — | 100/100 | 1 |
 | ExpressVPN | [ExpressVPN Features: Privacy, Performance & Support](https://www.expressvpn.com/features) | free_premium_opportunity | free_premium_access | needs_manual_verification | — | 100/100 | 1 |
 | CyberGhost | [VPN Free Trial / No Credit Card, No Hidden Fees / CyberGhost VPN](https://www.cyberghostvpn.com/vpn-free-trial) | free_premium_opportunity | free_premium_access | needs_manual_verification | — | 100/100 | 1 |
-| Windscribe | [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes) | paid_discount_code | free_pro_access, paid_discount, pro_giveaway, promo_code | needs_manual_verification | BEEPBOOP | 100/100 | 1 |
+| Windscribe | [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes) | paid_discount_code | pro_giveaway, free_pro_access, promo_code, paid_discount | needs_manual_verification | — | 100/100 | 1 |
 | RobinGood VPN | [📞 Introducing secure video calls in RobinGood VPN! Recently, popular calling services have increasingly faced disruptions, slowdowns, and even blocks. To help you stay connected, w](https://t.me/robingoodvpn/53) | reference_or_other | vpn_related | needs_manual_verification | — | 82/100 | 1 |
 | Windscribe | [Best VPN Chrome Extensions: Free & Free Trial Options - Top10VPN](https://news.google.com/rss/articles/CBMiYkFVX3lxTE1NQWtsWTNvYklObGU2cG1TdWYwU2Rtd2dqbXZ4N3ExYUc0R0hWbF9PaXFmQWtHQXhYNFp2RGFldzdOZk42QThLVHRkbjlWSDN1X3N5cmlsSXFoMy1oZW11dVdB?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [FastestVPN vs PrivadoVPN vs Windscribe: which cheap VPN should you buy this Black Friday? - TechRadar](https://news.google.com/rss/articles/CBMisgFBVV95cUxOMW94N2doUkZXZTNUS0FyMFhfSFRnTkF6bERTdWNIVDBzMHhLaGxuM29ld0pyUlRRQlF3WWJCczFZNjgxbXZNcndVU1pxMWFVRmt5cnVvV0REOGltdUdTRXhkcWxyR0pZWHJJR0F0NUJrYkJjeGhLUU11Sy11RW9Ya1ZVWHZvdXJUMFFNMXJJdEkxSThCR3Ztb3VBR2M4RkRZbjZtY2VHZjZ1Mkd3Q1FMR1F3?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
-| NordVPN | [NordVPN vs Surfshark: Premium VPN comparison for 2026 - Cybernews](https://news.google.com/rss/articles/CBMiYkFVX3lxTE12X0ZteXh6ME5CTUJKdHR6OWdiMTFKYTJCa0dsc2NhbVIxcFNLVlU5RHdJNVVFbmk5RS13cDFvRUltTlhOanpBYmZBd0hvRm5FTzdyZWtHMFg3MzhGSks5MXRR?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
-| Surfshark | [NordVPN vs Surfshark: Premium VPN comparison for 2026 - Cybernews](https://news.google.com/rss/articles/CBMiYkFVX3lxTE12X0ZteXh6ME5CTUJKdHR6OWdiMTFKYTJCa0dsc2NhbVIxcFNLVlU5RHdJNVVFbmk5RS13cDFvRUltTlhOanpBYmZBd0hvRm5FTzdyZWtHMFg3MzhGSks5MXRR?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
+| Proton VPN | [Proton VPN Plus is 70% off with this holiday deal - ZDNET](https://news.google.com/rss/articles/CBMiggFBVV95cUxNbjJJZUtDcXJTemhWcnNTV0hYTWlBcjl4d2FCS3RGTXFuLVFOY2Vtb21waXJzcWVaYkdZNm1xR1pUcVVqVjE3ak4zQmVEalh2dUxraU1hZGltdVd5LVNyajhWNjVRb29qOVd3TmM1UUVHd3FMa2Z2R2VIanBQQUk5Qnl3?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
 | Proton VPN | [Proton VPN Plus Is Still 70% Off: One Plan, $2.99, No Guesswork - Gizmodo](https://news.google.com/rss/articles/CBMikwFBVV95cUxOMzdzclc0S3FJekR0eEp0bnE5VVZBYnEwZldSQi1tTVFaZmRrZHBwei1sWkR0bHVNa0lTbUkzdEtfNWxwWFVLb1JQdFVBY2FwTkVJM2xFUEdfeVpFOC1KV09VQWNxWGxScDdOeXF0bENuQ09VY2wyTERSQXFRYjJCQkZkWVFMVjJVZmg4aUItZndTZ3c?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
+| Proton VPN | [Save 75% on Proton VPN Plus and Browse Without Fear - PCMag](https://news.google.com/rss/articles/CBMihAFBVV95cUxOTEplazIyUmhXWWQzTG82OGpkbUg1N0RqYXRVdHEtZ2Uxa1BVUUNKREhFR3Bld2wyUlhvVHN3QzZPUWtNRkVnMEd2MExDRFhqRlRwRlhHaDk2NDB5T0ZQakFqdDJheGJDdGtwZlM0cUlqOGxxeTBwX2k1OWRYYWh0emg4U0M?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [Save up to 55% with Windscribe Black Friday Deals in 2026 - Cybernews](https://news.google.com/rss/articles/CBMifEFVX3lxTE5hVTNvcGtNVEg5Q2hfMWVOWENGQ2JrSUJTN3JZQnJpbXZXNlFBN0xySlptQVRGRE5FbWpKTlZ0cFJzOHE1T0lGVDd1UDhsT1A1dGhIQm9lWi1TaGlxNk1veUNXQU1INEU3VzVmbzJGYmpLaVVHX1I1NG40MHY?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [Windscribe CEO tells Canadian Senate he will move the VPN abroad unless Bill C-22 changes - Yahoo](https://news.google.com/rss/articles/CBMinAFBVV95cUxNdnVJdTdoc0MyYzJLNFBVY3NTemR3ZE9PYzhsUEFyNVR1NFJvWWllSDFhWVd0a2FwdTdtUU5rZHRnU25Id1h4bXNMS1FvMVFkeWNoNV9SRmlKZGZiZmZmdjFfWV92MEMtTGNRWmc1X1BQMmx1TnZ2Y0FLc1VENkZDOUxzZ3Z2N2FnMlEyakZFR1p5RmJIbmU0UDQzWnA?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [Windscribe VPN Review 2026: Testing Results - Security.org](https://news.google.com/rss/articles/CBMiW0FVX3lxTE1nSzV4UE9vMG9PVjYzcFF2YVJZb3BDT0IyeHhpLTZGZnZOalBWRXV6YlNxSDVoTHVpaVRwNFY3c1hrUVhfd2g2dDFiMU10YmNRSkt1STF3X29kdWs?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 2 |
@@ -30,7 +30,7 @@
 - فرصت‌های عمومی دسترسی رایگان Pro/Premium در اسکن اخیر: 4
 - صفحات رسمی توضیح‌دهنده Referral: 3
 - کدهای تخفیف پولی در اسکن اخیر: 1
-- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 67
+- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 71
 - صفحات مرجع رسمی: 12
 
 ## معنی وضعیت‌ها
@@ -68,12 +68,12 @@
 | X public Windscribe giveaway search | 75/100 | موفق | 0 |
 | Reddit global Windscribe Pro access search | 75/100 | موفق | 0 |
 | r/VPN Windscribe Pro access search | 75/100 | موفق | 0 |
-| Google News Windscribe Pro access search | 70/100 | موفق | 33 |
+| Google News Windscribe Pro access search | 70/100 | موفق | 34 |
 | Reddit recent-month Windscribe Pro access search | 75/100 | موفق | 0 |
 | Google News recent-week Windscribe Pro access search | 70/100 | موفق | 0 |
 | Proton VPN official plan comparison | 100/100 | موفق | 1 |
 | Reddit Proton VPN premium offer search | 75/100 | موفق | 0 |
-| Google News Proton VPN premium offer search | 70/100 | موفق | 1 |
+| Google News Proton VPN premium offer search | 70/100 | موفق | 3 |
 | PrivadoVPN official plan comparison | 100/100 | موفق | 1 |
 | Reddit PrivadoVPN premium offer search | 75/100 | موفق | 0 |
 | Google News PrivadoVPN premium offer search | 70/100 | موفق | 0 |
@@ -85,10 +85,10 @@
 | Google News TunnelBear premium offer search | 70/100 | موفق | 0 |
 | NordVPN official 7-day free trial terms | 100/100 | موفق | 1 |
 | Reddit NordVPN free premium trial and promo search | 75/100 | موفق | 0 |
-| Google News NordVPN free premium trial and promo search | 70/100 | موفق | 1 |
+| Google News NordVPN free premium trial and promo search | 70/100 | موفق | 0 |
 | Surfshark official 7-day free trial terms | 100/100 | موفق | 1 |
 | Reddit Surfshark free premium trial and promo search | 75/100 | موفق | 0 |
-| Google News Surfshark free premium trial and promo search | 70/100 | موفق | 1 |
+| Google News Surfshark free premium trial and promo search | 70/100 | موفق | 0 |
 | CyberGhost official free trial options | 100/100 | موفق | 1 |
 | CyberGhost official money-back guarantee reference | 100/100 | موفق | 1 |
 | ExpressVPN official free trial details | 100/100 | موفق | 1 |
