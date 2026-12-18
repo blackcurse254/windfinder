@@ -2,7 +2,7 @@
 
 پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me، TunnelBear، NordVPN، Surfshark، CyberGhost و ExpressVPN؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
-**آخرین اسکن UTC:** 2026-12-17T22:14:35+00:00
+**آخرین اسکن UTC:** 2026-12-18T05:37:25+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، پیش‌نمایش عمومی کانال‌های Telegram و انجمن‌های عمومی را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
 
@@ -16,27 +16,12 @@
 | CyberGhost | [VPN Free Trial / No Credit Card, No Hidden Fees / CyberGhost VPN](https://www.cyberghostvpn.com/vpn-free-trial) | free_premium_opportunity | free_premium_access | needs_manual_verification | — | 100/100 | 1 |
 | Windscribe | [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes) | paid_discount_code | free_pro_access, paid_discount, pro_giveaway, promo_code | needs_manual_verification | — | 100/100 | 1 |
 | RobinGood VPN | [📞 Introducing secure video calls in RobinGood VPN! Recently, popular calling services have increasingly faced disruptions, slowdowns, and even blocks. To help you stay connected, w](https://t.me/robingoodvpn/53) | reference_or_other | vpn_related | needs_manual_verification | — | 82/100 | 1 |
-| Windscribe | ['We are leaving Canada' — Windscribe to relocate to protect users' privacy after Bill C-22 becomes law - TechRadar](https://news.google.com/rss/articles/CBMi4gFBVV95cUxPOC1qS2tiU2FCelRkdzRfdFhEdzJILURGcUtjaXV3TVdsZUtTejEyc25HaFdXano0Z3N5M2pScW1Nek9JYW15cVFuenIyVVphaHBJbEZqemJ5QTY3dUdmTFRYY2pTYXhSaVVxblI4TDlVdlJISjNOczNRQnV0ZGp0aG5aczVKLWRPMzNPUWtKRmlxcGJtNWkxU2VVMkt0VzNxRFlPNV9iTVdrTlgxMzZBek9oc3c0eDhvRmZoVlpYN3JrRjBpYmFTZ3RSclpaSER4ZXA3M2FsSFhVNmJjVXBKai13?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
-| NordVPN | [Best VPN deal: Free $20 Amazon gift card with NordVPN - Mashable](https://news.google.com/rss/articles/CBMidEFVX3lxTFBzaWtDbGpwTkpXb0pqY2toamkzNDZNVGVDNUVYZ2hoUG9SaWxXOWR3RW9tQXZ4V0pDVlNIblRPR1BJeG45dGlBMlMxaktUMXpiUGZLWTE3Q0N6N0xMNzV3WWJpUXNHT0M3dmVUeERPRVF1cTI3?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
-| Windscribe | [Canada enacts lawful access law as VPN maker Windscribe moves abroad - MLQ.ai](https://news.google.com/rss/articles/CBMitgFBVV95cUxNZjRFazVZOGpPaWpCakp2Y1dZZmYxbHJSNExUX0dpRFFfM0llUlR0bm9Id1h4am1UV2J6NmVwSjJoMGZjR0l1cHlLVlhNdlk2T0tJSVliT2hKdlBnemxETkEtbkR4S0tQbHpBYjJxakN5eXRDTzJrN0JVTVI4bEJqU2FLNk1rMGVDVzhSZFkwbmQxd2ctWVl6ZVpxdmFTWVNLU3hucmx6VlNPQzVjYW9oRHAyelZldw?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
-| Windscribe | [Canadian VPN company Windscribe to leave Canada over Bill C-22 - MobileSyrup](https://news.google.com/rss/articles/CBMihgFBVV95cUxOeTg2UWNqNzJPbzUwbUlGakc1VG1KcmU1X0llS2pCb0FnOG45ME9MaXo4a1Z5ODg1dlkxeWtZNWgyTTV2OVljZTU1cXh5MFJnbm96RnNETTJHQlJXNzZHeDZweUV4N2Q3T29WNGJEWUJMbzJlZGhjNW8tNXplWHc4QWVmdWtodw?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
-| Windscribe | [FastestVPN vs PrivadoVPN vs Windscribe: which cheap VPN should you buy this Black Friday? - TechRadar](https://news.google.com/rss/articles/CBMisgFBVV95cUxOMW94N2doUkZXZTNUS0FyMFhfSFRnTkF6bERTdWNIVDBzMHhLaGxuM29ld0pyUlRRQlF3WWJCczFZNjgxbXZNcndVU1pxMWFVRmt5cnVvV0REOGltdUdTRXhkcWxyR0pZWHJJR0F0NUJrYkJjeGhLUU11Sy11RW9Ya1ZVWHZvdXJUMFFNMXJJdEkxSThCR3Ztb3VBR2M4RkRZbjZtY2VHZjZ1Mkd3Q1FMR1F3?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
-| Proton VPN | [Proton Christmas holiday deals 2026: save 70% on Proton VPN Plus and 50% on Proton Pass this winter - Cybernews](https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQUp3TjBSZnBUMTVQZWxJaklsaWZvM0x6MG1XbHM5SzdzR2R2TUNIZDJJNC02Rkd1bnpZclp4TmU5djVIWHJlamZ4N2liMFhzQ2ZRQ2p1QTdscklrdTJUbUMwOVhadWVkWHpvS25sQ3VjSTNjZUhVeEtKcjNJMnRWbGFnVmpoR3J2V2l2aVg5TU9PZlA4ODQzLW0wOFYwSWJhZUdkN3JCQXg2MmdkenRhM1hDbEdxd0xBNlZkcmNTTGxiQQ?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
-| Proton VPN | [Proton VPN Plus is 70% off with this holiday deal - ZDNET](https://news.google.com/rss/articles/CBMiggFBVV95cUxNbjJJZUtDcXJTemhWcnNTV0hYTWlBcjl4d2FCS3RGTXFuLVFOY2Vtb21waXJzcWVaYkdZNm1xR1pUcVVqVjE3ak4zQmVEalh2dUxraU1hZGltdVd5LVNyajhWNjVRb29qOVd3TmM1UUVHd3FMa2Z2R2VIanBQQUk5Qnl3?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
-| Proton VPN | [Save 75% on Proton VPN Plus and Browse Without Fear - PCMag](https://news.google.com/rss/articles/CBMihAFBVV95cUxOTEplazIyUmhXWWQzTG82OGpkbUg1N0RqYXRVdHEtZ2Uxa1BVUUNKREhFR3Bld2wyUlhvVHN3QzZPUWtNRkVnMEd2MExDRFhqRlRwRlhHaDk2NDB5T0ZQakFqdDJheGJDdGtwZlM0cUlqOGxxeTBwX2k1OWRYYWh0emg4U0M?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
-| Windscribe | [Save up to 55% with Windscribe Black Friday Deals in 2026 - Cybernews](https://news.google.com/rss/articles/CBMifEFVX3lxTE5hVTNvcGtNVEg5Q2hfMWVOWENGQ2JrSUJTN3JZQnJpbXZXNlFBN0xySlptQVRGRE5FbWpKTlZ0cFJzOHE1T0lGVDd1UDhsT1A1dGhIQm9lWi1TaGlxNk1veUNXQU1INEU3VzVmbzJGYmpLaVVHX1I1NG40MHY?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
-| Windscribe | [VPN company Windscribe announces exiting Canada; chosen to move headquarters out of the country after Can - The Times of India](https://news.google.com/rss/articles/CBMizAJBVV95cUxPa3ZHd05WUmM3Sm1MdkZadEJsWnJJMzVJWXJPQjdRc0kwWFdDN1ZVLXZCYTRqQ1hWOU5iQzU2OFV4X21STmQ3NTZEem53a1EwSnBUV1Z0UlREM1d0QTVFczc0MmNKeUR0cFoyMnZmQ096eEIyUmQwWEdleVZVVmtQSlMza3dZUWxBSHowT1NPQXMwTFlCNURtTVc1N2NHZTVESzJhX0xKRFh1UE9Zb0M2aVhGckhmWUc2THpJcEN3RGszdmdpUWZ0WW1KRjdBaHBCWUhuWXQ0WDFOOTl4SzFtbWE2bTllV3dtQ18tcDk4ZkhTZHppVkxpYllwN1RIMUpHOURCR2VVQ0YxYWZ3d09jaE04Mld2QUJkT2owQ0w4UU1BYnMwY0ZDQ2d6MXhmZTZYaFBZWWtwV1d1ZGFFbVhKNVRVbVB1b0VXekFtc9IB0gJBVV95cUxNdWxOZVJBYXhJZkQtNkhjUWxIRkxUVmlkTHIwdjh5TEE2T2luenV2Z1BqbGFsYVBxcURVQTN1TkQwcnNFVUU2QU93Q1MzZFdMWXdDM2tJMUxrYTJWbXZqQTN1RTZmbmZLRHhIU1doT3hKYkx5TjNpd0hjTXZmMFNIN3N0bGhWZGhnVGVaR1BHSUM3SFMyRWEyaHd2NWhUREJNblVJUVFZTEpvQi1ONHhoWENsVkRFeDlXdWFOeWkyYURxcVFSbkhTaGpTbmRuczBXSlBCeDBzeXplR2xfNmV0TTNYZENRdlFTRm9NUkNQOUxPUlBKaEsxcEN5WGhqOXhKSXNOTUFrSmNaX0FSeDdudC1sWHAxSWtZMjBHeGQ0T1JIMUpXNFhnQjV0QXBxLVZrV0k0endrTlFOZUNMa2RCRldod2ltZlhaaWl2QkZadERSZw?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 2 |
-| Windscribe | [Windscribe CEO tells Canadian Senate he will move the VPN abroad unless Bill C-22 changes - Yahoo](https://news.google.com/rss/articles/CBMinAFBVV95cUxNdnVJdTdoc0MyYzJLNFBVY3NTemR3ZE9PYzhsUEFyNVR1NFJvWWllSDFhWVd0a2FwdTdtUU5rZHRnU25Id1h4bXNMS1FvMVFkeWNoNV9SRmlKZGZiZmZmdjFfWV92MEMtTGNRWmc1X1BQMmx1TnZ2Y0FLc1VENkZDOUxzZ3Z2N2FnMlEyakZFR1p5RmJIbmU0UDQzWnA?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
-| Windscribe | [Windscribe Review 2026: Is It Safe and Worth It? - Gizmodo](https://news.google.com/rss/articles/CBMiUEFVX3lxTE91ZWFRbFFRUW9mdnFENWhzbUJlWGRWOER5V0pzMlVRUzk2dThGby1PNjh6Rml0SkhmYzFiQXlySVVGTENGY3ZiTDhxMFZocVN5?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 2 |
-| Windscribe | [Windscribe VPN Review: An Exceptional VPN Built on Trust - PCMag](https://news.google.com/rss/articles/CBMiV0FVX3lxTE5EWGlPdUNLWEstQUE3MGJxTUR0cGRTQ24tN0N4Vk5BdDBFYkNpclhzRHVuYUVhd0ZZWkhoYWpNeFNnRUhVc3loVlpxci1wbldhOWVqeFBtcw?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
-| Proton VPN | [You Can Get Proton VPN Plus for 70% Off With This Year-End Deal - Lifehacker](https://news.google.com/rss/articles/CBMic0FVX3lxTFB3cHRGZmx6ZEEyeGd4WnJrbl81ald5VmdybmFWM2lfa1ZFWm5idklkOGQ2bjNSLUV3MGdHU2V2WTlJaXdZLWpSTE93QzRwU1oycVhlT3hKMkxYejNRZ015MlIxRTBqM1Y2cXN5YXhpb28zZDg?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
-| Proton VPN | [You Can Get Two Years of Proton VPN Plus for 70% Off Right Now - Lifehacker](https://news.google.com/rss/articles/CBMihwFBVV95cUxNQndFdG44TkxLMGpwczB2TnQ2SkVYVUl4WWtiS2ZKMUEwZFNlX1R0aTZBTFJEYmhQZzhYLWNKV29TLVoxWkJmRjViMFpkUkNhZXZieUwzYktTeUhVWlpVVVdzejlLRDQxak45dFQ3OS00RHpsX2hwaVhMS21heFZnUTYwN0VwZE0?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
 
 ## خلاصه پایگاه داده
 - فرصت‌های عمومی دسترسی رایگان Pro/Premium در اسکن اخیر: 4
 - صفحات رسمی توضیح‌دهنده Referral: 3
 - کدهای تخفیف پولی در اسکن اخیر: 1
-- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 75
+- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 90
 - صفحات مرجع رسمی: 12
 
 ## معنی وضعیت‌ها
@@ -74,12 +59,12 @@
 | X public Windscribe giveaway search | 75/100 | موفق | 0 |
 | Reddit global Windscribe Pro access search | 75/100 | موفق | 0 |
 | r/VPN Windscribe Pro access search | 75/100 | موفق | 0 |
-| Google News Windscribe Pro access search | 70/100 | موفق | 38 |
+| Google News Windscribe Pro access search | 70/100 | موفق | 0 |
 | Reddit recent-month Windscribe Pro access search | 75/100 | موفق | 0 |
-| Google News recent-week Windscribe Pro access search | 70/100 | موفق | 4 |
+| Google News recent-week Windscribe Pro access search | 70/100 | موفق | 0 |
 | Proton VPN official plan comparison | 100/100 | موفق | 1 |
 | Reddit Proton VPN premium offer search | 75/100 | موفق | 0 |
-| Google News Proton VPN premium offer search | 70/100 | موفق | 5 |
+| Google News Proton VPN premium offer search | 70/100 | موفق | 0 |
 | PrivadoVPN official plan comparison | 100/100 | موفق | 1 |
 | Reddit PrivadoVPN premium offer search | 75/100 | موفق | 0 |
 | Google News PrivadoVPN premium offer search | 70/100 | موفق | 0 |
@@ -91,7 +76,7 @@
 | Google News TunnelBear premium offer search | 70/100 | موفق | 0 |
 | NordVPN official 7-day free trial terms | 100/100 | موفق | 1 |
 | Reddit NordVPN free premium trial and promo search | 75/100 | موفق | 0 |
-| Google News NordVPN free premium trial and promo search | 70/100 | موفق | 1 |
+| Google News NordVPN free premium trial and promo search | 70/100 | موفق | 0 |
 | Surfshark official 7-day free trial terms | 100/100 | موفق | 1 |
 | Reddit Surfshark free premium trial and promo search | 75/100 | موفق | 0 |
 | Google News Surfshark free premium trial and promo search | 70/100 | موفق | 0 |
