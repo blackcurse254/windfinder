@@ -2,7 +2,7 @@
 
 پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me، TunnelBear، NordVPN، Surfshark، CyberGhost و ExpressVPN؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
-**آخرین اسکن UTC:** 2026-12-23T06:14:48+00:00
+**آخرین اسکن UTC:** 2026-12-23T14:04:30+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، پیش‌نمایش عمومی کانال‌های Telegram و انجمن‌های عمومی را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
 
@@ -26,6 +26,7 @@
 | Windscribe | [Windscribe CEO tells Canadian Senate he will move the VPN abroad unless Bill C-22 changes - Yahoo](https://news.google.com/rss/articles/CBMinAFBVV95cUxNdnVJdTdoc0MyYzJLNFBVY3NTemR3ZE9PYzhsUEFyNVR1NFJvWWllSDFhWVd0a2FwdTdtUU5rZHRnU25Id1h4bXNMS1FvMVFkeWNoNV9SRmlKZGZiZmZmdjFfWV92MEMtTGNRWmc1X1BQMmx1TnZ2Y0FLc1VENkZDOUxzZ3Z2N2FnMlEyakZFR1p5RmJIbmU0UDQzWnA?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [Windscribe Mocks Canada’s Spy Law With a Fake Chat App - iPhone in Canada](https://news.google.com/rss/articles/CBMijAFBVV95cUxOeGhuRm5jb3dVT1lOMUp4UWFHeEJxVFZTSi1UNS1Wc1ZCdGdfZzdnMF9uMXRud1hWbVR0T0lDa0I5aWdjclRpLTVjeVk0QURYbFFraUwxV3VhVlI5NDlpXzYxd3J3Tk9wSUhWWENEUUNoX3BiVEpoS3l1aTllSkZvR2YyLV9oMVdpa2NqZA?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [Windscribe mocks feds with ‘compliant’ messaging app ElbowsApp - MobileSyrup](https://news.google.com/rss/articles/CBMinAFBVV95cUxORXRXT1FQZHpUcFlyeVRqOXR3Rm9tbUxKbTA1cHduNW9YZTdqdTVWUlhqeGJsT0ZuWW1Hc0dUU3M0U3ZBNXQxa0Y5NVhnNkdMRlZMX2QzdU1TakFYUHk4UnZyUGRkejNyTXBFN0xmRWhFSkdzYXM1WnM3al9XLXBtcVFEeVVxVjk0dVNwWVllSGJPQUFqUkc2WEpjd0o?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
+| Windscribe | [Windscribe Review 2026: Is It Safe and Worth It? - Gizmodo](https://news.google.com/rss/articles/CBMiUEFVX3lxTE91ZWFRbFFRUW9mdnFENWhzbUJlWGRWOER5V0pzMlVRUzk2dThGby1PNjh6Rml0SkhmYzFiQXlySVVGTENGY3ZiTDhxMFZocVN5?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 2 |
 | Windscribe | [Windscribe VPN Review: An Exceptional VPN Built on Trust - PCMag](https://news.google.com/rss/articles/CBMiV0FVX3lxTE5EWGlPdUNLWEstQUE3MGJxTUR0cGRTQ24tN0N4Vk5BdDBFYkNpclhzRHVuYUVhd0ZZWkhoYWpNeFNnRUhVc3loVlpxci1wbldhOWVqeFBtcw?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | Proton VPN | [You Can Get Proton VPN Plus for 70% Off With This Year-End Deal - Lifehacker](https://news.google.com/rss/articles/CBMic0FVX3lxTFB3cHRGZmx6ZEEyeGd4WnJrbl81ald5VmdybmFWM2lfa1ZFWm5idklkOGQ2bjNSLUV3MGdHU2V2WTlJaXdZLWpSTE93QzRwU1oycVhlT3hKMkxYejNRZ015MlIxRTBqM1Y2cXN5YXhpb28zZDg?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
 | Proton VPN | [You Can Get Two Years of Proton VPN Plus for 70% Off Right Now - Lifehacker](https://news.google.com/rss/articles/CBMihwFBVV95cUxNQndFdG44TkxLMGpwczB2TnQ2SkVYVUl4WWtiS2ZKMUEwZFNlX1R0aTZBTFJEYmhQZzhYLWNKV29TLVoxWkJmRjViMFpkUkNhZXZieUwzYktTeUhVWlpVVVdzejlLRDQxak45dFQ3OS00RHpsX2hwaVhMS21heFZnUTYwN0VwZE0?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
@@ -34,7 +35,7 @@
 - فرصت‌های عمومی دسترسی رایگان Pro/Premium در اسکن اخیر: 4
 - صفحات رسمی توضیح‌دهنده Referral: 3
 - کدهای تخفیف پولی در اسکن اخیر: 1
-- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 88
+- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 87
 - صفحات مرجع رسمی: 12
 
 ## معنی وضعیت‌ها
@@ -66,13 +67,13 @@
 | Windscribe subreddit offer search | 75/100 | موفق | 0 |
 | Windscribe subreddit Pro access search | 75/100 | موفق | 0 |
 | Windscribe subreddit latest posts | 70/100 | موفق | 0 |
-| Windscribe official YouTube channel | 90/100 | موفق | 0 |
+| Windscribe official YouTube channel | 90/100 | موفق | 3 |
 | Windscribe Discord public server directory | 80/100 | موفق | 0 |
 | Windscribe official X account recent posts | 95/100 | موفق | 0 |
 | X public Windscribe giveaway search | 75/100 | موفق | 0 |
 | Reddit global Windscribe Pro access search | 75/100 | موفق | 0 |
 | r/VPN Windscribe Pro access search | 75/100 | موفق | 0 |
-| Google News Windscribe Pro access search | 70/100 | موفق | 40 |
+| Google News Windscribe Pro access search | 70/100 | موفق | 39 |
 | Reddit recent-month Windscribe Pro access search | 75/100 | موفق | 0 |
 | Google News recent-week Windscribe Pro access search | 70/100 | موفق | 3 |
 | Proton VPN official plan comparison | 100/100 | موفق | 1 |
