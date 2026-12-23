@@ -2,7 +2,7 @@
 
 پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me، TunnelBear، NordVPN، Surfshark، CyberGhost و ExpressVPN؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
-**آخرین اسکن UTC:** 2026-12-22T23:18:05+00:00
+**آخرین اسکن UTC:** 2026-12-23T06:14:48+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، پیش‌نمایش عمومی کانال‌های Telegram و انجمن‌های عمومی را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
 
@@ -66,7 +66,7 @@
 | Windscribe subreddit offer search | 75/100 | موفق | 0 |
 | Windscribe subreddit Pro access search | 75/100 | موفق | 0 |
 | Windscribe subreddit latest posts | 70/100 | موفق | 0 |
-| Windscribe official YouTube channel | 90/100 | موفق | 3 |
+| Windscribe official YouTube channel | 90/100 | موفق | 0 |
 | Windscribe Discord public server directory | 80/100 | موفق | 0 |
 | Windscribe official X account recent posts | 95/100 | موفق | 0 |
 | X public Windscribe giveaway search | 75/100 | موفق | 0 |
