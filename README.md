@@ -2,7 +2,7 @@
 
 پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me، TunnelBear، NordVPN، Surfshark، CyberGhost و ExpressVPN؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
-**آخرین اسکن UTC:** 2026-12-26T13:25:35+00:00
+**آخرین اسکن UTC:** 2026-12-26T22:01:43+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، پیش‌نمایش عمومی کانال‌های Telegram و انجمن‌های عمومی را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
 
@@ -16,7 +16,6 @@
 | CyberGhost | [VPN Free Trial / No Credit Card, No Hidden Fees / CyberGhost VPN](https://www.cyberghostvpn.com/vpn-free-trial) | free_premium_opportunity | free_premium_access | needs_manual_verification | — | 100/100 | 1 |
 | Windscribe | [Windscribe Voucher & Promo Codes (100% Guaranteed)](https://windscribe.com/blog/windscribe-promo-codes) | paid_discount_code | free_pro_access, paid_discount, pro_giveaway, promo_code | needs_manual_verification | — | 100/100 | 1 |
 | RobinGood VPN | [📞 Introducing secure video calls in RobinGood VPN! Recently, popular calling services have increasingly faced disruptions, slowdowns, and even blocks. To help you stay connected, w](https://t.me/robingoodvpn/53) | reference_or_other | vpn_related | needs_manual_verification | — | 82/100 | 1 |
-| NordVPN | [🔥 EL TOP 10 DE HOY: 🥇 4716º Beurer EM 56 Electroestimulador TENS/EMS Digital / 29.99€ (-50%) 🥈 4632º GRATIS: The Dark Eye: Memoria PC 🥉 3116º DEATHLOOP gratis hoy en Epic Games 🏅 1](https://t.me/chollometro/91135) | free_premium_opportunity | free_premium_access | needs_manual_verification | — | 75/100 | 1 |
 | Windscribe | ['We are leaving Canada' — Windscribe to relocate to protect users' privacy after Bill C-22 becomes law - TechRadar](https://news.google.com/rss/articles/CBMi4gFBVV95cUxPOC1qS2tiU2FCelRkdzRfdFhEdzJILURGcUtjaXV3TVdsZUtTejEyc25HaFdXano0Z3N5M2pScW1Nek9JYW15cVFuenIyVVphaHBJbEZqemJ5QTY3dUdmTFRYY2pTYXhSaVVxblI4TDlVdlJISjNOczNRQnV0ZGp0aG5aczVKLWRPMzNPUWtKRmlxcGJtNWkxU2VVMkt0VzNxRFlPNV9iTVdrTlgxMzZBek9oc3c0eDhvRmZoVlpYN3JrRjBpYmFTZ3RSclpaSER4ZXA3M2FsSFhVNmJjVXBKai13?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 2 |
 | Windscribe | [FastestVPN vs PrivadoVPN vs Windscribe: which cheap VPN should you buy this Black Friday? - TechRadar](https://news.google.com/rss/articles/CBMisgFBVV95cUxOMW94N2doUkZXZTNUS0FyMFhfSFRnTkF6bERTdWNIVDBzMHhLaGxuM29ld0pyUlRRQlF3WWJCczFZNjgxbXZNcndVU1pxMWFVRmt5cnVvV0REOGltdUdTRXhkcWxyR0pZWHJJR0F0NUJrYkJjeGhLUU11Sy11RW9Ya1ZVWHZvdXJUMFFNMXJJdEkxSThCR3Ztb3VBR2M4RkRZbjZtY2VHZjZ1Mkd3Q1FMR1F3?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | Proton VPN | [Proton VPN Boxing Day sale 2026: grab 70% off VPN Plus for just $2.99 a month - Cybernews](https://news.google.com/rss/articles/CBMiqgFBVV95cUxNbC1WN3VndzlWb0V0RUxVNFNhWDdPUDNYMFJfRlVndi10YktlN1lSb0JxN0xZNXdWRUN2UDVjN1ZTME1VNVFrazFjbTd3a01KSDNseUducFNlWHhaUFdZRExsWjh4NDVIQTlCUlJKN3JfN0hSUFFYUWc1ZFUyQzhsTjFBQW1TT0dLVEltZ0NveEh2QVFVWkIweU9yRU1tb240b0JmcGRHQnZuQQ?oc=5) | reference_or_other | vpn_related | needs_manual_verification | — | 70/100 | 1 |
@@ -28,10 +27,10 @@
 | Windscribe | [Windscribe VPN Review: An Exceptional VPN Built on Trust - PCMag](https://news.google.com/rss/articles/CBMiV0FVX3lxTE5EWGlPdUNLWEstQUE3MGJxTUR0cGRTQ24tN0N4Vk5BdDBFYkNpclhzRHVuYUVhd0ZZWkhoYWpNeFNnRUhVc3loVlpxci1wbldhOWVqeFBtcw?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 
 ## خلاصه پایگاه داده
-- فرصت‌های عمومی دسترسی رایگان Pro/Premium در اسکن اخیر: 5
+- فرصت‌های عمومی دسترسی رایگان Pro/Premium در اسکن اخیر: 4
 - صفحات رسمی توضیح‌دهنده Referral: 3
 - کدهای تخفیف پولی در اسکن اخیر: 1
-- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 95
+- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 96
 - صفحات مرجع رسمی: 12
 
 ## معنی وضعیت‌ها
@@ -94,7 +93,7 @@
 | CyberGhost official money-back guarantee reference | 100/100 | موفق | 1 |
 | ExpressVPN official free trial details | 100/100 | موفق | 1 |
 | ExpressVPN official money-back guarantee reference | 100/100 | موفق | 1 |
-| Telegram Chollometro public VPN offers | 75/100 | موفق | 1 |
+| Telegram Chollometro public VPN offers | 75/100 | موفق | 0 |
 | Telegram RobinGood VPN public offers | 82/100 | موفق | 4 |
 | Telegram CyberGhost community channel (unverified) | 60/100 | موفق | 5 |
 
