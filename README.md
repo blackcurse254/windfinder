@@ -2,7 +2,7 @@
 
 پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me، TunnelBear، NordVPN، Surfshark، CyberGhost و ExpressVPN؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
-**آخرین اسکن UTC:** 2026-12-29T07:23:17+00:00
+**آخرین اسکن UTC:** 2026-12-29T20:08:42+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، پیش‌نمایش عمومی کانال‌های Telegram و انجمن‌های عمومی را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
 
@@ -25,14 +25,13 @@
 | Windscribe | [Save up to 55% with Windscribe Black Friday Deals in 2026 - Cybernews](https://news.google.com/rss/articles/CBMifEFVX3lxTE5hVTNvcGtNVEg5Q2hfMWVOWENGQ2JrSUJTN3JZQnJpbXZXNlFBN0xySlptQVRGRE5FbWpKTlZ0cFJzOHE1T0lGVDd1UDhsT1A1dGhIQm9lWi1TaGlxNk1veUNXQU1INEU3VzVmbzJGYmpLaVVHX1I1NG40MHY?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [VPN company Windscribe announces exiting Canada; chosen to move headquarters out of the country after Can - The Times of India](https://news.google.com/rss/articles/CBMizAJBVV95cUxPa3ZHd05WUmM3Sm1MdkZadEJsWnJJMzVJWXJPQjdRc0kwWFdDN1ZVLXZCYTRqQ1hWOU5iQzU2OFV4X21STmQ3NTZEem53a1EwSnBUV1Z0UlREM1d0QTVFczc0MmNKeUR0cFoyMnZmQ096eEIyUmQwWEdleVZVVmtQSlMza3dZUWxBSHowT1NPQXMwTFlCNURtTVc1N2NHZTVESzJhX0xKRFh1UE9Zb0M2aVhGckhmWUc2THpJcEN3RGszdmdpUWZ0WW1KRjdBaHBCWUhuWXQ0WDFOOTl4SzFtbWE2bTllV3dtQ18tcDk4ZkhTZHppVkxpYllwN1RIMUpHOURCR2VVQ0YxYWZ3d09jaE04Mld2QUJkT2owQ0w4UU1BYnMwY0ZDQ2d6MXhmZTZYaFBZWWtwV1d1ZGFFbVhKNVRVbVB1b0VXekFtc9IB0gJBVV95cUxNdWxOZVJBYXhJZkQtNkhjUWxIRkxUVmlkTHIwdjh5TEE2T2luenV2Z1BqbGFsYVBxcURVQTN1TkQwcnNFVUU2QU93Q1MzZFdMWXdDM2tJMUxrYTJWbXZqQTN1RTZmbmZLRHhIU1doT3hKYkx5TjNpd0hjTXZmMFNIN3N0bGhWZGhnVGVaR1BHSUM3SFMyRWEyaHd2NWhUREJNblVJUVFZTEpvQi1ONHhoWENsVkRFeDlXdWFOeWkyYURxcVFSbkhTaGpTbmRuczBXSlBCeDBzeXplR2xfNmV0TTNYZENRdlFTRm9NUkNQOUxPUlBKaEsxcEN5WGhqOXhKSXNOTUFrSmNaX0FSeDdudC1sWHAxSWtZMjBHeGQ0T1JIMUpXNFhnQjV0QXBxLVZrV0k0endrTlFOZUNMa2RCRldod2ltZlhaaWl2QkZadERSZw?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 2 |
 | Windscribe | [Windscribe CEO tells Canadian Senate he will move the VPN abroad unless Bill C-22 changes - Yahoo](https://news.google.com/rss/articles/CBMinAFBVV95cUxNdnVJdTdoc0MyYzJLNFBVY3NTemR3ZE9PYzhsUEFyNVR1NFJvWWllSDFhWVd0a2FwdTdtUU5rZHRnU25Id1h4bXNMS1FvMVFkeWNoNV9SRmlKZGZiZmZmdjFfWV92MEMtTGNRWmc1X1BQMmx1TnZ2Y0FLc1VENkZDOUxzZ3Z2N2FnMlEyakZFR1p5RmJIbmU0UDQzWnA?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
-| Windscribe | [Windscribe in China: Does It Work in 2026? - 01net.com](https://news.google.com/rss/articles/CBMiWkFVX3lxTE9LQzloOFM0VW1nWGtPQWc1emlwVEJLSDBtSnV0d0ItWU4yME9VdWRaMDZtZHlYMUR2bGR3ZnZ2UGdVcTZlemFfeHgydlJySDBLbWxCOENfZm1TUQ?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [Windscribe Mocks Canada’s Spy Law With a Fake Chat App - iPhone in Canada](https://news.google.com/rss/articles/CBMijAFBVV95cUxOeGhuRm5jb3dVT1lOMUp4UWFHeEJxVFZTSi1UNS1Wc1ZCdGdfZzdnMF9uMXRud1hWbVR0T0lDa0I5aWdjclRpLTVjeVk0QURYbFFraUwxV3VhVlI5NDlpXzYxd3J3Tk9wSUhWWENEUUNoX3BiVEpoS3l1aTllSkZvR2YyLV9oMVdpa2NqZA?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 
 ## خلاصه پایگاه داده
 - فرصت‌های عمومی دسترسی رایگان Pro/Premium در اسکن اخیر: 4
 - صفحات رسمی توضیح‌دهنده Referral: 3
 - کدهای تخفیف پولی در اسکن اخیر: 1
-- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 98
+- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 99
 - صفحات مرجع رسمی: 12
 
 ## معنی وضعیت‌ها
@@ -64,7 +63,7 @@
 | Windscribe subreddit offer search | 75/100 | موفق | 0 |
 | Windscribe subreddit Pro access search | 75/100 | موفق | 0 |
 | Windscribe subreddit latest posts | 70/100 | موفق | 0 |
-| Windscribe official YouTube channel | 90/100 | موفق | 0 |
+| Windscribe official YouTube channel | 90/100 | موفق | 3 |
 | Windscribe Discord public server directory | 80/100 | موفق | 0 |
 | Windscribe official X account recent posts | 95/100 | موفق | 0 |
 | X public Windscribe giveaway search | 75/100 | موفق | 0 |
