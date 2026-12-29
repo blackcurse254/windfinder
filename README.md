@@ -2,7 +2,7 @@
 
 پایش چندمنبعی فرصت‌های عمومی و مجاز دسترسی رایگان به طرح‌های Premium در Windscribe، Proton VPN، PrivadoVPN، hide.me، TunnelBear، NordVPN، Surfshark، CyberGhost و ExpressVPN؛ شامل Giveaway، Voucher، کد ارتقای رایگان، Trial و پاداش Referral. حساب‌های اشتراکی/لو رفته و اطلاعات ورود جمع‌آوری یا آزمایش نمی‌شوند.
 
-**آخرین اسکن UTC:** 2026-12-28T22:41:40+00:00
+**آخرین اسکن UTC:** 2026-12-29T07:23:17+00:00
 
 > این ابزار اطلاعات ورود، رمز عبور، کوکی یا توکن حساب‌ها را جمع‌آوری یا منتشر نمی‌کند. وارد حساب نمی‌شود، کد را Redeem نمی‌کند و هیچ فرمی ارسال نمی‌کند. فقط صفحات عمومی HTTPS، فیدهای RSS، پیش‌نمایش عمومی کانال‌های Telegram و انجمن‌های عمومی را می‌خواند. X فقط لینک دستی است و هیچ API پولی فراخوانی نمی‌شود؛ Discord نیز بدون دسترسی مجاز ربات، فقط لینک مراجعه دستی است.
 
@@ -27,13 +27,12 @@
 | Windscribe | [Windscribe CEO tells Canadian Senate he will move the VPN abroad unless Bill C-22 changes - Yahoo](https://news.google.com/rss/articles/CBMinAFBVV95cUxNdnVJdTdoc0MyYzJLNFBVY3NTemR3ZE9PYzhsUEFyNVR1NFJvWWllSDFhWVd0a2FwdTdtUU5rZHRnU25Id1h4bXNMS1FvMVFkeWNoNV9SRmlKZGZiZmZmdjFfWV92MEMtTGNRWmc1X1BQMmx1TnZ2Y0FLc1VENkZDOUxzZ3Z2N2FnMlEyakZFR1p5RmJIbmU0UDQzWnA?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [Windscribe in China: Does It Work in 2026? - 01net.com](https://news.google.com/rss/articles/CBMiWkFVX3lxTE9LQzloOFM0VW1nWGtPQWc1emlwVEJLSDBtSnV0d0ItWU4yME9VdWRaMDZtZHlYMUR2bGR3ZnZ2UGdVcTZlemFfeHgydlJySDBLbWxCOENfZm1TUQ?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 | Windscribe | [Windscribe Mocks Canada’s Spy Law With a Fake Chat App - iPhone in Canada](https://news.google.com/rss/articles/CBMijAFBVV95cUxOeGhuRm5jb3dVT1lOMUp4UWFHeEJxVFZTSi1UNS1Wc1ZCdGdfZzdnMF9uMXRud1hWbVR0T0lDa0I5aWdjclRpLTVjeVk0QURYbFFraUwxV3VhVlI5NDlpXzYxd3J3Tk9wSUhWWENEUUNoX3BiVEpoS3l1aTllSkZvR2YyLV9oMVdpa2NqZA?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
-| Windscribe | [Windscribe VPN Review: An Exceptional VPN Built on Trust - PCMag](https://news.google.com/rss/articles/CBMiV0FVX3lxTE5EWGlPdUNLWEstQUE3MGJxTUR0cGRTQ24tN0N4Vk5BdDBFYkNpclhzRHVuYUVhd0ZZWkhoYWpNeFNnRUhVc3loVlpxci1wbldhOWVqeFBtcw?oc=5) | reference_or_other | windscribe_related | needs_manual_verification | — | 70/100 | 1 |
 
 ## خلاصه پایگاه داده
 - فرصت‌های عمومی دسترسی رایگان Pro/Premium در اسکن اخیر: 4
 - صفحات رسمی توضیح‌دهنده Referral: 3
 - کدهای تخفیف پولی در اسکن اخیر: 1
-- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 97
+- موارد قدیمی/منقضی یا دیده‌نشده در آرشیو: 98
 - صفحات مرجع رسمی: 12
 
 ## معنی وضعیت‌ها
@@ -65,7 +64,7 @@
 | Windscribe subreddit offer search | 75/100 | موفق | 0 |
 | Windscribe subreddit Pro access search | 75/100 | موفق | 0 |
 | Windscribe subreddit latest posts | 70/100 | موفق | 0 |
-| Windscribe official YouTube channel | 90/100 | موفق | 3 |
+| Windscribe official YouTube channel | 90/100 | موفق | 0 |
 | Windscribe Discord public server directory | 80/100 | موفق | 0 |
 | Windscribe official X account recent posts | 95/100 | موفق | 0 |
 | X public Windscribe giveaway search | 75/100 | موفق | 0 |
